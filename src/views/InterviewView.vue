@@ -36,7 +36,7 @@ const filtered = computed(() =>
     return true
   }),
 )
-const sel = computed(() => all.value.find((x) => x.question.id === selectedId.value))
+const sel = computed(() => all.value.find((x) => x.question.id === selectedId.value) ?? filtered.value[0])
 const interviewer = computed(() => content.character('interviewer'))
 
 function ask(x: InterviewQuestion) {
@@ -140,14 +140,14 @@ async function copyJdPrompt() {
         <label class="small"><input v-model="onlyWeak" type="checkbox" /> {{ L('Weak only', '只看错题') }}</label>
         <span class="small muted" data-testid="question-count">{{ filtered.length }}</span>
       </div>
-      <div class="grid wide" style="align-items: start">
-        <div class="col" style="max-height: 75vh; overflow: auto">
+      <div class="split">
+        <div class="qlist" data-testid="question-list">
           <button
-            v-for="p in filtered" :key="p.question.id" class="small" style="justify-content: space-between; text-align: left"
-            :class="{ active: selectedId === p.question.id }" :data-question="p.question.id" @click="selectedId = p.question.id"
+            v-for="p in filtered" :key="p.question.id" class="small"
+            :class="{ active: sel?.question.id === p.question.id }" :data-question="p.question.id" @click="selectedId = p.question.id"
           >
             <span>{{ p.question.question }}</span>
-            <span class="row"><span class="tag">{{ p.question.category }}</span><MasteryBadge :item-id="p.question.id" /></span>
+            <span class="q-meta"><span class="tag">{{ p.question.category }}</span><MasteryBadge :item-id="p.question.id" /></span>
           </button>
         </div>
         <div v-if="sel" class="card col" data-testid="question-detail">
