@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seki999.github.io/IT-English-Immersion-Studio/schemas/user-profile.schema.json",
+  "title": "IT English Immersion Studio — user-profile",
+  "description": "Local learner profile (never committed or uploaded). Schema version 1.0.0. Generated from src/types/schema.ts — do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "displayName": {
+      "default": "",
+      "type": "string",
+      "maxLength": 80
+    },
+    "yearsExperience": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+    },
+    "currentRole": {
+      "default": "",
+      "type": "string",
+      "maxLength": 120
+    },
+    "targetRoles": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "cloud-engineer",
+          "infrastructure-engineer",
+          "devops-engineer",
+          "sre",
+          "full-stack-engineer",
+          "backend-engineer",
+          "solution-architect",
+          "technical-lead",
+          "project-manager"
+        ]
+      }
+    },
+    "skills": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 60
+      }
+    },
+    "placeholders": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 600
+      }
+    },
+    "resumeText": {
+      "default": "",
+      "type": "string",
+      "maxLength": 60000
+    },
+    "jobDescriptions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 30000
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "text"
+        ]
+      }
+    },
+    "preferredLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "dailyMinutes": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 300
+    },
+    "planSplit": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 300
+      }
+    }
+  },
+  "required": [
+    "schemaVersion"
+  ]
+}

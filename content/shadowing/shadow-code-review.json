@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-code-review",
+  "version": 1,
+  "title": {
+    "en": "Code Review Shadowing",
+    "zh": "代码评审跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Give and receive review feedback politely.",
+    "zh": "10 个地道句子，用于跟读与复述。礼貌地给出和接受评审意见。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 3,
+  "tags": [
+    "shadowing",
+    "code-review",
+    "workplace"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Give and receive review feedback politely.",
+      "zh": "礼貌地给出和接受评审意见。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-code-review-s1",
+      "en": "Thanks for the PR. Overall, it looks good to me.",
+      "zh": "谢谢你的 PR，整体看起来不错。",
+      "chunks": [
+        "Thanks for the PR.",
+        "Overall,",
+        "it looks good to me."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s2",
+      "en": "I left a few comments, mostly minor.",
+      "zh": "我留了几条评论，大多是小问题。",
+      "chunks": [
+        "I left a few comments,",
+        "mostly minor."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s3",
+      "en": "Could you add a test for the error case?",
+      "zh": "能为错误情况加个测试吗？",
+      "chunks": [
+        "Could you add a test for the error case?"
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s4",
+      "en": "Have you considered using a retry with backoff here?",
+      "zh": "这里考虑过用带退避的重试吗？",
+      "chunks": [
+        "Have you considered using a retry with backoff here?"
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s5",
+      "en": "This is just a nit, so feel free to ignore it.",
+      "zh": "这只是个小建议，可以忽略。",
+      "chunks": [
+        "This is just a nit,",
+        "so feel free to ignore it."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s6",
+      "en": "I'm not sure I follow the logic in this function.",
+      "zh": "我不太明白这个函数的逻辑。",
+      "chunks": [
+        "I'm not sure I follow the logic in this function."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s7",
+      "en": "Good catch. I'll fix that in the next commit.",
+      "zh": "发现得好，我下次提交修复。",
+      "chunks": [
+        "Good catch.",
+        "I'll fix that in the next commit."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s8",
+      "en": "I went with this approach because it keeps the module simple.",
+      "zh": "我选这个方案是因为能保持模块简洁。",
+      "chunks": [
+        "I went with this approach because it keeps the module simple."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s9",
+      "en": "I've addressed all your comments. Could you take another look?",
+      "zh": "我已处理所有评论，能再看一下吗？",
+      "chunks": [
+        "I've addressed all your comments.",
+        "Could you take another look?"
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-code-review-s10",
+      "en": "Approved. Feel free to merge when the checks pass.",
+      "zh": "已批准，检查通过后可以合并。",
+      "chunks": [
+        "Approved.",
+        "Feel free to merge when the checks pass."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "code-review",
+        "workplace"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-code-review-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-code-review-s1",
+        "sh-code-review-s2",
+        "sh-code-review-s3",
+        "sh-code-review-s4",
+        "sh-code-review-s5",
+        "sh-code-review-s6",
+        "sh-code-review-s7",
+        "sh-code-review-s8",
+        "sh-code-review-s9",
+        "sh-code-review-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-code-review-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-code-review-s1",
+        "sh-code-review-s2",
+        "sh-code-review-s3",
+        "sh-code-review-s4",
+        "sh-code-review-s5",
+        "sh-code-review-s6",
+        "sh-code-review-s7",
+        "sh-code-review-s8",
+        "sh-code-review-s9",
+        "sh-code-review-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-code-review-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "Thanks for the PR. Overall, it looks good to me.",
+        "I'm not sure I follow the logic in this function."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-aws-vpc-basics",
+  "version": 1,
+  "title": { "en": "AWS VPC Basics: Subnets, Gateways and Security Groups", "zh": "AWS VPC 基础：子网、网关与安全组" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 2,
+  "tags": ["aws", "networking", "vpc", "security", "cloud"],
+  "targetRoles": ["cloud-engineer", "infrastructure-engineer", "devops-engineer"],
+  "location": "cloud-center",
+  "sentences": [
+    { "id": "vpc-s1", "en": "A public subnet has a route to the internet gateway; a private subnet does not.", "zh": "公有子网有到互联网网关的路由；私有子网没有。", "chunks": ["A public subnet has a route", "to the internet gateway;", "a private subnet does not."], "words": [{ "text": "internet gateway", "zh": "互联网网关" }], "grammar": { "zh": "does not 代替重复的谓语。" }, "sceneNodeId": "pub", "imageId": "img-tech-vpc", "difficulty": 2 },
+    { "id": "vpc-s2", "en": "The load balancer sits in the public subnets and forwards requests to the private instances.", "zh": "负载均衡器位于公有子网，把请求转发到私有实例。", "chunks": ["The load balancer sits", "in the public subnets", "and forwards requests", "to the private instances."], "words": [{ "text": "sit in", "zh": "位于" }], "grammar": { "zh": "sit 表示位置，口语常用。" }, "sceneNodeId": "alb", "difficulty": 2 },
+    { "id": "vpc-s3", "en": "Instances in private subnets reach the internet through a NAT gateway.", "zh": "私有子网中的实例通过 NAT 网关访问互联网。", "chunks": ["Instances in private subnets", "reach the internet", "through a NAT gateway."], "words": [{ "text": "NAT gateway", "zh": "NAT 网关" }], "grammar": { "zh": "reach 及物，不加 to。" }, "sceneNodeId": "nat", "difficulty": 2 },
+    { "id": "vpc-s4", "en": "The database security group only allows traffic from the application security group on port 5432.", "zh": "数据库安全组只允许来自应用安全组、端口 5432 的流量。", "chunks": ["The database security group", "only allows traffic", "from the application security group", "on port 5432."], "words": [{ "text": "allow traffic from", "zh": "允许来自……的流量" }], "grammar": { "zh": "on port 表示端口。" }, "sceneNodeId": "rds", "difficulty": 3 },
+    { "id": "vpc-s5", "en": "We spread the subnets across two Availability Zones to avoid a single point of failure.", "zh": "我们把子网分布在两个可用区，避免单点故障。", "chunks": ["We spread the subnets", "across two Availability Zones", "to avoid a single point of failure."], "words": [{ "text": "single point of failure", "zh": "单点故障" }], "grammar": { "zh": "spread across 分布于。" }, "sceneNodeId": "priv", "difficulty": 3 },
+    { "id": "vpc-s6", "en": "A VPC endpoint lets instances reach S3 without going through the NAT gateway.", "zh": "VPC 终端节点让实例无需经过 NAT 网关即可访问 S3。", "chunks": ["A VPC endpoint lets instances reach S3", "without going through the NAT gateway."], "words": [{ "text": "let sb do", "zh": "让某人做" }], "grammar": { "zh": "without + 动名词。" }, "sceneNodeId": "s3ep", "difficulty": 3 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "internet", "label": { "en": "Internet", "zh": "互联网" }, "shape": "sphere", "color": "#94a3b8", "position": [0, 3, -12], "size": [3, 3, 3], "layer": "outside", "description": { "en": "Public users.", "zh": "公网用户。" }, "narration": "Users come from the internet." },
+      { "id": "igw", "label": { "en": "Internet gateway", "zh": "互联网网关" }, "shape": "torus", "color": "#f97316", "position": [0, 1, -7], "size": [2, 2, 1.2], "layer": "edge", "description": { "en": "Connects the VPC to the internet.", "zh": "连接 VPC 与互联网。" }, "narration": "The internet gateway connects the VPC to the internet." },
+      { "id": "pub", "label": { "en": "Public subnets", "zh": "公有子网" }, "shape": "plane", "color": "#22c55e", "position": [0, 0, -3], "size": [14, 0.2, 3], "layer": "subnet", "description": { "en": "Route table: 0.0.0.0/0 → IGW. One per AZ.", "zh": "路由表：0.0.0.0/0 → IGW；每个可用区一个。" }, "narration": "A public subnet has a route to the internet gateway; a private subnet does not." },
+      { "id": "alb", "label": { "en": "Load balancer", "zh": "负载均衡器" }, "shape": "cone", "color": "#16a34a", "position": [-3, 0, -3], "size": [1.8, 2, 1.8], "layer": "subnet", "description": { "en": "ALB in public subnets.", "zh": "位于公有子网的 ALB。" }, "narration": "The load balancer sits in the public subnets and forwards requests to the private instances." },
+      { "id": "nat", "label": { "en": "NAT gateway", "zh": "NAT 网关" }, "shape": "cylinder", "color": "#15803d", "position": [4, 0, -3], "size": [1.6, 1.6, 1.6], "layer": "subnet", "description": { "en": "Outbound-only internet access for private subnets.", "zh": "为私有子网提供仅出站的互联网访问。" }, "narration": "Instances in private subnets reach the internet through a NAT gateway in a public subnet." },
+      { "id": "priv", "label": { "en": "Private subnets", "zh": "私有子网" }, "shape": "plane", "color": "#3b82f6", "position": [0, 0, 2], "size": [14, 0.2, 3], "layer": "subnet", "description": { "en": "Route table: 0.0.0.0/0 → NAT gateway. One per AZ.", "zh": "路由表：0.0.0.0/0 → NAT；每个可用区一个。" }, "narration": "We spread the subnets across two Availability Zones to avoid a single point of failure." },
+      { "id": "ec2", "label": { "en": "App instances", "zh": "应用实例" }, "shape": "box", "color": "#2563eb", "position": [-3, 0, 2], "size": [1.8, 1.8, 1.8], "layer": "subnet", "description": { "en": "Auto Scaling group with an app security group.", "zh": "带应用安全组的自动伸缩组。" }, "narration": "The application instances run in private subnets." },
+      { "id": "rds", "label": { "en": "RDS database", "zh": "RDS 数据库" }, "shape": "cylinder", "color": "#8b5cf6", "position": [0, 0, 6], "size": [2, 2, 2], "layer": "data", "description": { "en": "Multi-AZ database; SG allows only the app SG.", "zh": "多可用区数据库；安全组只放行应用安全组。" }, "narration": "The database security group only allows traffic from the application security group on port 5432." },
+      { "id": "s3ep", "label": { "en": "S3 gateway endpoint", "zh": "S3 网关终端节点" }, "shape": "octahedron", "color": "#0ea5e9", "position": [5, 1, 4], "size": [1.6, 1.6, 1.6], "layer": "data", "description": { "en": "Private route to S3 without NAT.", "zh": "不经 NAT 访问 S3 的私有路由。" }, "narration": "A VPC endpoint lets instances reach S3 without going through the NAT gateway." }
+    ],
+    "edges": [
+      { "id": "v1", "from": "internet", "to": "igw", "style": "flow" },
+      { "id": "v2", "from": "igw", "to": "alb", "style": "flow" },
+      { "id": "v3", "from": "alb", "to": "ec2", "label": "HTTP", "style": "flow" },
+      { "id": "v4", "from": "ec2", "to": "rds", "label": "5432", "style": "solid" },
+      { "id": "v5", "from": "ec2", "to": "nat", "label": "outbound", "style": "dashed" },
+      { "id": "v6", "from": "nat", "to": "igw", "style": "dashed" },
+      { "id": "v7", "from": "ec2", "to": "s3ep", "style": "dashed" }
+    ],
+    "animations": [
+      { "id": "vpc-in", "type": "flow", "title": { "en": "Inbound request", "zh": "入站请求" }, "path": ["internet", "igw", "alb", "ec2", "rds"], "narration": ["A user request arrives.", "Through the internet gateway.", "To the load balancer.", "To a private instance.", "Which queries the database."] },
+      { "id": "vpc-nat-fail", "type": "failure", "title": { "en": "NAT gateway missing route", "zh": "NAT 路由缺失" }, "path": ["nat"], "narration": ["If the private route table has no route to the NAT gateway, instances can't download updates — but inbound traffic through the load balancer still works."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [{ "id": "vpc-q1", "question": { "en": "How do private instances reach the internet?", "zh": "私有实例如何访问互联网？" }, "options": ["Directly via IGW", "Through a NAT gateway", "Through the database", "They cannot"], "answer": 1 }],
+  "speakingExercises": [{ "id": "vpc-sp1", "type": "explain-diagram", "prompt": { "en": "Explain a standard three-tier VPC design.", "zh": "讲解标准三层 VPC 设计。" }, "hints": ["public subnets", "private subnets", "NAT", "security groups", "two AZs"] }],
+  "imageRequests": [{ "id": "img-tech-vpc", "courseId": "tech-aws-vpc-basics", "category": "cloud", "prompt": "Three-tier AWS VPC diagram across two availability zones: public subnets with load balancer and NAT, private app subnets, database subnets", "style": "isometric-diagram", "aspectRatio": "16:9", "path": "assets/images/cloud/img-tech-vpc.webp", "altEn": "Three-tier VPC design", "altZh": "三层 VPC 设计" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

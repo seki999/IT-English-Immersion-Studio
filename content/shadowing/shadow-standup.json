@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-standup",
+  "version": 1,
+  "title": {
+    "en": "Stand-up Updates Shadowing",
+    "zh": "站会更新跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Give short, clear daily updates.",
+    "zh": "10 个地道句子，用于跟读与复述。给出简短清晰的每日更新。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 2,
+  "tags": [
+    "shadowing",
+    "standup",
+    "workplace"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Give short, clear daily updates.",
+      "zh": "给出简短清晰的每日更新。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-standup-s1",
+      "en": "Yesterday I finished the Terraform module for the new VPC.",
+      "zh": "昨天我完成了新 VPC 的 Terraform 模块。",
+      "chunks": [
+        "Yesterday I finished the Terraform module for the new VPC."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s2",
+      "en": "Today I'm going to test it in the staging account.",
+      "zh": "今天我要在 staging 账户测试它。",
+      "chunks": [
+        "Today I'm going to test it in the staging account."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s3",
+      "en": "I'm blocked on the firewall request from the network team.",
+      "zh": "我卡在网络团队的防火墙申请上。",
+      "chunks": [
+        "I'm blocked on the firewall request from the network team."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s4",
+      "en": "I'm about halfway through the migration script.",
+      "zh": "迁移脚本我大约完成了一半。",
+      "chunks": [
+        "I'm about halfway through the migration script."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s5",
+      "en": "I should be able to finish it by tomorrow afternoon.",
+      "zh": "我应该明天下午能完成。",
+      "chunks": [
+        "I should be able to finish it by tomorrow afternoon."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s6",
+      "en": "I ran into an issue with the certificate, but I've fixed it.",
+      "zh": "证书出了问题，但我已经修好了。",
+      "chunks": [
+        "I ran into an issue with the certificate,",
+        "but I've fixed it."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s7",
+      "en": "Nothing blocking me at the moment.",
+      "zh": "目前没有阻塞。",
+      "chunks": [
+        "Nothing blocking me at the moment."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s8",
+      "en": "Could someone review my pull request today?",
+      "zh": "今天有人能审一下我的 PR 吗？",
+      "chunks": [
+        "Could someone review my pull request today?"
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s9",
+      "en": "I'll need about thirty minutes with Alex after the stand-up.",
+      "zh": "站会后我需要和 Alex 谈三十分钟。",
+      "chunks": [
+        "I'll need about thirty minutes with Alex after the stand-up."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-standup-s10",
+      "en": "That's all from me.",
+      "zh": "我就这些。",
+      "chunks": [
+        "That's all from me."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "standup",
+        "workplace"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-standup-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-standup-s1",
+        "sh-standup-s2",
+        "sh-standup-s3",
+        "sh-standup-s4",
+        "sh-standup-s5",
+        "sh-standup-s6",
+        "sh-standup-s7",
+        "sh-standup-s8",
+        "sh-standup-s9",
+        "sh-standup-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-standup-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-standup-s1",
+        "sh-standup-s2",
+        "sh-standup-s3",
+        "sh-standup-s4",
+        "sh-standup-s5",
+        "sh-standup-s6",
+        "sh-standup-s7",
+        "sh-standup-s8",
+        "sh-standup-s9",
+        "sh-standup-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-standup-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "Yesterday I finished the Terraform module for the new VPC.",
+        "I ran into an issue with the certificate, but I've fixed it."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

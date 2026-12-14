@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-interview-star",
+  "version": 1,
+  "title": {
+    "en": "Interview Answers (STAR) Shadowing",
+    "zh": "面试 STAR 回答跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Structure answers as Situation, Task, Action, Result.",
+    "zh": "10 个地道句子，用于跟读与复述。用情境、任务、行动、结果组织回答。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 3,
+  "tags": [
+    "shadowing",
+    "interview",
+    "behavioral"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Structure answers as Situation, Task, Action, Result.",
+      "zh": "用情境、任务、行动、结果组织回答。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-interview-star-s1",
+      "en": "Let me give you a specific example.",
+      "zh": "我举一个具体的例子。",
+      "chunks": [
+        "Let me give you a specific example."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s2",
+      "en": "At the time, our release process took about two hours and often failed.",
+      "zh": "当时我们的发布流程约需两小时且经常失败。",
+      "chunks": [
+        "At the time,",
+        "our release process took about two hours and often failed."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s3",
+      "en": "My task was to make deployments faster and safer.",
+      "zh": "我的任务是让部署更快更安全。",
+      "chunks": [
+        "My task was to make deployments faster and safer."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s4",
+      "en": "First, I mapped every manual step in the process.",
+      "zh": "首先，我梳理了流程中的每个手工步骤。",
+      "chunks": [
+        "First,",
+        "I mapped every manual step in the process."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s5",
+      "en": "Then I automated the steps one by one and added tests at each stage.",
+      "zh": "然后我逐步自动化，并在每个阶段加了测试。",
+      "chunks": [
+        "Then I automated the steps one by one and added tests at each stage."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s6",
+      "en": "I also got the team involved early, so they trusted the new pipeline.",
+      "zh": "我还让团队尽早参与，所以他们信任新流水线。",
+      "chunks": [
+        "I also got the team involved early,",
+        "so they trusted the new pipeline."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s7",
+      "en": "As a result, deployment time dropped from two hours to ten minutes.",
+      "zh": "结果部署时间从两小时降到了十分钟。",
+      "chunks": [
+        "As a result,",
+        "deployment time dropped from two hours to ten minutes."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s8",
+      "en": "Failed releases went down by about eighty percent.",
+      "zh": "发布失败减少了约八成。",
+      "chunks": [
+        "Failed releases went down by about eighty percent."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s9",
+      "en": "What I learned is that people matter as much as tools.",
+      "zh": "我学到的是：人和工具同样重要。",
+      "chunks": [
+        "What I learned is that people matter as much as tools."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "sh-interview-star-s10",
+      "en": "If I did it again, I would measure the baseline earlier.",
+      "zh": "如果再来一次，我会更早测量基线。",
+      "chunks": [
+        "If I did it again,",
+        "I would measure the baseline earlier."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "behavioral"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-interview-star-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-interview-star-s1",
+        "sh-interview-star-s2",
+        "sh-interview-star-s3",
+        "sh-interview-star-s4",
+        "sh-interview-star-s5",
+        "sh-interview-star-s6",
+        "sh-interview-star-s7",
+        "sh-interview-star-s8",
+        "sh-interview-star-s9",
+        "sh-interview-star-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-interview-star-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-interview-star-s1",
+        "sh-interview-star-s2",
+        "sh-interview-star-s3",
+        "sh-interview-star-s4",
+        "sh-interview-star-s5",
+        "sh-interview-star-s6",
+        "sh-interview-star-s7",
+        "sh-interview-star-s8",
+        "sh-interview-star-s9",
+        "sh-interview-star-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-interview-star-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "Let me give you a specific example.",
+        "I also got the team involved early, so they trusted the new pipeline."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-observability-stack",
+  "version": 1,
+  "title": { "en": "Observability: Metrics, Logs, Traces and Alerting", "zh": "可观测性：指标、日志、链路追踪与告警" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 3,
+  "tags": ["monitoring", "observability", "sre", "snmp", "alerting"],
+  "targetRoles": ["sre", "devops-engineer", "infrastructure-engineer"],
+  "location": "noc",
+  "sentences": [
+    { "id": "ob2-s1", "en": "Metrics tell you that something is wrong; logs and traces help you find out why.", "zh": "指标告诉你出了问题；日志和链路追踪帮你找出原因。", "chunks": ["Metrics tell you", "that something is wrong;", "logs and traces help you", "find out why."], "words": [{ "text": "find out", "zh": "查明" }], "grammar": { "zh": "help sb do 不带 to。" }, "sceneNodeId": "prom", "imageId": "img-tech-observability", "difficulty": 3 },
+    { "id": "ob2-s2", "en": "The OpenTelemetry collector receives telemetry from the services and forwards it to the right backend.", "zh": "OpenTelemetry 采集器接收服务的遥测数据，并转发到相应后端。", "chunks": ["The OpenTelemetry collector receives telemetry", "from the services", "and forwards it to the right backend."], "words": [{ "text": "telemetry", "ipa": "/təˈlemətri/", "zh": "遥测数据" }], "grammar": { "zh": "并列谓语。" }, "sceneNodeId": "otel", "difficulty": 3 },
+    { "id": "ob2-s3", "en": "Network devices send SNMP traps and syslog messages to the collectors in each region.", "zh": "网络设备把 SNMP Trap 和 Syslog 消息发送到各区域的采集器。", "chunks": ["Network devices send SNMP traps", "and syslog messages", "to the collectors in each region."], "words": [{ "text": "syslog", "zh": "系统日志协议" }], "grammar": { "zh": "send A to B。" }, "sceneNodeId": "devices", "difficulty": 3 },
+    { "id": "ob2-s4", "en": "Alertmanager groups related alerts so the on-call engineer gets one page instead of fifty.", "zh": "Alertmanager 把相关告警分组，让值班工程师收到一条而不是五十条通知。", "chunks": ["Alertmanager groups related alerts", "so the on-call engineer gets one page", "instead of fifty."], "words": [{ "text": "page", "zh": "（动/名）呼叫值班" }], "grammar": { "zh": "so 表目的/结果。" }, "sceneNodeId": "am", "difficulty": 3 },
+    { "id": "ob2-s5", "en": "A trace shows the path of one request across services, with the time spent in each span.", "zh": "一条链路显示单个请求跨服务的路径，以及每个 span 的耗时。", "chunks": ["A trace shows the path of one request", "across services,", "with the time spent in each span."], "words": [{ "text": "span", "zh": "跨度（链路中的一段）" }], "grammar": { "zh": "过去分词 spent 修饰 time。" }, "sceneNodeId": "tempo", "difficulty": 4 },
+    { "id": "ob2-s6", "en": "We alert on symptoms that users feel, such as error rate and latency, not on every CPU spike.", "zh": "我们针对用户能感知的症状告警，比如错误率和延迟，而不是每次 CPU 峰值。", "chunks": ["We alert on symptoms that users feel,", "such as error rate and latency,", "not on every CPU spike."], "words": [{ "text": "symptom", "zh": "症状" }], "grammar": { "zh": "such as 举例。" }, "sceneNodeId": "am", "difficulty": 3 },
+    { "id": "ob2-s7", "en": "If the monitoring system itself stops, a heartbeat alert notifies us from outside.", "zh": "如果监控系统本身停止，外部的心跳告警会通知我们。", "chunks": ["If the monitoring system itself stops,", "a heartbeat alert", "notifies us from outside."], "words": [{ "text": "heartbeat", "zh": "心跳" }], "grammar": { "zh": "itself 强调。" }, "sceneNodeId": "oncall", "difficulty": 3 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "svc", "label": { "en": "Services", "zh": "服务" }, "shape": "box", "color": "#3b82f6", "position": [-13, 0, -3], "size": [2.4, 2.4, 2.4], "layer": "sources", "description": { "en": "Instrumented with OpenTelemetry SDKs.", "zh": "使用 OpenTelemetry SDK 埋点。" }, "narration": "Our services are instrumented with OpenTelemetry." },
+      { "id": "devices", "label": { "en": "Network devices", "zh": "网络设备" }, "shape": "box", "color": "#64748b", "position": [-13, 0, 3], "size": [2.4, 1.4, 2.4], "layer": "sources", "description": { "en": "Switches and routers: SNMP polling, traps, syslog.", "zh": "交换机与路由器：SNMP 轮询、Trap、Syslog。" }, "narration": "Network devices send SNMP traps and syslog messages to the collectors in each region." },
+      { "id": "otel", "label": { "en": "Collectors", "zh": "采集器" }, "shape": "torus", "color": "#f59e0b", "position": [-7, 1, 0], "size": [2.4, 2.4, 1.2], "layer": "pipeline", "description": { "en": "OpenTelemetry collector plus SNMP/syslog receivers.", "zh": "OpenTelemetry 采集器及 SNMP/Syslog 接收器。" }, "narration": "The collector receives telemetry and forwards it to the right backend." },
+      { "id": "prom", "label": { "en": "Metrics (TSDB)", "zh": "指标（时序库）" }, "shape": "cylinder", "color": "#ef4444", "position": [-1, 0, -5], "size": [2, 2.2, 2], "layer": "storage", "description": { "en": "Prometheus-compatible time-series database.", "zh": "兼容 Prometheus 的时序数据库。" }, "narration": "Metrics tell you that something is wrong." },
+      { "id": "loki", "label": { "en": "Logs", "zh": "日志" }, "shape": "cylinder", "color": "#22c55e", "position": [-1, 0, 0], "size": [2, 2.2, 2], "layer": "storage", "description": { "en": "Central log store with labels.", "zh": "带标签的集中日志存储。" }, "narration": "Logs give the details of individual events." },
+      { "id": "tempo", "label": { "en": "Traces", "zh": "链路追踪" }, "shape": "cylinder", "color": "#a855f7", "position": [-1, 0, 5], "size": [2, 2.2, 2], "layer": "storage", "description": { "en": "Distributed traces with spans.", "zh": "包含 span 的分布式链路。" }, "narration": "A trace shows the path of one request across services, with the time spent in each span." },
+      { "id": "am", "label": { "en": "Alerting", "zh": "告警" }, "shape": "cone", "color": "#f43f5e", "position": [6, 0, -3], "size": [2, 2.4, 2], "layer": "action", "description": { "en": "Rules, grouping, inhibition, routing by team and severity.", "zh": "规则、分组、抑制，按团队与严重度路由。" }, "narration": "We alert on symptoms that users feel. Alertmanager groups related alerts so the on-call engineer gets one page instead of fifty." },
+      { "id": "grafana", "label": { "en": "Dashboards", "zh": "仪表盘" }, "shape": "box", "color": "#f97316", "position": [6, 0, 3], "size": [2.6, 1.8, 0.4], "layer": "action", "description": { "en": "Grafana dashboards per service and SLO.", "zh": "按服务与 SLO 的 Grafana 仪表盘。" }, "narration": "Dashboards show the four golden signals per service." },
+      { "id": "oncall", "label": { "en": "On-call engineer", "zh": "值班工程师" }, "shape": "sphere", "color": "#e2e8f0", "position": [12, 1, 0], "size": [1.8, 1.8, 1.8], "layer": "action", "description": { "en": "Receives pages with runbook links.", "zh": "收到附带运行手册链接的呼叫。" }, "narration": "The on-call engineer gets the page with a runbook link. And if the monitoring system itself stops, a heartbeat alert notifies us from outside." }
+    ],
+    "edges": [
+      { "id": "m1", "from": "svc", "to": "otel", "label": "OTLP", "style": "flow" },
+      { "id": "m2", "from": "devices", "to": "otel", "label": "SNMP/syslog", "style": "flow" },
+      { "id": "m3", "from": "otel", "to": "prom", "style": "flow" },
+      { "id": "m4", "from": "otel", "to": "loki", "style": "flow" },
+      { "id": "m5", "from": "otel", "to": "tempo", "style": "flow" },
+      { "id": "m6", "from": "prom", "to": "am", "label": "rules", "style": "solid" },
+      { "id": "m7", "from": "prom", "to": "grafana", "style": "dashed" },
+      { "id": "m8", "from": "loki", "to": "grafana", "style": "dashed" },
+      { "id": "m9", "from": "tempo", "to": "grafana", "style": "dashed" },
+      { "id": "m10", "from": "am", "to": "oncall", "label": "page", "style": "flow", "color": "#f43f5e" }
+    ],
+    "animations": [
+      { "id": "ob2-alert", "type": "flow", "title": { "en": "From a device failure to a page", "zh": "从设备故障到呼叫值班" }, "path": ["devices", "otel", "prom", "am", "oncall"], "narration": ["A link goes down and the switch sends a trap.", "The collector receives it.", "The metric is stored.", "An alert rule fires and is grouped.", "The on-call engineer is paged."] },
+      { "id": "ob2-collector-fail", "type": "failure", "title": { "en": "Collector outage", "zh": "采集器故障" }, "path": ["otel"], "narration": ["The collector stops. No data means no alerts — that's why a heartbeat alert from outside the system is essential."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [{ "id": "ob2-q1", "question": { "en": "Why does Alertmanager group alerts?", "zh": "Alertmanager 为什么要分组告警？" }, "options": ["To save storage", "So on-call gets one page instead of many", "To delete logs", "To speed up queries"], "answer": 1 }],
+  "speakingExercises": [{ "id": "ob2-sp1", "type": "explain-diagram", "prompt": { "en": "Explain the difference between metrics, logs and traces with one example each.", "zh": "各举一例说明指标、日志、链路追踪的区别。" }, "hints": ["Metrics tell you…", "Logs…", "A trace shows…"] }],
+  "imageRequests": [{ "id": "img-tech-observability", "courseId": "tech-observability-stack", "category": "devops", "prompt": "Observability pipeline: services and network devices sending telemetry to collectors, then metrics, logs and traces stores, alerting and dashboards, on-call engineer", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/devops/img-tech-observability.webp", "altEn": "Observability pipeline", "altZh": "可观测性数据流" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

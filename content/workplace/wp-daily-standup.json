@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-daily-standup",
+  "version": 1,
+  "title": { "en": "Daily Stand-up: Yesterday, Today, Blockers", "zh": "每日站会：昨天、今天、阻塞" },
+  "summary": { "en": "Give a crisp 30-second update, mention a blocker and ask for help without sounding negative.", "zh": "30 秒内给出清晰更新，提出阻塞并寻求帮助而不显得消极。" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 2,
+  "tags": ["standup", "reporting", "status-update", "agile", "meeting"],
+  "targetRoles": ["devops-engineer", "cloud-engineer", "sre", "backend-engineer", "full-stack-engineer"],
+  "location": "conference-room",
+  "characters": ["sarah", "alex", "james", "olivia"],
+  "learningObjectives": [
+    { "en": "Report progress in the yesterday / today / blockers format.", "zh": "按昨天/今天/阻塞的格式汇报。" },
+    { "en": "Ask for help and take discussions offline.", "zh": "请求帮助，并把讨论移到会后。" }
+  ],
+  "scenes": [
+    { "id": "scene-standup", "title": { "en": "9:30 stand-up on a video call", "zh": "9:30 视频站会" }, "description": { "en": "The platform team meets for 15 minutes. Sarah runs the meeting. You are the new cloud engineer.", "zh": "平台团队开 15 分钟站会，Sarah 主持，你是新来的云工程师。" }, "imageId": "img-wp-standup",
+      "roles": [{ "characterId": "sarah", "responsibility": "Facilitator — keeps time and removes blockers" }, { "characterId": "alex", "responsibility": "DevOps — pipelines" }, { "characterId": "james", "responsibility": "Backend — ingestion API" }] }
+  ],
+  "sentences": [
+    { "id": "su-s1", "en": "Yesterday I finished the Terraform module for the new VPC.", "zh": "昨天我完成了新 VPC 的 Terraform 模块。", "chunks": ["Yesterday", "I finished the Terraform module", "for the new VPC."], "words": [{ "text": "finish", "ipa": "/ˈfɪnɪʃ/", "zh": "完成" }, { "text": "module", "ipa": "/ˈmɒdjuːl/", "zh": "模块" }], "grammar": { "en": "Past simple for completed work yesterday.", "zh": "昨天完成的工作用一般过去时。" }, "pattern": "Yesterday I finished ___.", "alternatives": ["Yesterday I wrapped up the Terraform module for the new VPC."], "substitutions": [{ "slot": "the Terraform module", "options": ["the pipeline fix", "the IAM policy review", "the load test"] }], "scenario": { "en": "First part of a stand-up update.", "zh": "站会更新第一部分。" }, "dialogueId": "dlg-standup-main", "imageId": "img-wp-standup", "difficulty": 2 },
+    { "id": "su-s2", "en": "Today I'm going to test it in the staging account.", "zh": "今天我打算在 staging 账号里测试它。", "chunks": ["Today", "I'm going to test it", "in the staging account."], "linking": ["going‿to → gonna (informal speech)"], "words": [{ "text": "staging", "ipa": "/ˈsteɪdʒɪŋ/", "zh": "预发布环境" }], "grammar": { "en": "'be going to' for plans already decided.", "zh": "be going to 表示已决定的计划。" }, "pattern": "Today I'm going to ___.", "alternatives": ["Today I'll be testing it in staging.", "My plan for today is to test it in staging."], "dialogueId": "dlg-standup-main", "difficulty": 2 },
+    { "id": "su-s3", "en": "I'm blocked on the IAM permissions for the deployment role.", "zh": "我被部署角色的 IAM 权限卡住了。", "chunks": ["I'm blocked", "on the IAM permissions", "for the deployment role."], "words": [{ "text": "be blocked on/by", "zh": "被……阻塞" }, { "text": "permission", "ipa": "/pəˈmɪʃn/", "zh": "权限" }], "grammar": { "en": "'blocked on + thing' / 'blocked by + person or thing' are both common.", "zh": "blocked on + 事物 / blocked by + 人或事物 都常用。" }, "pattern": "I'm blocked on ___.", "alternatives": ["The IAM permissions are blocking me.", "I can't move forward until the IAM permissions are approved."], "substitutions": [{ "slot": "the IAM permissions", "options": ["the firewall request", "a code review", "access to the staging cluster"] }], "scenario": { "en": "Announcing a blocker clearly so the facilitator can help.", "zh": "清楚说明阻塞，让主持人可以帮忙。" }, "outputPrompt": { "en": "Say one blocker you really have this week.", "zh": "说一个你本周真实的阻塞。" }, "dialogueId": "dlg-standup-main", "imageId": "img-wp-standup", "difficulty": 2 },
+    { "id": "su-s4", "en": "Could someone from security take a look after the stand-up?", "zh": "站会后安全团队能有人帮忙看一下吗？", "chunks": ["Could someone from security", "take a look", "after the stand-up?"], "words": [{ "text": "take a look", "zh": "看一下" }], "grammar": { "en": "'Could someone…?' is a polite request to the group.", "zh": "Could someone…? 是向全体的礼貌请求。" }, "pattern": "Could someone ___ after the stand-up?", "alternatives": ["Would anyone have five minutes to help me with that?"], "dialogueId": "dlg-standup-main", "difficulty": 2 },
+    { "id": "su-s5", "en": "Let's take that offline so we can keep the stand-up short.", "zh": "这个我们会后再聊，以便站会保持简短。", "chunks": ["Let's take that offline", "so we can keep", "the stand-up short."], "words": [{ "text": "take something offline", "zh": "（把话题）移到会后单独讨论" }], "grammar": { "en": "'keep + object + adjective' — keep the stand-up short.", "zh": "keep + 宾语 + 形容词。" }, "pattern": "Let's take ___ offline.", "alternatives": ["Can we discuss the details after the meeting?", "Let's park that for now."], "dialogueId": "dlg-standup-main", "difficulty": 2 },
+    { "id": "su-s6", "en": "I'm on track to finish the migration by Thursday.", "zh": "我能按计划在周四前完成迁移。", "chunks": ["I'm on track", "to finish the migration", "by Thursday."], "words": [{ "text": "on track", "zh": "按计划进行" }, { "text": "by Thursday", "zh": "周四之前" }], "grammar": { "en": "'by + time' = no later than.", "zh": "by + 时间 = 不晚于。" }, "pattern": "I'm on track to ___ by ___.", "alternatives": ["The migration should be done by Thursday."], "difficulty": 2 },
+    { "id": "su-s7", "en": "No blockers on my side.", "zh": "我这边没有阻塞。", "chunks": ["No blockers", "on my side."], "words": [{ "text": "on my side", "zh": "我这边" }], "grammar": { "en": "A short noun phrase is fine in stand-ups.", "zh": "站会中可以用简短名词短语。" }, "pattern": "No ___ on my side.", "alternatives": ["Nothing blocking me at the moment.", "All good on my end."], "difficulty": 1 },
+    { "id": "su-s8", "en": "I need a bit more time because the tests are failing intermittently.", "zh": "我需要多一点时间，因为测试间歇性失败。", "chunks": ["I need a bit more time", "because the tests", "are failing intermittently."], "words": [{ "text": "intermittently", "ipa": "/ˌɪntəˈmɪtəntli/", "zh": "间歇性地" }], "grammar": { "en": "Present continuous 'are failing' describes an ongoing situation.", "zh": "现在进行时描述仍在发生的情况。" }, "pattern": "I need more time because ___.", "alternatives": ["It's taking longer than expected because of flaky tests."], "difficulty": 3 }
+  ],
+  "dialogues": [
+    { "id": "dlg-standup-main", "title": { "en": "Stand-up (standard)", "zh": "站会（标准版）" }, "difficulty": 2, "sceneId": "scene-standup", "lines": [
+      { "id": "su-l1", "speaker": "sarah", "en": "Morning, everyone. Let's get started. Alex, do you want to go first?", "zh": "大家早。开始吧。Alex，你先来？" },
+      { "id": "su-l2", "speaker": "alex", "en": "Sure. Yesterday I fixed the flaky integration test in the pipeline. Today I'm upgrading the runners. No blockers.", "zh": "好。昨天我修了流水线里不稳定的集成测试。今天升级 runner。没有阻塞。" },
+      { "id": "su-l3", "speaker": "sarah", "en": "Great, thanks. James?", "zh": "好的，谢谢。James？" },
+      { "id": "su-l4", "speaker": "james", "en": "I'm still working on the alert ingestion API. I'm on track to finish it by Thursday.", "zh": "我还在做告警接入 API，能按计划周四前完成。" },
+      { "id": "su-l5", "speaker": "sarah", "en": "Nice. And you? How's the VPC work going?", "zh": "不错。你呢？VPC 的工作进展如何？" },
+      { "id": "su-l6", "speaker": "you", "en": "Yesterday I finished the Terraform module for the new VPC. Today I'm going to test it in the staging account. But I'm blocked on the IAM permissions for the deployment role.", "zh": "昨天我完成了新 VPC 的 Terraform 模块。今天打算在 staging 账号测试。但我被部署角色的 IAM 权限卡住了。" },
+      { "id": "su-l7", "speaker": "sarah", "en": "Okay. Who can help with that?", "zh": "好，谁能帮忙？" },
+      { "id": "su-l8", "speaker": "you", "en": "Could someone from security take a look after the stand-up? I've already opened a ticket.", "zh": "站会后安全团队能有人看一下吗？我已经提了工单。" },
+      { "id": "su-l9", "speaker": "olivia", "en": "I can ping Priya for you. She owns the IAM reviews this week.", "zh": "我可以帮你联系 Priya，她这周负责 IAM 审核。" },
+      { "id": "su-l10", "speaker": "sarah", "en": "Perfect. Let's take the details offline so we can keep the stand-up short. Olivia, you're next.", "zh": "很好。细节会后聊，站会保持简短。Olivia，下一个是你。" }
+    ] },
+    { "id": "dlg-standup-l1", "title": { "en": "Stand-up (simple)", "zh": "站会（简单版）" }, "difficulty": 1, "sceneId": "scene-standup", "lines": [
+      { "id": "su-e1", "speaker": "sarah", "en": "Your turn. What did you do yesterday?", "zh": "到你了。昨天做了什么？" },
+      { "id": "su-e2", "speaker": "you", "en": "I finished the VPC module. Today I will test it.", "zh": "我完成了 VPC 模块，今天测试。" },
+      { "id": "su-e3", "speaker": "sarah", "en": "Any problems?", "zh": "有问题吗？" },
+      { "id": "su-e4", "speaker": "you", "en": "Yes, I need IAM permissions. Can someone help me?", "zh": "有，我需要 IAM 权限，有人能帮我吗？" }
+    ] },
+    { "id": "dlg-standup-l4", "title": { "en": "Stand-up (advanced: negotiating priority)", "zh": "站会（进阶：协商优先级）" }, "difficulty": 4, "sceneId": "scene-standup", "lines": [
+      { "id": "su-a1", "speaker": "you", "en": "Quick heads-up: the IAM approval is now on the critical path. If it doesn't land today, the staging test slips to Monday.", "zh": "提醒一下：IAM 审批现在在关键路径上。如果今天批不下来，staging 测试就要推到周一。" },
+      { "id": "su-a2", "speaker": "sarah", "en": "Understood. Is there anything we can do in parallel?", "zh": "明白。有什么可以并行做的吗？" },
+      { "id": "su-a3", "speaker": "you", "en": "I can run the plan with a read-only role to validate the network part, so we only lose half a day.", "zh": "我可以用只读角色先跑 plan 验证网络部分，这样只损失半天。" },
+      { "id": "su-a4", "speaker": "sarah", "en": "Good idea. I'll escalate the approval with Priya's manager.", "zh": "好主意。我去找 Priya 的经理加急审批。" }
+    ] }
+  ],
+  "patterns": [
+    { "pattern": "Yesterday I ___. Today I'm going to ___. I'm blocked on ___.", "zh": "昨天我…，今天我要…，我被…卡住了。", "example": "Yesterday I reviewed the alert rules. Today I'm going to tune the thresholds. I'm blocked on access to Grafana." },
+    { "pattern": "I'm on track to ___ by ___.", "zh": "我能按计划在…前完成…", "example": "I'm on track to finish the load test by Friday." },
+    { "pattern": "Let's take ___ offline.", "zh": "…会后再聊。", "example": "Let's take the naming discussion offline." }
+  ],
+  "commonMistakes": [
+    { "wrong": "Yesterday I finish the module.", "right": "Yesterday I finished the module.", "note": "Past tense for yesterday." },
+    { "wrong": "I have blocker.", "right": "I have a blocker. / I'm blocked on…", "note": "Countable noun needs an article." },
+    { "wrong": "Long technical explanation in the stand-up.", "right": "One-sentence summary, then 'let's take it offline'.", "note": "Stand-ups are for status, not problem solving." }
+  ],
+  "collocations": [
+    { "id": "col-su-1", "phrase": "take something offline", "zh": "会后单独讨论", "example": "Let's take that offline.", "context": "meeting" },
+    { "id": "col-su-2", "phrase": "be on track", "zh": "按计划进行", "example": "We're on track for the release.", "context": "workplace" },
+    { "id": "col-su-3", "phrase": "open a ticket", "zh": "提工单", "example": "I've opened a ticket with the network team.", "context": "workplace" },
+    { "id": "col-su-4", "phrase": "give a quick heads-up", "zh": "提前提醒一下", "example": "Just a quick heads-up: the release may slip.", "context": "meeting" }
+  ],
+  "listeningTests": [
+    { "id": "su-q1", "question": { "en": "What is blocking the new engineer?", "zh": "新工程师被什么卡住了？" }, "options": ["A failing test", "IAM permissions for the deployment role", "A code review", "Network latency"], "answer": 1, "lineIds": ["su-l6"] },
+    { "id": "su-q2", "question": { "en": "When will James finish the ingestion API?", "zh": "James 什么时候完成接入 API？" }, "options": ["Today", "Tomorrow", "By Thursday", "Next week"], "answer": 2, "lineIds": ["su-l4"] },
+    { "id": "su-q3", "question": { "en": "Who will contact Priya?", "zh": "谁会联系 Priya？" }, "options": ["Sarah", "Alex", "Olivia", "James"], "answer": 2, "lineIds": ["su-l9"] }
+  ],
+  "speakingExercises": [
+    { "id": "su-sp1", "type": "report", "prompt": { "en": "Give your real stand-up update for today in under 30 seconds.", "zh": "用不超过 30 秒说出你今天真实的站会更新。" }, "hints": ["Yesterday I…", "Today I'm going to…", "No blockers / I'm blocked on…"], "timeLimitSec": 30 },
+    { "id": "su-sp2", "type": "retell", "prompt": { "en": "Retell what each person said in the stand-up.", "zh": "复述站会中每个人说的内容。" }, "hints": ["Alex said that…", "James is on track to…"], "modelAnswer": "Alex fixed a flaky test and is upgrading the runners. James is on track to finish the ingestion API by Thursday. The new engineer finished the VPC module but is blocked on IAM permissions, and Olivia will ask Priya to help." }
+  ],
+  "roleplayTasks": [
+    { "id": "su-rp1", "title": { "en": "Your stand-up turn", "zh": "轮到你发言" }, "partner": "sarah", "learnerRole": "Cloud engineer", "goal": { "en": "Report progress and get help with a blocker.", "zh": "汇报进展并就阻塞获得帮助。" }, "turns": [
+      { "id": "su-rp1-t1", "partnerSays": "Your turn. How's it going?", "zh": "到你了，进展如何？", "expectedKeywords": ["yesterday", "today"], "sampleAnswer": "Yesterday I finished the VPC module. Today I'm going to test it in staging." },
+      { "id": "su-rp1-t2", "partnerSays": "Any blockers?", "zh": "有阻塞吗？", "expectedKeywords": ["blocked", "permissions"], "sampleAnswer": "Yes, I'm blocked on the IAM permissions for the deployment role. Could someone from security help after the stand-up?" },
+      { "id": "su-rp1-t3", "partnerSays": "Okay, can you explain the permission issue in detail now?", "zh": "好，你现在能详细说说权限问题吗？", "expectedKeywords": ["offline", "after"], "sampleAnswer": "Sure, but it might take a few minutes. Shall we take it offline right after the stand-up?" }
+    ] }
+  ],
+  "imageRequests": [
+    { "id": "img-wp-standup", "courseId": "wp-daily-standup", "sentenceIds": ["su-s1", "su-s3"], "category": "meetings", "prompt": "A morning stand-up on a video call: five engineers in small tiles, a kanban board shared on screen, one Asian senior engineer speaking", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-wp-standup.webp", "characterIds": ["sarah", "alex", "james", "olivia"], "altEn": "Team stand-up on a video call", "altZh": "团队视频站会" }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

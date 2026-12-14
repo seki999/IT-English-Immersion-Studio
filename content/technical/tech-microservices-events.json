@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-microservices-events",
+  "version": 1,
+  "title": { "en": "Microservices and Event-Driven Architecture", "zh": "微服务与事件驱动架构" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 4,
+  "tags": ["microservices", "development", "api", "message-queue", "architecture"],
+  "targetRoles": ["backend-engineer", "solution-architect", "technical-lead"],
+  "location": "engineering",
+  "sentences": [
+    { "id": "ms-s1", "en": "The API gateway authenticates requests and routes them to the right service.", "zh": "API 网关认证请求并把它们路由到正确的服务。", "chunks": ["The API gateway authenticates requests", "and routes them", "to the right service."], "words": [{ "text": "authenticate", "zh": "认证" }], "grammar": { "zh": "them 指代 requests。" }, "sceneNodeId": "gw", "imageId": "img-tech-microservices", "difficulty": 3 },
+    { "id": "ms-s2", "en": "Each service owns its own database, and no other service reads it directly.", "zh": "每个服务拥有自己的数据库，其他服务不能直接读取。", "chunks": ["Each service owns its own database,", "and no other service", "reads it directly."], "words": [{ "text": "own", "zh": "拥有、负责" }], "grammar": { "zh": "no other + 单数名词。" }, "sceneNodeId": "orderdb", "difficulty": 3 },
+    { "id": "ms-s3", "en": "When an order is created, the order service publishes an event to the message bus.", "zh": "订单创建后，订单服务向消息总线发布一个事件。", "chunks": ["When an order is created,", "the order service publishes an event", "to the message bus."], "words": [{ "text": "publish an event", "zh": "发布事件" }], "grammar": { "zh": "被动语态 is created。" }, "sceneNodeId": "bus", "difficulty": 3 },
+    { "id": "ms-s4", "en": "Consumers process the event independently, so a slow consumer doesn't block the others.", "zh": "消费者独立处理事件，因此一个慢消费者不会阻塞其他消费者。", "chunks": ["Consumers process the event independently,", "so a slow consumer", "doesn't block the others."], "words": [{ "text": "consumer", "zh": "消费者" }], "grammar": { "zh": "the others 指其余的消费者。" }, "sceneNodeId": "notify", "difficulty": 4 },
+    { "id": "ms-s5", "en": "Handlers must be idempotent because the same message can be delivered more than once.", "zh": "处理程序必须是幂等的，因为同一消息可能被投递多次。", "chunks": ["Handlers must be idempotent", "because the same message", "can be delivered more than once."], "words": [{ "text": "idempotent", "ipa": "/ˌaɪdemˈpəʊtənt/", "zh": "幂等的" }], "grammar": { "zh": "被动 can be delivered。" }, "sceneNodeId": "pay", "difficulty": 4 },
+    { "id": "ms-s6", "en": "Messages that keep failing are moved to a dead-letter queue for investigation.", "zh": "持续失败的消息会被移到死信队列以便调查。", "chunks": ["Messages that keep failing", "are moved to a dead-letter queue", "for investigation."], "words": [{ "text": "dead-letter queue", "zh": "死信队列" }], "grammar": { "zh": "that 从句修饰 messages。" }, "sceneNodeId": "dlq", "difficulty": 4 },
+    { "id": "ms-s7", "en": "Distributed tracing lets us follow one order across all the services.", "zh": "分布式追踪让我们能跟踪一个订单经过的所有服务。", "chunks": ["Distributed tracing lets us", "follow one order", "across all the services."], "words": [{ "text": "distributed tracing", "zh": "分布式追踪" }], "grammar": { "zh": "let sb do。" }, "difficulty": 3 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "client", "label": { "en": "Client app", "zh": "客户端" }, "shape": "sphere", "color": "#94a3b8", "position": [-14, 1, 0], "size": [1.6, 1.6, 1.6], "layer": "client", "description": { "en": "Web or mobile client.", "zh": "Web 或移动客户端。" }, "narration": "A customer places an order from the app." },
+      { "id": "gw", "label": { "en": "API gateway", "zh": "API 网关" }, "shape": "cone", "color": "#6366f1", "position": [-9, 0, 0], "size": [2, 2.4, 2], "layer": "edge", "description": { "en": "Authentication, rate limiting, routing.", "zh": "认证、限流、路由。" }, "narration": "The API gateway authenticates requests and routes them to the right service." },
+      { "id": "order", "label": { "en": "Order service", "zh": "订单服务" }, "shape": "box", "color": "#3b82f6", "position": [-3, 0, -3], "size": [2.2, 2.2, 2.2], "layer": "services", "description": { "en": "Creates orders; publishes OrderCreated.", "zh": "创建订单；发布 OrderCreated。" }, "narration": "The order service stores the order and publishes an OrderCreated event." },
+      { "id": "orderdb", "label": { "en": "Order DB", "zh": "订单库" }, "shape": "cylinder", "color": "#1d4ed8", "position": [-3, 0, -8], "size": [1.8, 1.8, 1.8], "layer": "data", "description": { "en": "Owned only by the order service.", "zh": "仅订单服务拥有。" }, "narration": "Each service owns its own database, and no other service reads it directly." },
+      { "id": "bus", "label": { "en": "Message bus", "zh": "消息总线" }, "shape": "torus", "color": "#f59e0b", "position": [3, 1, 0], "size": [3, 3, 1.2], "layer": "messaging", "description": { "en": "Kafka / SNS+SQS / EventBridge.", "zh": "Kafka / SNS+SQS / EventBridge。" }, "narration": "When an order is created, the order service publishes an event to the message bus." },
+      { "id": "pay", "label": { "en": "Payment service", "zh": "支付服务" }, "shape": "box", "color": "#10b981", "position": [9, 0, -4], "size": [2.2, 2.2, 2.2], "layer": "services", "description": { "en": "Consumes OrderCreated; must be idempotent.", "zh": "消费 OrderCreated；必须幂等。" }, "narration": "The payment service consumes the event. Handlers must be idempotent because the same message can be delivered more than once." },
+      { "id": "notify", "label": { "en": "Notification service", "zh": "通知服务" }, "shape": "box", "color": "#ec4899", "position": [9, 0, 4], "size": [2.2, 2.2, 2.2], "layer": "services", "description": { "en": "Sends email; independent consumer.", "zh": "发送邮件；独立消费者。" }, "narration": "Consumers process the event independently, so a slow consumer doesn't block the others." },
+      { "id": "dlq", "label": { "en": "Dead-letter queue", "zh": "死信队列" }, "shape": "cylinder", "color": "#ef4444", "position": [13, 0, 0], "size": [1.6, 1.6, 1.6], "layer": "messaging", "description": { "en": "Holds messages that failed repeatedly.", "zh": "保存多次失败的消息。" }, "narration": "Messages that keep failing are moved to a dead-letter queue for investigation." }
+    ],
+    "edges": [
+      { "id": "s1", "from": "client", "to": "gw", "label": "HTTPS", "style": "flow" },
+      { "id": "s2", "from": "gw", "to": "order", "label": "REST", "style": "flow" },
+      { "id": "s3", "from": "order", "to": "orderdb", "style": "solid" },
+      { "id": "s4", "from": "order", "to": "bus", "label": "OrderCreated", "style": "flow", "color": "#facc15" },
+      { "id": "s5", "from": "bus", "to": "pay", "style": "flow", "color": "#facc15" },
+      { "id": "s6", "from": "bus", "to": "notify", "style": "flow", "color": "#facc15" },
+      { "id": "s7", "from": "notify", "to": "dlq", "label": "after retries", "style": "dashed", "color": "#ef4444" }
+    ],
+    "animations": [
+      { "id": "ms-flow", "type": "flow", "title": { "en": "Order event flow", "zh": "订单事件流" }, "path": ["client", "gw", "order", "bus", "pay"], "narration": ["The customer submits an order.", "The gateway authenticates it.", "The order service saves it.", "It publishes OrderCreated.", "Payment processes it."] },
+      { "id": "ms-fail", "type": "failure", "title": { "en": "Notification service is down", "zh": "通知服务宕机" }, "path": ["notify"], "narration": ["The notification service fails, but orders and payments continue. Its messages wait in the queue and are retried, then go to the dead-letter queue."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [{ "id": "ms-q1", "question": { "en": "Why must handlers be idempotent?", "zh": "处理程序为什么必须幂等？" }, "options": ["For speed", "Messages may be delivered more than once", "To save cost", "Because of the gateway"], "answer": 1 }],
+  "speakingExercises": [{ "id": "ms-sp1", "type": "explain-diagram", "prompt": { "en": "Explain why the notification outage does not stop orders.", "zh": "说明为什么通知服务故障不会阻止下单。" }, "hints": ["asynchronous", "independent consumers", "queue", "retry", "dead-letter queue"] }],
+  "imageRequests": [{ "id": "img-tech-microservices", "courseId": "tech-microservices-events", "category": "development", "prompt": "Microservices diagram: API gateway, order service with its own database, message bus, payment and notification consumers, dead-letter queue", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/development/img-tech-microservices.webp", "altEn": "Event-driven microservices", "altZh": "事件驱动微服务" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

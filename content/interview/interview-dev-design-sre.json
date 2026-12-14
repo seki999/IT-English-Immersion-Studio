@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "interview-dev-design-sre",
+  "version": 1,
+  "title": { "en": "Programming, System Design & SRE Interview Questions", "zh": "编程、系统设计与 SRE 面试题" },
+  "category": "interview",
+  "courseType": "interview-set",
+  "difficulty": 3,
+  "tags": ["interview", "programming", "api", "system-design", "sre", "incident"],
+  "targetRoles": ["backend-engineer", "full-stack-engineer", "sre", "solution-architect", "technical-lead"],
+  "location": "engineering",
+  "characters": ["interviewer"],
+  "interviewQuestions": [
+    {
+      "id": "dev-001", "question": "What makes a good REST API design?", "zh": "什么样的 REST API 设计才算好？", "difficulty": 3,
+      "roles": ["backend-engineer", "full-stack-engineer", "solution-architect"], "category": "programming",
+      "answers": {
+        "basic": "Use clear resource names, the right HTTP methods and status codes, and good documentation.",
+        "standard": "A good REST API is predictable. Resources are nouns, like /orders/123, and HTTP methods express the action: GET reads, POST creates, PUT or PATCH updates, DELETE removes. It returns meaningful status codes — 201 for created, 400 for bad input, 404 for not found, 409 for conflicts — and consistent error bodies. It supports pagination and filtering, is versioned, and is documented with OpenAPI.",
+        "advanced": "Beyond the basics, I focus on contracts and evolution. OpenAPI first, reviewed like code. Idempotency: GET, PUT and DELETE are idempotent by definition, and for POST I support an Idempotency-Key header so retries don't create duplicates. Cursor-based pagination for large collections, ETags for caching and optimistic concurrency, a consistent problem-details error format, and backward-compatible changes only — add fields, never rename. Security: OAuth2 scopes, rate limiting and input validation at the edge."
+      },
+      "experienceTemplate": "In [service], I designed [API]. A design decision I made was [___] because [___].",
+      "explanation": { "en": "Resources, methods, status codes, then idempotency, pagination, versioning.", "zh": "资源、方法、状态码，再到幂等、分页、版本化。" },
+      "vocabulary": [{ "term": "idempotent", "zh": "幂等的" }, { "term": "backward compatible", "zh": "向后兼容的" }, { "term": "pagination", "zh": "分页" }],
+      "collocations": ["design an API", "return a status code", "version an API"],
+      "alternatives": ["For me, a good API is one that clients can use without reading the source code."],
+      "mistakes": [{ "wrong": "POST /getOrders", "right": "GET /orders", "note": "Use nouns for resources and methods for actions." }],
+      "followUps": [{ "id": "dev-001-f1", "q": "PUT versus PATCH?", "a": "PUT replaces the whole resource and is idempotent; PATCH applies a partial update." }],
+      "imageIds": []
+    },
+    {
+      "id": "dev-002", "question": "How do you handle concurrency in Go or Java?", "zh": "你如何在 Go 或 Java 中处理并发？", "difficulty": 4,
+      "roles": ["backend-engineer"], "category": "programming",
+      "answers": {
+        "basic": "In Go I use goroutines and channels; in Java I use threads, executors and synchronized blocks.",
+        "standard": "In Go, I start goroutines for concurrent work and communicate through channels, using sync.WaitGroup to wait and context.Context for cancellation and timeouts. For shared state, I use a mutex. In Java, I use an ExecutorService or CompletableFuture instead of raw threads, and concurrent collections like ConcurrentHashMap. In both, I limit concurrency so we don't overload downstream services.",
+        "advanced": "My first rule is to avoid shared mutable state; when I can't, I protect it clearly. In Go: goroutines with errgroup for structured concurrency, context propagation for deadlines, bounded worker pools, and the race detector in CI. In Java: executors with bounded queues, CompletableFuture or virtual threads on Java 21 for I/O-heavy work, and immutable objects where possible. I watch for classic problems — race conditions, deadlocks from lock ordering, goroutine leaks — and I test with load, not only unit tests."
+      },
+      "experienceTemplate": "In [service], we processed [workload] concurrently using [approach]. We hit [race / leak / deadlock] and fixed it by [___].",
+      "explanation": { "en": "Tools per language + safety principles + common bugs.", "zh": "各语言工具 + 安全原则 + 常见缺陷。" },
+      "vocabulary": [{ "term": "race condition", "zh": "竞态条件" }, { "term": "deadlock", "zh": "死锁" }, { "term": "bounded", "zh": "有上限的" }],
+      "collocations": ["shared mutable state", "propagate a context", "limit concurrency"],
+      "alternatives": ["The safest concurrency is the one with no shared state."],
+      "mistakes": [{ "wrong": "I start a new goroutine for each request to the database without limit.", "right": "I use a bounded worker pool or semaphore.", "note": "Unbounded concurrency causes overload." }],
+      "followUps": [{ "id": "dev-002-f1", "q": "How do you detect a goroutine leak?", "a": "Watch the goroutine count metric, use pprof, and make sure every goroutine can exit via context cancellation." }],
+      "imageIds": []
+    },
+    {
+      "id": "dev-003", "question": "How do you approach a database schema migration in production?", "zh": "你如何在生产环境进行数据库模式迁移？", "difficulty": 3,
+      "roles": ["backend-engineer", "full-stack-engineer", "devops-engineer"], "category": "programming",
+      "answers": {
+        "basic": "I back up the database, test the migration in staging, and run it during a maintenance window.",
+        "standard": "I use versioned migrations with a tool like Flyway or Liquibase, test them on a copy of production data, and make them backward compatible so the old and new application versions can both run. Large tables need care — adding an index or column can lock the table — so I use online methods and run heavy changes at low-traffic times. And I always have a backup and a rollback plan.",
+        "advanced": "I use the expand-and-contract pattern. Expand: add new columns or tables without breaking the old code. Migrate: deploy code that writes to both, backfill in batches with throttling. Switch: read from the new structure, verify. Contract: remove the old column in a later release. For big MySQL tables I use online schema change tools; for PostgreSQL, CREATE INDEX CONCURRENTLY and adding nullable columns. Every migration is in version control, reviewed, rehearsed in staging with production-sized data, and monitored for lock waits and replication lag."
+      },
+      "experienceTemplate": "We migrated [table/system] with [size]. The approach was [___]. A risk we managed was [___].",
+      "explanation": { "en": "Expand → migrate → contract; avoid locks; rehearse.", "zh": "扩展 → 迁移 → 收缩；避免锁表；提前演练。" },
+      "vocabulary": [{ "term": "backfill", "zh": "回填数据" }, { "term": "replication lag", "zh": "复制延迟" }, { "term": "expand and contract", "zh": "扩展-收缩模式" }],
+      "collocations": ["run a migration", "lock a table", "backfill in batches"],
+      "alternatives": ["I never do breaking schema changes in a single step."],
+      "mistakes": [{ "wrong": "We rename the column and deploy the new code at the same time.", "right": "Add the new column first, migrate, then remove the old one later.", "note": "Single-step renames break running instances." }],
+      "followUps": [{ "id": "dev-003-f1", "q": "How would you roll back a migration?", "a": "With expand and contract, rollback usually means redeploying the old code, because the old structure still exists. Destructive steps happen only after the change is proven." }],
+      "imageIds": []
+    },
+    {
+      "id": "dev-004", "question": "How do you write maintainable code in a team?", "zh": "团队中你如何写出可维护的代码？", "difficulty": 2,
+      "roles": ["backend-engineer", "full-stack-engineer", "technical-lead"], "category": "programming",
+      "answers": {
+        "basic": "Clear names, small functions, tests and code reviews.",
+        "standard": "I write code for the next reader: clear names, small functions with one responsibility, and comments that explain why, not what. I add automated tests for important logic, follow the team's style with linters and formatters, and keep pull requests small so they're easy to review.",
+        "advanced": "Maintainability is mostly about reducing the cost of change. I keep boundaries clear — domain logic separate from frameworks and I/O — so it's testable. I write tests at the right level: unit tests for logic, a few integration tests for wiring. Small, focused pull requests with a good description. Linters and formatters in CI so reviews focus on design. And I record important decisions in short ADRs so future engineers know why, not just what."
+      },
+      "experienceTemplate": "In my team, I introduced [practice]. It helped because [___].",
+      "explanation": { "en": "Readability, tests, small PRs, decision records.", "zh": "可读性、测试、小 PR、决策记录。" },
+      "vocabulary": [{ "term": "single responsibility", "zh": "单一职责" }, { "term": "ADR (architecture decision record)", "zh": "架构决策记录" }, { "term": "cost of change", "zh": "变更成本" }],
+      "collocations": ["keep pull requests small", "write tests", "record a decision"],
+      "alternatives": ["I optimise for the person who reads the code next year."],
+      "mistakes": [{ "wrong": "Comments should explain what each line do.", "right": "Comments should explain why the code does something.", "note": "Also: 'each line does'." }],
+      "followUps": [{ "id": "dev-004-f1", "q": "What do you look for in a code review?", "a": "Correctness, readability, tests, security issues, and whether the design fits the rest of the system — style is left to the linter." }],
+      "imageIds": []
+    },
+    {
+      "id": "dev-005", "question": "What is the difference between SQL and NoSQL databases like DynamoDB, and how do you choose?", "zh": "SQL 与 DynamoDB 等 NoSQL 数据库有何区别？如何选择？", "difficulty": 3,
+      "roles": ["backend-engineer", "solution-architect", "cloud-engineer"], "category": "programming",
+      "answers": {
+        "basic": "SQL databases have tables and relations. NoSQL like DynamoDB is key-value and scales easily.",
+        "standard": "Relational databases like PostgreSQL and MySQL use schemas, joins and strong transactions, which suits complex queries and business data. DynamoDB is a key-value and document store: you design the table around access patterns, it scales almost without limit, and latency is predictable, but there are no joins and ad-hoc queries are limited. I choose by access patterns, consistency needs and scale.",
+        "advanced": "The key question is whether you know your access patterns. If queries are varied and evolving, with reporting and joins, PostgreSQL is usually right — and it scales further than many teams think. If access patterns are known, simple and very high volume — sessions, device state, event lookups — DynamoDB gives consistent single-digit millisecond latency with little operations. DynamoDB modelling is different: single-table design, partition keys that spread load, GSIs for extra patterns. Mixing both is common: Postgres for the system of record, DynamoDB for hot lookups."
+      },
+      "experienceTemplate": "In [project] we chose [database] because [access pattern / scale / consistency]. In hindsight, [___].",
+      "explanation": { "en": "Choose by access patterns, consistency and scale, not by trend.", "zh": "根据访问模式、一致性和规模选择，而不是跟风。" },
+      "vocabulary": [{ "term": "access pattern", "zh": "访问模式" }, { "term": "partition key", "zh": "分区键" }, { "term": "system of record", "zh": "主数据存储" }],
+      "collocations": ["model data", "design for access patterns", "scale horizontally"],
+      "alternatives": ["It depends on how the data will be read."],
+      "mistakes": [{ "wrong": "NoSQL has no schema, so we don't need to design.", "right": "NoSQL needs even more careful design around access patterns.", "note": "Schema-less is not design-less." }],
+      "followUps": [{ "id": "dev-005-f1", "q": "What is a hot partition?", "a": "When too much traffic goes to one partition key, exceeding its throughput; you fix it with a better key design or write sharding." }],
+      "imageIds": []
+    },
+    {
+      "id": "sd-001", "question": "Design a monitoring and alerting system for thousands of servers and network devices.", "zh": "为成千上万台服务器和网络设备设计监控告警系统。", "difficulty": 4,
+      "roles": ["solution-architect", "sre", "infrastructure-engineer", "technical-lead"], "category": "system-design",
+      "answers": {
+        "basic": "Collect metrics and logs from devices, store them in a time-series database, show dashboards, and send alerts by rules.",
+        "standard": "I'd separate collection, ingestion, storage, alerting and visualisation. Collection: agents or exporters on servers, SNMP polling and traps plus syslog for network devices, and TCP checks for reachability. Ingestion: a queue like Kafka to absorb spikes. Storage: a time-series database such as Prometheus with long-term storage, and a log store. Alerting: rules evaluated centrally, routed by severity and team, with deduplication. Visualisation: Grafana dashboards.",
+        "advanced": "First, requirements: number of targets, metrics per target, scrape interval, retention, and alert latency — for example 10,000 targets × 500 series every 30 seconds is about 170,000 samples per second. Architecture: regional collectors close to the devices for SNMP and syslog, agents pushing via OpenTelemetry for hosts, a durable buffer, horizontally scalable TSDB like Mimir or VictoriaMetrics, and object storage for long retention. Alertmanager-style routing with grouping, inhibition and silences to prevent alert storms; alerts based on symptoms and SLOs, not every threshold. And the monitoring system itself is monitored from outside — a dead-man's switch alert if no data arrives."
+      },
+      "experienceTemplate": "In my monitoring project, we handled [scale] using [design]. The hardest part was [alert noise / scale / devices], solved by [___].",
+      "explanation": { "en": "Start with numbers, split the pipeline, handle alert noise, monitor the monitor.", "zh": "先估算规模，再拆分流水线，处理告警噪声，监控系统自身也要被监控。" },
+      "vocabulary": [{ "term": "time-series database", "zh": "时序数据库" }, { "term": "alert storm", "zh": "告警风暴" }, { "term": "dead-man's switch", "zh": "失联报警（心跳告警）" }],
+      "collocations": ["poll a device", "route an alert", "deduplicate alerts"],
+      "alternatives": ["Let me clarify the scale and requirements first."],
+      "mistakes": [{ "wrong": "Alert on every metric threshold.", "right": "Alert on user-facing symptoms; use thresholds for dashboards and tickets.", "note": "Too many alerts means no one reacts." }],
+      "followUps": [{ "id": "sd-001-f1", "q": "How do you prevent an alert storm when a core switch fails?", "a": "Group related alerts and use inhibition rules, so the core-switch alert suppresses alerts from devices behind it." }],
+      "imageIds": [], "diagramCourseId": "tech-observability-stack"
+    },
+    {
+      "id": "sd-002", "question": "How would you design a URL shortener?", "zh": "你会如何设计一个短链接服务？", "difficulty": 3,
+      "roles": ["backend-engineer", "solution-architect", "full-stack-engineer"], "category": "system-design",
+      "answers": {
+        "basic": "Generate a short code, store it with the original URL in a database, and redirect when someone visits the code.",
+        "standard": "Two APIs: create, which returns a short code, and redirect, which returns an HTTP 301 or 302. The code can come from a counter encoded in base62, or a random string checked for collisions. Data is a simple key-value mapping, so DynamoDB or a sharded relational table works. Reads are much more frequent than writes, so I'd put a cache and a CDN in front of the redirect path.",
+        "advanced": "Requirements first: say 100 million new links a month, a 100:1 read-write ratio, and low-latency redirects. Seven base62 characters give over 3.5 trillion codes. For generation, I'd use pre-allocated ID ranges per server to avoid coordination, encoded in base62. Storage: a key-value store partitioned by code. The read path: CDN and Redis cache, which handle most traffic. Analytics go asynchronously to a queue so redirects stay fast. And abuse handling — rate limits and malware URL checks — matters in practice."
+      },
+      "experienceTemplate": "(Design question — no experience slot needed.) Structure: requirements → API → data model → scaling → extras.",
+      "explanation": { "en": "Use the standard flow: requirements, estimates, API, data, scaling, trade-offs.", "zh": "用标准流程：需求、估算、API、数据、扩展、权衡。" },
+      "vocabulary": [{ "term": "read-heavy", "zh": "读多写少" }, { "term": "collision", "zh": "冲突（重复）" }, { "term": "base62 encoding", "zh": "base62 编码" }],
+      "collocations": ["estimate traffic", "cache hot keys", "partition by key"],
+      "alternatives": ["Before designing, I'd like to confirm a few requirements."],
+      "mistakes": [{ "wrong": "Start drawing boxes immediately.", "right": "Clarify requirements and scale first.", "note": "Interviewers evaluate your process." }],
+      "followUps": [{ "id": "sd-002-f1", "q": "301 or 302?", "a": "301 is cached by browsers, reducing load but hiding clicks from analytics; 302 keeps every click visible. I'd choose based on whether analytics matter." }],
+      "imageIds": []
+    },
+    {
+      "id": "sd-003", "question": "When would you split a monolith into microservices?", "zh": "什么时候应该把单体应用拆分为微服务？", "difficulty": 4,
+      "roles": ["solution-architect", "technical-lead", "backend-engineer"], "category": "system-design",
+      "answers": {
+        "basic": "When the application is too big for one team and parts need to scale or be deployed independently.",
+        "standard": "I'd split when there's a clear reason: several teams blocking each other in one codebase, parts with very different scaling needs, or the need to deploy some components independently and frequently. Microservices add network calls, distributed data and operational complexity, so a well-structured modular monolith is often better for small teams.",
+        "advanced": "Microservices are an organisational tool as much as a technical one. Signals to split: team boundaries — Conway's law — release coupling, different scaling or reliability requirements, and a domain with clear bounded contexts. Before splitting, I'd modularise inside the monolith and make the boundaries real. Then extract with the strangler-fig pattern: route one capability to a new service, own its data, communicate via APIs or events, and only then remove the old code. The prerequisites are CI/CD, observability with tracing, and on-call ownership per service — without them you get a distributed monolith."
+      },
+      "experienceTemplate": "In [system], we [split / decided not to split] because [___]. The result was [___].",
+      "explanation": { "en": "Reasons to split, costs, modular monolith, strangler-fig pattern.", "zh": "拆分理由、代价、模块化单体、绞杀者模式。" },
+      "vocabulary": [{ "term": "bounded context", "zh": "限界上下文" }, { "term": "strangler-fig pattern", "zh": "绞杀者模式" }, { "term": "distributed monolith", "zh": "分布式单体（反模式）" }],
+      "collocations": ["split a monolith", "own its data", "deploy independently"],
+      "alternatives": ["Only when the benefits outweigh the operational cost."],
+      "mistakes": [{ "wrong": "Microservices are always more modern, so we should use them.", "right": "Choose microservices when team and scaling needs justify the complexity.", "note": "Show judgement." }],
+      "followUps": [{ "id": "sd-003-f1", "q": "How do services share data?", "a": "Each service owns its database; others get data through APIs or by consuming events, not by reading the tables directly." }],
+      "imageIds": [], "diagramCourseId": "tech-microservices-events"
+    },
+    {
+      "id": "sd-004", "question": "How would you design a retrieval-augmented generation (RAG) system for internal documents?", "zh": "你会如何为内部文档设计 RAG 系统？", "difficulty": 4,
+      "roles": ["solution-architect", "backend-engineer", "technical-lead"], "category": "system-design",
+      "answers": {
+        "basic": "Split documents into chunks, create embeddings, store them in a vector database, retrieve relevant chunks and send them to the LLM with the question.",
+        "standard": "There are two pipelines. Ingestion: load documents, split them into chunks, create embeddings, and store them with metadata in a vector store. Query: embed the user's question, retrieve the most similar chunks, optionally re-rank them, and pass them to the LLM in the prompt with instructions to answer only from the context and cite sources. Access control matters — users should only retrieve documents they're allowed to see.",
+        "advanced": "Ingestion: connectors per source, parsing that keeps structure such as headings and tables, chunking by section with overlap, embeddings plus metadata like source, ACL and date, stored in a vector index with hybrid keyword search. Query: query rewriting, hybrid retrieval, re-ranking, permission filtering before the LLM ever sees text, then generation with citations. Quality: an evaluation set of real questions, measuring retrieval recall and answer faithfulness, and monitoring for hallucinations. Security: no secrets in the index, prompt-injection defences for untrusted documents, and logging without storing sensitive prompts unnecessarily."
+      },
+      "experienceTemplate": "In [project / prototype], I built [part of RAG]. A lesson was [chunking / evaluation / access control].",
+      "explanation": { "en": "Ingestion pipeline + query pipeline + evaluation + security.", "zh": "入库流水线 + 查询流水线 + 评估 + 安全。" },
+      "vocabulary": [{ "term": "embedding", "zh": "向量嵌入" }, { "term": "re-ranking", "zh": "重排序" }, { "term": "hallucination", "zh": "幻觉（模型编造）" }],
+      "collocations": ["retrieve relevant chunks", "ground the answer", "evaluate faithfulness"],
+      "alternatives": ["RAG lets the model answer from our documents instead of from memory."],
+      "mistakes": [{ "wrong": "Put all documents into the prompt.", "right": "Retrieve only the relevant, permitted chunks.", "note": "Context windows and access control both matter." }],
+      "followUps": [{ "id": "sd-004-f1", "q": "How do you know if your RAG system is good?", "a": "A labelled set of real questions: measure whether the right chunks are retrieved, whether answers are faithful to them, and collect user feedback." }],
+      "imageIds": [], "diagramCourseId": "tech-rag-llm"
+    },
+    {
+      "id": "sre-001", "question": "What are SLIs, SLOs and error budgets?", "zh": "什么是 SLI、SLO 和错误预算？", "difficulty": 3,
+      "roles": ["sre", "devops-engineer", "technical-lead"], "category": "sre-troubleshooting",
+      "answers": {
+        "basic": "An SLI is a measurement, an SLO is the target, and the error budget is how much failure is allowed.",
+        "standard": "An SLI, service level indicator, is a metric that reflects user experience, like the percentage of successful requests or requests faster than 300 milliseconds. An SLO is the target for that SLI over a period, for example 99.9% over 30 days. The error budget is what's left: 0.1%, about 43 minutes of failure a month. If we burn the budget too fast, we slow down releases and focus on reliability.",
+        "advanced": "SLIs should measure what users feel — availability and latency at the edge, not CPU. The SLO is an internal target, usually stricter than the external SLA. The error budget turns reliability into a shared decision between product and engineering: while budget remains, we ship; when it's exhausted, reliability work takes priority. For alerting I use multi-window burn-rate alerts — for example page if we're burning budget 14 times faster than normal over one hour — which catches serious problems quickly without paging on every blip."
+      },
+      "experienceTemplate": "For [service], we defined the SLI as [___] and the SLO as [___]. It changed [how we prioritised / alerted] by [___].",
+      "explanation": { "en": "Definitions + example numbers + how it changes decisions.", "zh": "定义 + 示例数字 + 如何影响决策。" },
+      "vocabulary": [{ "term": "error budget", "zh": "错误预算" }, { "term": "burn rate", "zh": "预算消耗速率" }, { "term": "SLA", "zh": "服务等级协议（对外承诺）" }],
+      "collocations": ["define an SLO", "burn the error budget", "page on-call"],
+      "alternatives": ["SLOs let us agree on how reliable is reliable enough."],
+      "mistakes": [{ "wrong": "Our SLO is 100%.", "right": "100% is unrealistic; choose a target users actually need.", "note": "It also blocks all change." }],
+      "followUps": [{ "id": "sre-001-f1", "q": "What happens when the error budget is exhausted?", "a": "We agreed beforehand: feature releases pause except fixes, and the team works on the top reliability issues until the budget recovers." }],
+      "imageIds": []
+    },
+    {
+      "id": "sre-002", "question": "Walk me through how you would investigate a sudden increase in API latency.", "zh": "请讲解你如何调查 API 延迟突然上升。", "difficulty": 3,
+      "roles": ["sre", "backend-engineer", "devops-engineer"], "category": "sre-troubleshooting",
+      "answers": {
+        "basic": "I check dashboards, recent deployments, database performance and logs.",
+        "standard": "First, scope: is it all endpoints or one, all users or one region, and when did it start? Then I check what changed at that time — deployments, config, traffic, dependencies. I look at the four golden signals: latency, traffic, errors and saturation. Traces show which span got slower — often the database or a downstream API. If users are affected, I mitigate first, for example by rolling back, and investigate the root cause after.",
+        "advanced": "I'd follow a structured approach. Confirm and scope with percentile latency — p50 vs. p99 tells you whether it's everyone or a tail problem. Correlate with changes: deploys, feature flags, config, traffic mix, upstream incidents. Use USE for resources and RED for services. Distributed tracing points to the slow span; then go deep: slow query log and lock waits for the database, connection pool saturation, GC pauses, CPU throttling from container limits, DNS or TLS handshake time to dependencies. Mitigate early — rollback, scale out, shed load — and keep a timeline for the post-incident review."
+      },
+      "experienceTemplate": "Once latency increased because of [___]. I found it by [signal/tool]. We mitigated by [___] and prevented it by [___].",
+      "explanation": { "en": "Scope → what changed → signals → traces → mitigate → root cause.", "zh": "界定范围 → 查变更 → 看信号 → 追踪 → 先止血 → 找根因。" },
+      "vocabulary": [{ "term": "p99 latency", "zh": "99 分位延迟" }, { "term": "saturation", "zh": "饱和度" }, { "term": "mitigate", "zh": "缓解、止血" }],
+      "collocations": ["golden signals", "slow span", "shed load"],
+      "alternatives": ["I separate mitigation from root-cause analysis."],
+      "mistakes": [{ "wrong": "I restart all servers first.", "right": "Restart only as a deliberate mitigation, after capturing evidence.", "note": "Restarts can destroy evidence." }],
+      "followUps": [{ "id": "sre-002-f1", "q": "What is CPU throttling in Kubernetes?", "a": "When a container hits its CPU limit, the kernel's CFS quota pauses it, which shows up as latency spikes even when average CPU looks fine." }],
+      "imageIds": [], "diagramCourseId": "tech-observability-stack"
+    },
+    {
+      "id": "sre-003", "question": "What does a good post-incident review look like?", "zh": "一份好的事后复盘是什么样的？", "difficulty": 3,
+      "roles": ["sre", "devops-engineer", "technical-lead", "project-manager"], "category": "sre-troubleshooting",
+      "answers": {
+        "basic": "It explains what happened, the root cause, and actions to prevent it, without blaming people.",
+        "standard": "A good review is blameless and factual. It includes a summary, the customer impact, a timeline, the root cause and contributing factors, what went well and what didn't, and concrete action items with owners and due dates. The goal is to improve the system, not to find someone to blame.",
+        "advanced": "It's blameless — we assume people made reasonable decisions with the information they had and look for system conditions that made the mistake possible. Structure: impact in user terms, detection, response and recovery timeline with timestamps, root cause and contributing factors — often more than one — and 'where we got lucky'. Action items are few, specific, owned and tracked to completion, prioritised by risk reduction. We share it widely, because the learning is the value, and we review whether past actions actually reduced repeat incidents."
+      },
+      "experienceTemplate": "In our team, post-incident reviews included [___]. One action item that made a real difference was [___].",
+      "explanation": { "en": "Blameless, timeline, root cause + contributing factors, tracked actions.", "zh": "不追责、时间线、根因与诱因、可跟踪的改进项。" },
+      "vocabulary": [{ "term": "blameless", "zh": "不追责的" }, { "term": "contributing factor", "zh": "促成因素" }, { "term": "action item", "zh": "改进行动项" }],
+      "collocations": ["conduct a review", "identify the root cause", "track action items"],
+      "alternatives": ["The point is learning, not blame."],
+      "mistakes": [{ "wrong": "Root cause: human error.", "right": "Explain why the system allowed the error — missing validation, unclear runbook, no safeguard.", "note": "'Human error' is where the analysis starts, not ends." }],
+      "followUps": [{ "id": "sre-003-f1", "q": "How do you make sure action items get done?", "a": "Each has one owner and a date, they live in the normal backlog, and we review open items in the weekly ops meeting." }],
+      "imageIds": []
+    },
+    {
+      "id": "sre-004", "question": "How do you reduce alert fatigue for an on-call team?", "zh": "你如何减少值班团队的告警疲劳？", "difficulty": 3,
+      "roles": ["sre", "devops-engineer", "infrastructure-engineer"], "category": "sre-troubleshooting",
+      "answers": {
+        "basic": "Remove useless alerts and only page for important problems.",
+        "standard": "Every page must be urgent, actionable and user-impacting. I review alerts regularly: delete those nobody acts on, turn warnings into tickets or dashboard items, group related alerts, and tune thresholds with duration so short spikes don't page. Each alert links to a runbook. We track pages per shift to see whether it's improving.",
+        "advanced": "I start with data: export the last month of pages and classify each as actionable, duplicate, or noise. Then: move paging to symptom-based SLO burn-rate alerts; downgrade cause-based alerts to tickets; group and inhibit — one alert per incident, not fifty; add 'for' durations and hysteresis; fix the flapping sources at their root; and require a runbook link and an owner for every paging rule. A weekly on-call handover reviews noisy alerts, and a target like 'fewer than two pages per shift' keeps it visible."
+      },
+      "experienceTemplate": "Our on-call received about [number] alerts per [week]. We reduced it to [number] by [___].",
+      "explanation": { "en": "Actionable pages only; data-driven clean-up; runbooks; tracking.", "zh": "只对可行动的问题呼叫；数据驱动清理；运行手册；持续跟踪。" },
+      "vocabulary": [{ "term": "alert fatigue", "zh": "告警疲劳" }, { "term": "actionable", "zh": "可采取行动的" }, { "term": "runbook", "zh": "运行手册" }],
+      "collocations": ["page the on-call", "tune a threshold", "silence an alert"],
+      "alternatives": ["If an alert doesn't need a human right now, it shouldn't page."],
+      "mistakes": [{ "wrong": "We send all alerts to everyone to be safe.", "right": "Route alerts to the owning team by severity.", "note": "When everyone is notified, nobody owns it." }],
+      "followUps": [{ "id": "sre-004-f1", "q": "What should a runbook contain?", "a": "What the alert means, how to verify impact, first mitigation steps, how to escalate, and links to dashboards." }],
+      "imageIds": []
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

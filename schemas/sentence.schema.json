@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seki999.github.io/IT-English-Immersion-Studio/schemas/sentence.schema.json",
+  "title": "IT English Immersion Studio — sentence",
+  "description": "A sentence with seven-layer annotations. Schema version 1.0.0. Generated from src/types/schema.ts — do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "zh": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "linking": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "ipa": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "text",
+          "zh"
+        ]
+      }
+    },
+    "grammar": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "zh": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "pattern": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 600
+      }
+    },
+    "substitutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "options": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          }
+        },
+        "required": [
+          "slot",
+          "options"
+        ]
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "zh": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "dialogueId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "outputPrompt": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "zh": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "imageId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "sceneNodeId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 40
+      }
+    }
+  },
+  "required": [
+    "id",
+    "en",
+    "zh"
+  ]
+}

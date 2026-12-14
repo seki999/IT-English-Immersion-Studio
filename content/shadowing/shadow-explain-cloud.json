@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-explain-cloud",
+  "version": 1,
+  "title": {
+    "en": "Explaining Cloud Architecture Shadowing",
+    "zh": "讲解云架构跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Explain an architecture from the outside in.",
+    "zh": "10 个地道句子，用于跟读与复述。由外向内讲解架构。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 4,
+  "tags": [
+    "shadowing",
+    "technical",
+    "aws",
+    "architecture"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Explain an architecture from the outside in.",
+      "zh": "由外向内讲解架构。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-explain-cloud-s1",
+      "en": "Let me walk you through the architecture from the outside in.",
+      "zh": "我由外向内带您过一遍架构。",
+      "chunks": [
+        "Let me walk you through the architecture from the outside in."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s2",
+      "en": "Traffic comes in through a CDN and then hits the application load balancer.",
+      "zh": "流量先经过 CDN，再到应用负载均衡器。",
+      "chunks": [
+        "Traffic comes in through a CDN and then hits the application load balancer."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s3",
+      "en": "The load balancer sits in public subnets across three availability zones.",
+      "zh": "负载均衡器位于跨三个可用区的公有子网。",
+      "chunks": [
+        "The load balancer sits in public subnets across three availability zones."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s4",
+      "en": "The application runs on EKS in private subnets.",
+      "zh": "应用运行在私有子网中的 EKS 上。",
+      "chunks": [
+        "The application runs on EKS in private subnets."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s5",
+      "en": "The pods talk to the database through a private endpoint.",
+      "zh": "Pod 通过私有终端节点访问数据库。",
+      "chunks": [
+        "The pods talk to the database through a private endpoint."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s6",
+      "en": "Outbound traffic goes through NAT gateways, one per zone.",
+      "zh": "出站流量经过 NAT 网关，每个可用区一个。",
+      "chunks": [
+        "Outbound traffic goes through NAT gateways,",
+        "one per zone."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s7",
+      "en": "Everything is defined in Terraform and deployed through the pipeline.",
+      "zh": "一切都在 Terraform 中定义并通过流水线部署。",
+      "chunks": [
+        "Everything is defined in Terraform and deployed through the pipeline."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s8",
+      "en": "If one zone fails, the other two can handle the full load.",
+      "zh": "如果一个可用区故障，另外两个能承担全部负载。",
+      "chunks": [
+        "If one zone fails,",
+        "the other two can handle the full load."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s9",
+      "en": "The main trade-off here is cost versus resilience.",
+      "zh": "这里主要的权衡是成本与韧性。",
+      "chunks": [
+        "The main trade-off here is cost versus resilience."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    },
+    {
+      "id": "sh-explain-cloud-s10",
+      "en": "Does that make sense so far?",
+      "zh": "到目前为止讲得清楚吗？",
+      "chunks": [
+        "Does that make sense so far?"
+      ],
+      "difficulty": 4,
+      "tags": [
+        "technical",
+        "aws",
+        "architecture"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-explain-cloud-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-explain-cloud-s1",
+        "sh-explain-cloud-s2",
+        "sh-explain-cloud-s3",
+        "sh-explain-cloud-s4",
+        "sh-explain-cloud-s5",
+        "sh-explain-cloud-s6",
+        "sh-explain-cloud-s7",
+        "sh-explain-cloud-s8",
+        "sh-explain-cloud-s9",
+        "sh-explain-cloud-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-explain-cloud-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-explain-cloud-s1",
+        "sh-explain-cloud-s2",
+        "sh-explain-cloud-s3",
+        "sh-explain-cloud-s4",
+        "sh-explain-cloud-s5",
+        "sh-explain-cloud-s6",
+        "sh-explain-cloud-s7",
+        "sh-explain-cloud-s8",
+        "sh-explain-cloud-s9",
+        "sh-explain-cloud-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-explain-cloud-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "Let me walk you through the architecture from the outside in.",
+        "Outbound traffic goes through NAT gateways, one per zone."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

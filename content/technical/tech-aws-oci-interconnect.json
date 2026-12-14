@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-aws-oci-interconnect",
+  "version": 1,
+  "title": { "en": "Private Connectivity Between AWS and OCI", "zh": "AWS 与 OCI 之间的私有网络连接" },
+  "summary": { "en": "VPC → VGW → DXGW → private VIF → Direct Connect → colocation cross-connect → FastConnect → DRG → VCN, explained step by step with BGP.", "zh": "逐步讲解 VPC → VGW → DXGW → 私有 VIF → Direct Connect → 机房交叉连接 → FastConnect → DRG → VCN 及 BGP。" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 4,
+  "tags": ["aws", "oci", "networking", "direct-connect", "fastconnect", "multi-cloud", "cloud"],
+  "targetRoles": ["cloud-engineer", "infrastructure-engineer", "solution-architect"],
+  "location": "cloud-center",
+  "characters": ["david"],
+  "sourceNotes": ["AWS Direct Connect: private VIF attaches to a Direct Connect gateway, which associates with a virtual private gateway or transit gateway.", "OCI FastConnect: virtual circuit terminates on a Dynamic Routing Gateway (DRG) attached to the VCN.", "Both clouds offer connections in Tokyo; the two meet through a colocation cross-connect or an exchange/partner provider. BGP is used on each virtual interface."],
+  "learningObjectives": [
+    { "en": "Name each component on the path and what it does.", "zh": "说出路径上每个组件及其作用。" },
+    { "en": "Explain the design and its redundancy in English in two minutes.", "zh": "用两分钟英语讲解该设计及其冗余。" }
+  ],
+  "sentences": [
+    { "id": "ic-s1", "en": "Traffic leaves the AWS VPC through a virtual private gateway, or VGW.", "zh": "流量通过虚拟私有网关（VGW）离开 AWS VPC。", "chunks": ["Traffic leaves the AWS VPC", "through a virtual private gateway,", "or VGW."], "words": [{ "text": "virtual private gateway", "zh": "虚拟私有网关" }], "grammar": { "zh": "through 表示“经由”。" }, "sceneNodeId": "vgw", "imageId": "img-tech-interconnect", "difficulty": 3 },
+    { "id": "ic-s2", "en": "The VGW is associated with a Direct Connect gateway, which can serve VPCs in multiple regions.", "zh": "VGW 关联到 Direct Connect 网关，后者可服务多个区域的 VPC。", "chunks": ["The VGW is associated", "with a Direct Connect gateway,", "which can serve VPCs", "in multiple regions."], "words": [{ "text": "be associated with", "zh": "与……关联" }], "grammar": { "zh": "which 引导非限制性定语从句，补充说明 DXGW。" }, "sceneNodeId": "dxgw", "difficulty": 4 },
+    { "id": "ic-s3", "en": "A private virtual interface carries the traffic over the Direct Connect connection and exchanges routes with BGP.", "zh": "私有虚拟接口通过 Direct Connect 连接承载流量，并用 BGP 交换路由。", "chunks": ["A private virtual interface", "carries the traffic", "over the Direct Connect connection", "and exchanges routes with BGP."], "words": [{ "text": "exchange routes", "zh": "交换路由" }, { "text": "BGP", "zh": "边界网关协议" }], "grammar": { "zh": "两个并列谓语 carries 与 exchanges 共用主语。" }, "sceneNodeId": "vif", "difficulty": 4 },
+    { "id": "ic-s4", "en": "In the colocation facility, a cross-connect links the AWS router to the OCI router or to a partner network.", "zh": "在托管机房内，交叉连接把 AWS 路由器连接到 OCI 路由器或合作伙伴网络。", "chunks": ["In the colocation facility,", "a cross-connect links", "the AWS router", "to the OCI router or to a partner network."], "words": [{ "text": "cross-connect", "zh": "交叉连接（物理跳线）" }, { "text": "colocation facility", "zh": "托管机房" }], "grammar": { "zh": "link A to B 把 A 连到 B。" }, "sceneNodeId": "colo", "difficulty": 4 },
+    { "id": "ic-s5", "en": "On the OCI side, a FastConnect virtual circuit terminates on the Dynamic Routing Gateway, or DRG.", "zh": "在 OCI 一侧，FastConnect 虚拟线路终结于动态路由网关（DRG）。", "chunks": ["On the OCI side,", "a FastConnect virtual circuit", "terminates on the Dynamic Routing Gateway,", "or DRG."], "words": [{ "text": "terminate on", "zh": "终结于" }], "grammar": { "zh": "terminate on 在网络语境中表示线路的终点。" }, "sceneNodeId": "drg", "difficulty": 4 },
+    { "id": "ic-s6", "en": "The DRG is attached to the VCN, and route tables send traffic for AWS prefixes to the DRG.", "zh": "DRG 挂接到 VCN，路由表把去往 AWS 网段的流量发给 DRG。", "chunks": ["The DRG is attached to the VCN,", "and route tables send traffic", "for AWS prefixes", "to the DRG."], "words": [{ "text": "prefix", "zh": "网段前缀" }, { "text": "be attached to", "zh": "挂接到" }], "grammar": { "zh": "send X to Y 把 X 发往 Y。" }, "sceneNodeId": "vcn", "difficulty": 4 },
+    { "id": "ic-s7", "en": "The CIDR ranges on both sides must not overlap, otherwise routing becomes ambiguous.", "zh": "两侧的 CIDR 范围不能重叠，否则路由会产生歧义。", "chunks": ["The CIDR ranges on both sides", "must not overlap,", "otherwise routing becomes ambiguous."], "words": [{ "text": "overlap", "zh": "重叠" }, { "text": "ambiguous", "ipa": "/æmˈbɪɡjuəs/", "zh": "有歧义的" }], "grammar": { "zh": "otherwise 表示“否则”。" }, "difficulty": 4 },
+    { "id": "ic-s8", "en": "For high availability, we use two connections in different locations and an IPsec VPN as a backup path.", "zh": "为实现高可用，我们在不同地点使用两条连接，并用 IPsec VPN 作为备份路径。", "chunks": ["For high availability,", "we use two connections", "in different locations", "and an IPsec VPN as a backup path."], "words": [{ "text": "backup path", "zh": "备份路径" }], "grammar": { "zh": "For + 目的 放句首。" }, "sceneNodeId": "vpn", "difficulty": 4 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "ec2", "label": { "en": "EC2 app", "zh": "EC2 应用" }, "shape": "box", "color": "#f97316", "position": [-16, 0, -3], "size": [2, 2, 2], "layer": "aws", "description": { "en": "Application instance in a private subnet of the AWS VPC.", "zh": "位于 AWS VPC 私有子网中的应用实例。" }, "narration": "We start with an application running on EC2 in a private subnet of the AWS VPC." },
+      { "id": "vpc", "label": { "en": "AWS VPC", "zh": "AWS VPC" }, "shape": "plane", "color": "#fb923c", "position": [-15, 0, 0], "size": [7, 0.2, 9], "layer": "aws", "description": { "en": "Virtual Private Cloud: an isolated network in AWS, e.g. 10.10.0.0/16.", "zh": "虚拟私有云：AWS 中隔离的网络，如 10.10.0.0/16。" }, "narration": "The VPC is an isolated network in AWS. Its route table sends traffic for OCI prefixes to the virtual private gateway." },
+      { "id": "vgw", "label": { "en": "VGW", "zh": "虚拟私有网关" }, "shape": "cylinder", "color": "#ea580c", "position": [-11, 0, 0], "size": [1.8, 1.5, 1.8], "layer": "aws", "description": { "en": "Virtual private gateway: the VPC-side endpoint for VPN and Direct Connect.", "zh": "VPC 侧的 VPN 与 Direct Connect 端点。" }, "narration": "Traffic leaves the VPC through the virtual private gateway, or VGW. A transit gateway can play this role in larger designs." },
+      { "id": "dxgw", "label": { "en": "DX Gateway", "zh": "DX 网关" }, "shape": "octahedron", "color": "#c2410c", "position": [-7, 2, 0], "size": [2, 2, 2], "layer": "aws", "description": { "en": "Direct Connect gateway: a global object linking private VIFs to VGWs or transit gateways in any region.", "zh": "全局对象，把私有 VIF 连接到任意区域的 VGW 或 TGW。" }, "narration": "The VGW is associated with a Direct Connect gateway, which can serve VPCs in multiple regions." },
+      { "id": "vif", "label": { "en": "Private VIF", "zh": "私有 VIF" }, "shape": "torus", "color": "#9a3412", "position": [-4, 1, 0], "size": [1.6, 1.6, 1.2], "layer": "aws", "description": { "en": "Private virtual interface: a VLAN on the DX connection running BGP to the DX gateway.", "zh": "DX 连接上的 VLAN，与 DX 网关运行 BGP。" }, "narration": "A private virtual interface carries the traffic over the Direct Connect connection and exchanges routes with BGP." },
+      { "id": "dx", "label": { "en": "Direct Connect", "zh": "Direct Connect 连接" }, "shape": "box", "color": "#7c2d12", "position": [-1.5, 0, 0], "size": [1.6, 2.5, 1.6], "layer": "carrier", "description": { "en": "The physical Direct Connect port at an AWS Direct Connect location.", "zh": "位于 AWS DX 接入点的物理端口。" }, "narration": "The Direct Connect connection is a physical port at an AWS Direct Connect location, for example in Tokyo." },
+      { "id": "colo", "label": { "en": "Colocation / partner", "zh": "托管机房/合作伙伴" }, "shape": "box", "color": "#475569", "position": [1.5, 0, 0], "size": [2.2, 3, 2.2], "layer": "carrier", "description": { "en": "Colocation facility or exchange provider where a cross-connect or virtual circuit joins the two clouds.", "zh": "交叉连接或虚拟线路连接两朵云的托管机房或交换服务商。" }, "narration": "In the colocation facility, a cross-connect links the AWS router to the OCI router or to a partner network." },
+      { "id": "fc", "label": { "en": "FastConnect", "zh": "FastConnect" }, "shape": "box", "color": "#991b1b", "position": [4.5, 0, 0], "size": [1.6, 2.5, 1.6], "layer": "oci", "description": { "en": "OCI FastConnect: dedicated private connection with a virtual circuit running BGP.", "zh": "OCI 专线服务，虚拟线路运行 BGP。" }, "narration": "On the OCI side, a FastConnect virtual circuit carries the traffic and runs its own BGP session." },
+      { "id": "drg", "label": { "en": "DRG", "zh": "动态路由网关" }, "shape": "octahedron", "color": "#dc2626", "position": [8, 2, 0], "size": [2, 2, 2], "layer": "oci", "description": { "en": "Dynamic Routing Gateway: OCI's virtual router for FastConnect, VPN and VCN attachments.", "zh": "OCI 的虚拟路由器，连接 FastConnect、VPN 与 VCN。" }, "narration": "The FastConnect virtual circuit terminates on the Dynamic Routing Gateway, or DRG." },
+      { "id": "vcn", "label": { "en": "OCI VCN", "zh": "OCI VCN" }, "shape": "plane", "color": "#f87171", "position": [14, 0, 0], "size": [7, 0.2, 9], "layer": "oci", "description": { "en": "Virtual Cloud Network in OCI, e.g. 10.20.0.0/16.", "zh": "OCI 的虚拟云网络，如 10.20.0.0/16。" }, "narration": "The DRG is attached to the VCN, and route tables send traffic for AWS prefixes to the DRG." },
+      { "id": "oci-app", "label": { "en": "OCI compute", "zh": "OCI 计算实例" }, "shape": "box", "color": "#ef4444", "position": [15, 0, -3], "size": [2, 2, 2], "layer": "oci", "description": { "en": "Instance in the VCN; security lists or NSGs must allow the AWS CIDR.", "zh": "VCN 内的实例；安全列表或 NSG 需放行 AWS 网段。" }, "narration": "Finally, the packet reaches the OCI instance, as long as the security list or network security group allows the AWS CIDR." },
+      { "id": "vpn", "label": { "en": "IPsec VPN (backup)", "zh": "IPsec VPN（备份）" }, "shape": "capsule", "color": "#64748b", "position": [0, 0, 6], "size": [1.6, 2, 1.6], "layer": "carrier", "description": { "en": "Site-to-site VPN between VGW and DRG over the internet, used as a backup path.", "zh": "经互联网在 VGW 与 DRG 之间建立的站点 VPN，用作备份路径。" }, "narration": "For high availability, we add a second connection in a different location and an IPsec VPN as a cheaper backup path, with BGP preferring the private links." }
+    ],
+    "edges": [
+      { "id": "e1", "from": "ec2", "to": "vgw", "style": "solid", "color": "#fdba74" },
+      { "id": "e2", "from": "vgw", "to": "dxgw", "label": "association", "style": "solid", "color": "#fdba74" },
+      { "id": "e3", "from": "dxgw", "to": "vif", "label": "BGP", "style": "flow", "color": "#facc15" },
+      { "id": "e4", "from": "vif", "to": "dx", "style": "solid", "color": "#fdba74" },
+      { "id": "e5", "from": "dx", "to": "colo", "label": "cross-connect", "style": "flow", "color": "#e2e8f0" },
+      { "id": "e6", "from": "colo", "to": "fc", "style": "flow", "color": "#e2e8f0" },
+      { "id": "e7", "from": "fc", "to": "drg", "label": "BGP", "style": "flow", "color": "#facc15" },
+      { "id": "e8", "from": "drg", "to": "oci-app", "style": "solid", "color": "#fca5a5" },
+      { "id": "e9", "from": "vgw", "to": "vpn", "label": "IPsec", "style": "dashed", "color": "#94a3b8" },
+      { "id": "e10", "from": "vpn", "to": "drg", "label": "IPsec", "style": "dashed", "color": "#94a3b8" }
+    ],
+    "animations": [
+      { "id": "anim-primary", "type": "flow", "title": { "en": "Packet over the private path", "zh": "数据包走私有路径" }, "path": ["ec2", "vgw", "dxgw", "vif", "dx", "colo", "fc", "drg", "oci-app"], "narration": ["The EC2 instance sends a packet to 10.20.1.5 in OCI.", "The VPC route table sends it to the VGW.", "The VGW hands it to the Direct Connect gateway.", "It travels on the private VIF.", "Over the Direct Connect port.", "Through the cross-connect in the colocation facility.", "Into the FastConnect virtual circuit.", "The DRG routes it into the VCN.", "And it arrives at the OCI instance."] },
+      { "id": "anim-failure", "type": "failure", "title": { "en": "Cross-connect failure → VPN failover", "zh": "交叉连接故障 → VPN 切换" }, "path": ["colo"], "narration": ["The cross-connect fails. BGP sessions on the private VIF and FastConnect go down, routes are withdrawn, and traffic fails over to the IPsec VPN path."] },
+      { "id": "anim-backup", "type": "flow", "title": { "en": "Traffic on the backup VPN", "zh": "流量走备份 VPN" }, "path": ["ec2", "vgw", "vpn", "drg", "oci-app"], "narration": ["After failover, traffic goes from the VGW over the IPsec tunnel to the DRG. Bandwidth is lower and latency higher, so we alert on it."] }
+    ],
+    "cameraPath": [
+      { "position": [-16, 10, 14], "target": [-12, 0, 0], "nodeId": "vpc" },
+      { "position": [0, 12, 16], "target": [0, 0, 0], "nodeId": "colo" },
+      { "position": [14, 10, 14], "target": [11, 0, 0], "nodeId": "vcn" }
+    ]
+  },
+  "interviewQuestions": [],
+  "listeningTests": [
+    { "id": "ic-q1", "question": { "en": "Which OCI component does FastConnect terminate on?", "zh": "FastConnect 终结在哪个 OCI 组件上？" }, "options": ["Internet gateway", "Dynamic Routing Gateway (DRG)", "Service gateway", "NAT gateway"], "answer": 1 },
+    { "id": "ic-q2", "question": { "en": "What protocol exchanges routes on the virtual interfaces?", "zh": "虚拟接口上用什么协议交换路由？" }, "options": ["OSPF", "BGP", "RIP", "STP"], "answer": 1 },
+    { "id": "ic-q3", "question": { "en": "Why must CIDR ranges not overlap?", "zh": "为什么 CIDR 不能重叠？" }, "options": ["It costs more", "Routing becomes ambiguous", "BGP needs IPv6", "Security groups require it"], "answer": 1 }
+  ],
+  "speakingExercises": [
+    { "id": "ic-sp1", "type": "explain-diagram", "prompt": { "en": "Explain the whole path from EC2 to the OCI instance in under two minutes.", "zh": "两分钟内讲解从 EC2 到 OCI 实例的完整路径。" }, "hints": ["VPC route table", "VGW", "DX gateway", "private VIF", "cross-connect", "FastConnect", "DRG", "VCN"], "modelAnswer": "Traffic from the EC2 instance follows the VPC route table to the virtual private gateway. The VGW is associated with a Direct Connect gateway, and a private virtual interface carries the traffic over the Direct Connect port, exchanging routes with BGP. In the colocation facility, a cross-connect or partner circuit links it to OCI FastConnect. The FastConnect virtual circuit terminates on the DRG, which is attached to the VCN, and the packet reaches the OCI instance if the security rules allow it. For resilience we have a second link and an IPsec VPN as backup.", "timeLimitSec": 150 }
+  ],
+  "imageRequests": [
+    { "id": "img-tech-interconnect", "courseId": "tech-aws-oci-interconnect", "sentenceIds": ["ic-s1"], "category": "networking", "prompt": "Isometric network diagram: AWS VPC to VGW to Direct Connect gateway, private VIF, colocation cross-connect, OCI FastConnect, DRG and VCN, generic icons without vendor logos, labels in English", "style": "isometric-diagram", "aspectRatio": "16:9", "path": "assets/images/networking/img-tech-interconnect.webp", "altEn": "Private connectivity path from AWS to OCI", "altZh": "从 AWS 到 OCI 的私有连接路径" }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

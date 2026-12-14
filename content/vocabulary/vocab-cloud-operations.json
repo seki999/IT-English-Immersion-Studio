@@ -1,0 +1,995 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vocab-cloud-operations",
+  "version": 1,
+  "title": {
+    "en": "Cloud Operations Verbs",
+    "zh": "云运维核心动词"
+  },
+  "summary": {
+    "en": "Ten high-value words for cloud operations verbs, each with IPA, IT meaning, collocations, examples and common errors.",
+    "zh": "云运维核心动词：10 个高价值词，含音标、IT 含义、搭配、例句和常见错误。"
+  },
+  "category": "vocabulary",
+  "courseType": "vocabulary-set",
+  "difficulty": 3,
+  "tags": [
+    "cloud",
+    "operations",
+    "verbs"
+  ],
+  "targetRoles": [
+    "cloud-engineer",
+    "devops-engineer",
+    "infrastructure-engineer"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Use each word actively in a sentence about your own work.",
+      "zh": "能用每个词主动造一个关于自己工作的句子。"
+    },
+    {
+      "en": "Recall the collocations without looking.",
+      "zh": "不看提示回忆出搭配。"
+    }
+  ],
+  "location": "vocab-library",
+  "characters": [
+    "grace"
+  ],
+  "vocabulary": [
+    {
+      "id": "w-provision",
+      "word": "provision",
+      "pos": "verb",
+      "ipaUk": "/prəˈvɪʒn/",
+      "ipaUs": "/prəˈvɪʒn/",
+      "zh": "配置、开通（资源）",
+      "itMeaning": {
+        "en": "To create and prepare infrastructure resources so they are ready to use.",
+        "zh": "创建并准备好可用的基础设施资源。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-1",
+          "phrase": "provision infrastructure",
+          "zh": "开通基础设施",
+          "example": "We provision all infrastructure with Terraform.",
+          "exampleZh": "我们用 Terraform 开通所有基础设施。",
+          "context": "technical",
+          "wordIds": [
+            "w-provision"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-2",
+          "phrase": "provision a new environment",
+          "zh": "开通一套新环境",
+          "example": "It takes about twenty minutes to provision a new environment.",
+          "exampleZh": "开通一套新环境大约需要二十分钟。",
+          "context": "technical",
+          "wordIds": [
+            "w-provision"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-3",
+          "phrase": "over-provision resources",
+          "zh": "过度配置资源",
+          "example": "We were over-provisioning resources by about forty percent.",
+          "exampleZh": "我们的资源过度配置了大约四成。",
+          "context": "technical",
+          "wordIds": [
+            "w-provision"
+          ]
+        }
+      ],
+      "synonyms": [
+        "set up",
+        "spin up",
+        "create"
+      ],
+      "examples": [
+        {
+          "en": "The pipeline provisions a temporary environment for every pull request.",
+          "zh": "流水线为每个 PR 开通一个临时环境。",
+          "context": "technical"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We provisioned the server by hand.",
+          "right": "We provisioned the server manually.",
+          "note": "“by hand” 可以用，但书面技术文档更常用 manually。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-deploy",
+      "word": "deploy",
+      "pos": "verb",
+      "ipaUk": "/dɪˈplɔɪ/",
+      "ipaUs": "/dɪˈplɔɪ/",
+      "zh": "部署",
+      "itMeaning": {
+        "en": "To release a new version of software to an environment.",
+        "zh": "把软件新版本发布到某个环境。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-4",
+          "phrase": "deploy to production",
+          "zh": "部署到生产",
+          "example": "We deploy to production twice a week.",
+          "exampleZh": "我们每周部署两次生产。",
+          "context": "workplace",
+          "wordIds": [
+            "w-deploy"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-5",
+          "phrase": "deploy a hotfix",
+          "zh": "部署热修复",
+          "example": "We deployed a hotfix within an hour.",
+          "exampleZh": "我们在一小时内部署了热修复。",
+          "context": "workplace",
+          "wordIds": [
+            "w-deploy"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-6",
+          "phrase": "roll out a deployment",
+          "zh": "逐步推出部署",
+          "example": "We roll out each deployment to ten percent of users first.",
+          "exampleZh": "每次部署先推给一成用户。",
+          "context": "workplace",
+          "wordIds": [
+            "w-deploy"
+          ]
+        }
+      ],
+      "synonyms": [
+        "release",
+        "ship",
+        "roll out"
+      ],
+      "examples": [
+        {
+          "en": "Can we deploy this change before the freeze?",
+          "zh": "我们能在冻结期前部署这个改动吗？",
+          "context": "workplace"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We deployed it on production.",
+          "right": "We deployed it to production.",
+          "note": "部署“到”某环境用 to。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-scale",
+      "word": "scale",
+      "pos": "verb",
+      "ipaUk": "/skeɪl/",
+      "ipaUs": "/skeɪl/",
+      "zh": "扩缩（容量）",
+      "itMeaning": {
+        "en": "To change capacity to match demand, horizontally (more instances) or vertically (bigger instances).",
+        "zh": "按需求调整容量：水平（更多实例）或垂直（更大实例）。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-7",
+          "phrase": "scale out horizontally",
+          "zh": "水平扩展",
+          "example": "The service scales out horizontally behind the load balancer.",
+          "exampleZh": "服务在负载均衡器后面水平扩展。",
+          "context": "technical",
+          "wordIds": [
+            "w-scale"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-8",
+          "phrase": "scale down at night",
+          "zh": "夜间缩容",
+          "example": "We scale down at night to save cost.",
+          "exampleZh": "我们夜间缩容以节省成本。",
+          "context": "technical",
+          "wordIds": [
+            "w-scale"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-9",
+          "phrase": "scale to demand",
+          "zh": "按需求扩缩",
+          "example": "The autoscaler scales to demand automatically.",
+          "exampleZh": "自动扩缩器会按需求自动扩缩。",
+          "context": "technical",
+          "wordIds": [
+            "w-scale"
+          ]
+        }
+      ],
+      "synonyms": [
+        "expand",
+        "grow"
+      ],
+      "examples": [
+        {
+          "en": "The database became the bottleneck when we tried to scale the API.",
+          "zh": "我们扩展 API 时数据库成了瓶颈。",
+          "context": "technical"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The system can scale up to many users.",
+          "right": "The system can scale to millions of users.",
+          "note": "scale up 指垂直扩容；“支撑大量用户”用 scale to。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-migrate",
+      "word": "migrate",
+      "pos": "verb",
+      "ipaUk": "/maɪˈɡreɪt/",
+      "ipaUs": "/ˈmaɪɡreɪt/",
+      "zh": "迁移",
+      "itMeaning": {
+        "en": "To move workloads, data or systems from one platform to another.",
+        "zh": "把工作负载、数据或系统迁移到另一个平台。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-10",
+          "phrase": "migrate to the cloud",
+          "zh": "迁移上云",
+          "example": "We migrated forty applications to the cloud in a year.",
+          "exampleZh": "我们一年内把四十个应用迁移上云。",
+          "context": "meeting",
+          "wordIds": [
+            "w-migrate"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-11",
+          "phrase": "migrate the data",
+          "zh": "迁移数据",
+          "example": "We migrated the data with almost no downtime.",
+          "exampleZh": "我们几乎零停机地迁移了数据。",
+          "context": "meeting",
+          "wordIds": [
+            "w-migrate"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-12",
+          "phrase": "a phased migration",
+          "zh": "分阶段迁移",
+          "example": "We proposed a phased migration to reduce risk.",
+          "exampleZh": "我们提出分阶段迁移以降低风险。",
+          "context": "meeting",
+          "wordIds": [
+            "w-migrate"
+          ]
+        }
+      ],
+      "synonyms": [
+        "move",
+        "transfer",
+        "lift and shift"
+      ],
+      "examples": [
+        {
+          "en": "Which workloads should we migrate first?",
+          "zh": "应该先迁移哪些工作负载？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We migrated the system into AWS.",
+          "right": "We migrated the system to AWS.",
+          "note": "migrate 的目的地通常用 to。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-configure",
+      "word": "configure",
+      "pos": "verb",
+      "ipaUk": "/kənˈfɪɡə/",
+      "ipaUs": "/kənˈfɪɡjər/",
+      "zh": "配置、设置",
+      "itMeaning": {
+        "en": "To set the options of a system so it behaves as required.",
+        "zh": "设置系统选项，使其按需工作。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-13",
+          "phrase": "configure a firewall rule",
+          "zh": "配置防火墙规则",
+          "example": "I configured a firewall rule to allow port 443.",
+          "exampleZh": "我配置了一条允许 443 端口的防火墙规则。",
+          "context": "technical",
+          "wordIds": [
+            "w-configure"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-14",
+          "phrase": "misconfigured settings",
+          "zh": "配置错误的设置",
+          "example": "The outage was caused by a misconfigured setting.",
+          "exampleZh": "故障由一个配置错误的设置引起。",
+          "context": "technical",
+          "wordIds": [
+            "w-configure"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-15",
+          "phrase": "configuration drift",
+          "zh": "配置漂移",
+          "example": "Manual changes led to configuration drift.",
+          "exampleZh": "手工修改导致了配置漂移。",
+          "context": "technical",
+          "wordIds": [
+            "w-configure"
+          ]
+        }
+      ],
+      "synonyms": [
+        "set up",
+        "tune"
+      ],
+      "examples": [
+        {
+          "en": "The health check was configured with the wrong path.",
+          "zh": "健康检查配置了错误的路径。",
+          "context": "technical"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I configured the setting of the server.",
+          "right": "I configured the server.",
+          "note": "configure 后直接接对象，不必说 the setting of。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-decommission",
+      "word": "decommission",
+      "pos": "verb",
+      "ipaUk": "/ˌdiːkəˈmɪʃn/",
+      "ipaUs": "/ˌdiːkəˈmɪʃn/",
+      "zh": "下线、退役（系统）",
+      "itMeaning": {
+        "en": "To safely remove a system or server from service.",
+        "zh": "安全地让系统或服务器退役。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-16",
+          "phrase": "decommission legacy servers",
+          "zh": "下线旧服务器",
+          "example": "We decommissioned two hundred legacy servers after the migration.",
+          "exampleZh": "迁移后我们下线了两百台旧服务器。",
+          "context": "meeting",
+          "wordIds": [
+            "w-decommission"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-17",
+          "phrase": "a decommissioning plan",
+          "zh": "下线计划",
+          "example": "Every migration needs a decommissioning plan.",
+          "exampleZh": "每次迁移都需要一个下线计划。",
+          "context": "meeting",
+          "wordIds": [
+            "w-decommission"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-18",
+          "phrase": "safely decommission",
+          "zh": "安全下线",
+          "example": "We kept backups so we could safely decommission the old cluster.",
+          "exampleZh": "我们保留了备份，以便安全下线旧集群。",
+          "context": "meeting",
+          "wordIds": [
+            "w-decommission"
+          ]
+        }
+      ],
+      "synonyms": [
+        "retire",
+        "shut down"
+      ],
+      "examples": [
+        {
+          "en": "We can decommission the old data center after the cut-over.",
+          "zh": "切换后我们就可以让旧数据中心退役。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We will close the old server.",
+          "right": "We will decommission the old server.",
+          "note": "系统退役用 decommission，close 不自然。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-isolate",
+      "word": "isolate",
+      "pos": "verb",
+      "ipaUk": "/ˈaɪsəleɪt/",
+      "ipaUs": "/ˈaɪsəleɪt/",
+      "zh": "隔离；定位（问题）",
+      "itMeaning": {
+        "en": "To separate a component, or to narrow a problem down to its source.",
+        "zh": "把组件隔离开，或把问题范围缩小到源头。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-19",
+          "phrase": "isolate the issue",
+          "zh": "定位问题",
+          "example": "We isolated the issue to one availability zone.",
+          "exampleZh": "我们把问题定位到一个可用区。",
+          "context": "meeting",
+          "wordIds": [
+            "w-isolate"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-20",
+          "phrase": "network isolation",
+          "zh": "网络隔离",
+          "example": "Production has strict network isolation from staging.",
+          "exampleZh": "生产与 staging 严格网络隔离。",
+          "context": "meeting",
+          "wordIds": [
+            "w-isolate"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-21",
+          "phrase": "isolate a faulty node",
+          "zh": "隔离故障节点",
+          "example": "We isolated the faulty node and drained its traffic.",
+          "exampleZh": "我们隔离了故障节点并引走了流量。",
+          "context": "meeting",
+          "wordIds": [
+            "w-isolate"
+          ]
+        }
+      ],
+      "synonyms": [
+        "narrow down",
+        "separate"
+      ],
+      "examples": [
+        {
+          "en": "First, let's isolate whether it's the network or the application.",
+          "zh": "先确定问题在网络还是应用。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We isolated the issue in the database.",
+          "right": "We isolated the issue to the database.",
+          "note": "把问题定位到某处常用 isolate … to …。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-replicate",
+      "word": "replicate",
+      "pos": "verb",
+      "ipaUk": "/ˈreplɪkeɪt/",
+      "ipaUs": "/ˈreplɪkeɪt/",
+      "zh": "复制；复现",
+      "itMeaning": {
+        "en": "To copy data to another location, or to reproduce a problem.",
+        "zh": "把数据复制到别处，或复现问题。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-22",
+          "phrase": "replicate data across regions",
+          "zh": "跨区域复制数据",
+          "example": "We replicate data across two regions for disaster recovery.",
+          "exampleZh": "为灾备我们跨两个区域复制数据。",
+          "context": "workplace",
+          "wordIds": [
+            "w-replicate"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-23",
+          "phrase": "replication lag",
+          "zh": "复制延迟",
+          "example": "Replication lag reached thirty seconds during the peak.",
+          "exampleZh": "高峰期复制延迟达到三十秒。",
+          "context": "workplace",
+          "wordIds": [
+            "w-replicate"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-24",
+          "phrase": "replicate the bug",
+          "zh": "复现 bug",
+          "example": "I can't replicate the bug in staging.",
+          "exampleZh": "我在 staging 复现不了这个 bug。",
+          "context": "workplace",
+          "wordIds": [
+            "w-replicate"
+          ]
+        }
+      ],
+      "synonyms": [
+        "reproduce",
+        "copy",
+        "mirror"
+      ],
+      "examples": [
+        {
+          "en": "Can you replicate the issue with the same input?",
+          "zh": "你能用相同输入复现这个问题吗？",
+          "context": "workplace"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I can't reappear the error.",
+          "right": "I can't reproduce the error.",
+          "note": "reappear 不及物；复现问题用 reproduce 或 replicate。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-throttle",
+      "word": "throttle",
+      "pos": "verb",
+      "ipaUk": "/ˈθrɒtl/",
+      "ipaUs": "/ˈθrɑːtl/",
+      "zh": "限流",
+      "itMeaning": {
+        "en": "To limit the rate of requests a client can make.",
+        "zh": "限制客户端请求速率。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-25",
+          "phrase": "throttle requests",
+          "zh": "对请求限流",
+          "example": "The API throttles requests above one hundred per second.",
+          "exampleZh": "API 对每秒超过一百个的请求限流。",
+          "context": "technical",
+          "wordIds": [
+            "w-throttle"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-26",
+          "phrase": "get throttled",
+          "zh": "被限流",
+          "example": "Our jobs got throttled by the cloud provider's API.",
+          "exampleZh": "我们的任务被云厂商 API 限流了。",
+          "context": "technical",
+          "wordIds": [
+            "w-throttle"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-27",
+          "phrase": "throttling limit",
+          "zh": "限流上限",
+          "example": "We asked the provider to raise the throttling limit.",
+          "exampleZh": "我们请厂商提高限流上限。",
+          "context": "technical",
+          "wordIds": [
+            "w-throttle"
+          ]
+        }
+      ],
+      "synonyms": [
+        "rate-limit",
+        "limit"
+      ],
+      "examples": [
+        {
+          "en": "We were throttled because every pod called the API at the same time.",
+          "zh": "由于所有 Pod 同时调用 API，我们被限流了。",
+          "context": "technical"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The API limited us speed.",
+          "right": "The API throttled us.",
+          "note": "throttle 可直接作及物动词。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "w-roll-back",
+      "word": "roll back",
+      "pos": "phrasal-verb",
+      "ipaUk": "/rəʊl bæk/",
+      "ipaUs": "/roʊl bæk/",
+      "zh": "回滚",
+      "itMeaning": {
+        "en": "To return a system to its previous working version.",
+        "zh": "把系统恢复到上一个可用版本。"
+      },
+      "collocations": [
+        {
+          "id": "col-cloud-operations-28",
+          "phrase": "roll back the release",
+          "zh": "回滚版本",
+          "example": "We rolled back the release within five minutes.",
+          "exampleZh": "我们在五分钟内回滚了版本。",
+          "context": "meeting",
+          "wordIds": [
+            "w-roll-back"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-29",
+          "phrase": "a rollback plan",
+          "zh": "回滚计划",
+          "example": "Every change request must include a rollback plan.",
+          "exampleZh": "每个变更申请都必须包含回滚计划。",
+          "context": "meeting",
+          "wordIds": [
+            "w-roll-back"
+          ]
+        },
+        {
+          "id": "col-cloud-operations-30",
+          "phrase": "roll forward with a fix",
+          "zh": "带修复前滚",
+          "example": "Instead of rolling back, we rolled forward with a fix.",
+          "exampleZh": "我们没有回滚，而是带修复前滚。",
+          "context": "meeting",
+          "wordIds": [
+            "w-roll-back"
+          ]
+        }
+      ],
+      "synonyms": [
+        "revert",
+        "undo"
+      ],
+      "examples": [
+        {
+          "en": "If the error rate goes above one percent, we'll roll back immediately.",
+          "zh": "如果错误率超过 1%，我们立即回滚。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We did rollback.",
+          "right": "We rolled back.",
+          "note": "动词是 roll back（两词），名词是 rollback（一词）。"
+        }
+      ],
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    }
+  ],
+  "collocations": [
+    {
+      "id": "col-cloud-operations-31",
+      "phrase": "cut over to the new system",
+      "zh": "切换到新系统",
+      "example": "We cut over to the new system on Sunday night.",
+      "exampleZh": "我们在周日晚切换到新系统。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-cloud-operations-32",
+      "phrase": "spin up an instance",
+      "zh": "启动一台实例",
+      "example": "Spin up an instance and test it there.",
+      "exampleZh": "起一台实例在上面测试。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-cloud-operations-33",
+      "phrase": "tear down the environment",
+      "zh": "销毁环境",
+      "example": "The pipeline tears down the environment after the tests.",
+      "exampleZh": "测试后流水线会销毁环境。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-cloud-operations-34",
+      "phrase": "patch the servers",
+      "zh": "给服务器打补丁",
+      "example": "We patch the servers every second Tuesday.",
+      "exampleZh": "我们每月第二个周二给服务器打补丁。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-cloud-operations-35",
+      "phrase": "automate a manual task",
+      "zh": "把手工任务自动化",
+      "example": "I automated a manual task that took two hours a week.",
+      "exampleZh": "我把一项每周耗时两小时的手工任务自动化了。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-cloud-operations-36",
+      "phrase": "hit a quota",
+      "zh": "达到配额上限",
+      "example": "We hit a quota on elastic IPs.",
+      "exampleZh": "我们的弹性 IP 达到了配额上限。",
+      "context": "workplace"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "cloud-operations-s1",
+      "en": "The pipeline provisions a temporary environment for every pull request.",
+      "zh": "流水线为每个 PR 开通一个临时环境。",
+      "words": [
+        {
+          "text": "provision",
+          "zh": "配置、开通（资源）"
+        }
+      ],
+      "pattern": "provision infrastructure",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s2",
+      "en": "Can we deploy this change before the freeze?",
+      "zh": "我们能在冻结期前部署这个改动吗？",
+      "words": [
+        {
+          "text": "deploy",
+          "zh": "部署"
+        }
+      ],
+      "pattern": "deploy to production",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s3",
+      "en": "The database became the bottleneck when we tried to scale the API.",
+      "zh": "我们扩展 API 时数据库成了瓶颈。",
+      "words": [
+        {
+          "text": "scale",
+          "zh": "扩缩（容量）"
+        }
+      ],
+      "pattern": "scale out horizontally",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s4",
+      "en": "Which workloads should we migrate first?",
+      "zh": "应该先迁移哪些工作负载？",
+      "words": [
+        {
+          "text": "migrate",
+          "zh": "迁移"
+        }
+      ],
+      "pattern": "migrate to the cloud",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s5",
+      "en": "The health check was configured with the wrong path.",
+      "zh": "健康检查配置了错误的路径。",
+      "words": [
+        {
+          "text": "configure",
+          "zh": "配置、设置"
+        }
+      ],
+      "pattern": "configure a firewall rule",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s6",
+      "en": "We can decommission the old data center after the cut-over.",
+      "zh": "切换后我们就可以让旧数据中心退役。",
+      "words": [
+        {
+          "text": "decommission",
+          "zh": "下线、退役（系统）"
+        }
+      ],
+      "pattern": "decommission legacy servers",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s7",
+      "en": "First, let's isolate whether it's the network or the application.",
+      "zh": "先确定问题在网络还是应用。",
+      "words": [
+        {
+          "text": "isolate",
+          "zh": "隔离；定位（问题）"
+        }
+      ],
+      "pattern": "isolate the issue",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s8",
+      "en": "Can you replicate the issue with the same input?",
+      "zh": "你能用相同输入复现这个问题吗？",
+      "words": [
+        {
+          "text": "replicate",
+          "zh": "复制；复现"
+        }
+      ],
+      "pattern": "replicate data across regions",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s9",
+      "en": "We were throttled because every pod called the API at the same time.",
+      "zh": "由于所有 Pod 同时调用 API，我们被限流了。",
+      "words": [
+        {
+          "text": "throttle",
+          "zh": "限流"
+        }
+      ],
+      "pattern": "throttle requests",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    },
+    {
+      "id": "cloud-operations-s10",
+      "en": "If the error rate goes above one percent, we'll roll back immediately.",
+      "zh": "如果错误率超过 1%，我们立即回滚。",
+      "words": [
+        {
+          "text": "roll back",
+          "zh": "回滚"
+        }
+      ],
+      "pattern": "roll back the release",
+      "difficulty": 3,
+      "tags": [
+        "cloud",
+        "operations",
+        "verbs"
+      ]
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "cloud-operations-sp1",
+      "type": "free-answer",
+      "prompt": {
+        "en": "Pick three words from this set and describe a real situation from your own work using them.",
+        "zh": "从本组选三个词，描述一个你工作中的真实场景。"
+      },
+      "hints": [
+        "provision infrastructure",
+        "deploy to production",
+        "scale out horizontally"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-http-request-journey",
+  "version": 1,
+  "title": { "en": "The Journey of an HTTPS Request: DNS, TLS, CDN, Load Balancer", "zh": "HTTPS 请求之旅：DNS、TLS、CDN、负载均衡" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 3,
+  "tags": ["networking", "dns", "tls", "http", "aws"],
+  "targetRoles": ["full-stack-engineer", "backend-engineer", "sre", "cloud-engineer"],
+  "location": "noc",
+  "sentences": [
+    { "id": "hr-s1", "en": "First, the browser asks a recursive resolver for the IP address of the domain.", "zh": "首先，浏览器向递归解析器查询域名的 IP 地址。", "chunks": ["First,", "the browser asks a recursive resolver", "for the IP address of the domain."], "words": [{ "text": "ask sb for sth", "zh": "向某人要某物" }], "grammar": { "zh": "ask A for B。" }, "sceneNodeId": "resolver", "imageId": "img-tech-http", "difficulty": 3 },
+    { "id": "hr-s2", "en": "The resolver caches the answer for as long as the TTL allows.", "zh": "解析器在 TTL 允许的时间内缓存结果。", "chunks": ["The resolver caches the answer", "for as long as", "the TTL allows."], "words": [{ "text": "as long as", "zh": "只要、在……期间" }], "grammar": { "zh": "for as long as 表示持续时长。" }, "sceneNodeId": "resolver", "difficulty": 3 },
+    { "id": "hr-s3", "en": "The request reaches the nearest CDN edge, which serves cached content directly.", "zh": "请求到达最近的 CDN 边缘节点，后者直接返回缓存内容。", "chunks": ["The request reaches", "the nearest CDN edge,", "which serves cached content directly."], "words": [{ "text": "edge location", "zh": "边缘节点" }], "grammar": { "zh": "reach 是及物动词，不加 to。" }, "sceneNodeId": "cdn", "difficulty": 3 },
+    { "id": "hr-s4", "en": "During the TLS handshake, the server proves its identity with a certificate.", "zh": "在 TLS 握手中，服务器用证书证明身份。", "chunks": ["During the TLS handshake,", "the server proves its identity", "with a certificate."], "words": [{ "text": "prove one's identity", "zh": "证明身份" }], "grammar": { "zh": "during + 名词。" }, "sceneNodeId": "cdn", "difficulty": 3 },
+    { "id": "hr-s5", "en": "Cache misses are forwarded to the load balancer in the origin region.", "zh": "缓存未命中的请求被转发到源站区域的负载均衡器。", "chunks": ["Cache misses are forwarded", "to the load balancer", "in the origin region."], "words": [{ "text": "cache miss", "zh": "缓存未命中" }, { "text": "origin", "zh": "源站" }], "grammar": { "zh": "被动语态。" }, "sceneNodeId": "alb", "difficulty": 3 },
+    { "id": "hr-s6", "en": "The load balancer only sends traffic to targets that pass health checks.", "zh": "负载均衡器只把流量发给通过健康检查的目标。", "chunks": ["The load balancer only sends traffic", "to targets", "that pass health checks."], "words": [{ "text": "health check", "zh": "健康检查" }], "grammar": { "zh": "that 定语从句修饰 targets。" }, "sceneNodeId": "alb", "difficulty": 3 },
+    { "id": "hr-s7", "en": "The application queries the database and returns a JSON response.", "zh": "应用查询数据库并返回 JSON 响应。", "chunks": ["The application queries the database", "and returns a JSON response."], "words": [{ "text": "query", "zh": "查询" }], "grammar": { "zh": "两个并列谓语。" }, "sceneNodeId": "app", "difficulty": 2 },
+    { "id": "hr-s8", "en": "If time to first byte is high, the delay is usually on the server side, not in the network.", "zh": "如果首字节时间高，延迟通常在服务器端，而不在网络。", "chunks": ["If time to first byte is high,", "the delay is usually", "on the server side,", "not in the network."], "words": [{ "text": "time to first byte (TTFB)", "zh": "首字节时间" }], "grammar": { "zh": "条件句 + not 对比。" }, "difficulty": 4 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "browser", "label": { "en": "Browser", "zh": "浏览器" }, "shape": "sphere", "color": "#94a3b8", "position": [-14, 1, 0], "size": [1.8, 1.8, 1.8], "layer": "client", "description": { "en": "The user's browser.", "zh": "用户浏览器。" }, "narration": "A user types the address into the browser." },
+      { "id": "resolver", "label": { "en": "Recursive resolver", "zh": "递归解析器" }, "shape": "cylinder", "color": "#38bdf8", "position": [-9, 0, -5], "size": [1.8, 2, 1.8], "layer": "dns", "description": { "en": "Resolves names on behalf of clients and caches answers by TTL.", "zh": "代客户端解析域名并按 TTL 缓存。" }, "narration": "First, the browser asks a recursive resolver for the IP address of the domain." },
+      { "id": "authdns", "label": { "en": "Authoritative DNS", "zh": "权威 DNS" }, "shape": "cylinder", "color": "#0284c7", "position": [-3, 0, -7], "size": [1.8, 2, 1.8], "layer": "dns", "description": { "en": "Holds the actual records, e.g. Route 53 hosted zone.", "zh": "保存真实记录，如 Route 53 托管区。" }, "narration": "The authoritative DNS server, for example a Route 53 hosted zone, returns the record." },
+      { "id": "cdn", "label": { "en": "CDN edge", "zh": "CDN 边缘" }, "shape": "octahedron", "color": "#f59e0b", "position": [-4, 1.5, 0], "size": [2, 2, 2], "layer": "edge", "description": { "en": "Terminates TLS close to the user and serves cached content.", "zh": "靠近用户终结 TLS 并返回缓存内容。" }, "narration": "The request reaches the nearest CDN edge, which completes the TLS handshake and serves cached content directly." },
+      { "id": "alb", "label": { "en": "Load balancer", "zh": "负载均衡器" }, "shape": "cone", "color": "#22c55e", "position": [2, 0, 0], "size": [2, 2.4, 2], "layer": "origin", "description": { "en": "Distributes requests across healthy targets in multiple AZs.", "zh": "在多个可用区的健康目标间分发请求。" }, "narration": "Cache misses are forwarded to the load balancer, which only sends traffic to targets that pass health checks." },
+      { "id": "app", "label": { "en": "App servers", "zh": "应用服务器" }, "shape": "box", "color": "#3b82f6", "position": [8, 0, 0], "size": [2.4, 2.4, 2.4], "layer": "origin", "description": { "en": "Stateless application tier.", "zh": "无状态应用层。" }, "narration": "An application server handles the request." },
+      { "id": "db", "label": { "en": "Database", "zh": "数据库" }, "shape": "cylinder", "color": "#8b5cf6", "position": [13, 0, 0], "size": [2.2, 2.2, 2.2], "layer": "origin", "description": { "en": "Relational database with a standby replica.", "zh": "带备用副本的关系型数据库。" }, "narration": "The application queries the database and returns a JSON response." }
+    ],
+    "edges": [
+      { "id": "h1", "from": "browser", "to": "resolver", "label": "DNS query", "style": "dashed" },
+      { "id": "h2", "from": "resolver", "to": "authdns", "style": "dashed" },
+      { "id": "h3", "from": "browser", "to": "cdn", "label": "HTTPS", "style": "flow" },
+      { "id": "h4", "from": "cdn", "to": "alb", "label": "cache miss", "style": "flow" },
+      { "id": "h5", "from": "alb", "to": "app", "style": "flow" },
+      { "id": "h6", "from": "app", "to": "db", "label": "SQL", "style": "solid" }
+    ],
+    "animations": [
+      { "id": "hr-flow", "type": "flow", "title": { "en": "Full request path", "zh": "完整请求路径" }, "path": ["browser", "resolver", "authdns", "resolver", "browser", "cdn", "alb", "app", "db"], "narration": ["The browser needs an IP address.", "It asks the resolver.", "The resolver asks the authoritative server.", "The answer comes back and is cached.", "Now the browser connects.", "TLS handshake at the CDN edge.", "Cache miss: forward to the load balancer.", "A healthy app server handles it.", "Data comes from the database."] },
+      { "id": "hr-tls-fail", "type": "failure", "title": { "en": "Expired certificate at the edge", "zh": "边缘证书过期" }, "path": ["cdn"], "narration": ["The certificate at the edge has expired. Browsers show a security warning and most API clients fail the handshake."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [
+    { "id": "hr-q1", "question": { "en": "Where are cache misses sent?", "zh": "缓存未命中会发往哪里？" }, "options": ["Back to the browser", "To the load balancer in the origin region", "To the DNS resolver", "Directly to the database"], "answer": 1 }
+  ],
+  "speakingExercises": [{ "id": "hr-sp1", "type": "explain-diagram", "prompt": { "en": "Explain what happens after pressing Enter, in under 90 seconds.", "zh": "90 秒内说明按下回车后发生了什么。" }, "hints": ["resolver", "TTL", "TLS handshake", "CDN", "load balancer", "database"], "timeLimitSec": 90 }],
+  "imageRequests": [{ "id": "img-tech-http", "courseId": "tech-http-request-journey", "category": "networking", "prompt": "Journey of an HTTPS request: browser, DNS resolver, CDN edge, load balancer, app servers, database, clean flat diagram", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/networking/img-tech-http.webp", "altEn": "Path of an HTTPS request", "altZh": "HTTPS 请求路径" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

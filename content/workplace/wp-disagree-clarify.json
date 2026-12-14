@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-disagree-clarify",
+  "version": 1,
+  "title": { "en": "Disagreeing Politely, Clarifying and Confirming Decisions", "zh": "礼貌表达不同意见、澄清与确认结论" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 3,
+  "tags": ["meeting", "architecture", "communication", "decision"],
+  "targetRoles": ["solution-architect", "technical-lead", "cloud-engineer", "devops-engineer"],
+  "location": "conference-room",
+  "characters": ["david", "sarah"],
+  "scenes": [{ "id": "scene-dis", "title": { "en": "Architecture discussion", "zh": "架构讨论" }, "description": { "en": "David proposes one shared Kubernetes cluster. You have concerns.", "zh": "David 提议共用一个 Kubernetes 集群，你有顾虑。" }, "imageId": "img-wp-disagree", "roles": [{ "characterId": "david", "responsibility": "Proposes the design" }, { "characterId": "sarah", "responsibility": "Decision maker" }] }],
+  "sentences": [
+    { "id": "dis-s1", "en": "Sorry, could you clarify what you mean by 'shared'?", "zh": "抱歉，能澄清一下你说的“共享”是什么意思吗？", "chunks": ["Sorry,", "could you clarify", "what you mean by 'shared'?"], "words": [{ "text": "clarify", "ipa": "/ˈklærəfaɪ/", "zh": "澄清" }], "grammar": { "en": "Embedded question: 'what you mean' (no inversion).", "zh": "嵌入式疑问句不倒装。" }, "pattern": "Could you clarify what you mean by ___?", "alternatives": ["Just to make sure I understand — do you mean…?"], "dialogueId": "dlg-dis-main", "imageId": "img-wp-disagree", "difficulty": 3 },
+    { "id": "dis-s2", "en": "I see the benefits, but I have some concerns about the blast radius.", "zh": "我看到了好处，但我对影响范围有些顾虑。", "chunks": ["I see the benefits,", "but I have some concerns", "about the blast radius."], "words": [{ "text": "concern about", "zh": "对……的担忧" }], "grammar": { "en": "Acknowledge first, then disagree with 'but'.", "zh": "先认可，再用 but 表达不同意见。" }, "pattern": "I see ___, but I have concerns about ___.", "alternatives": ["That makes sense in some ways. My worry is…"], "dialogueId": "dlg-dis-main", "difficulty": 3 },
+    { "id": "dis-s3", "en": "If a bad change hits the cluster, both production and staging would go down.", "zh": "如果有错误变更影响集群，生产和 staging 都会宕。", "chunks": ["If a bad change hits the cluster,", "both production and staging", "would go down."], "words": [{ "text": "go down", "zh": "宕机" }], "grammar": { "en": "Second-conditional style 'would' for a hypothetical risk.", "zh": "would 表示假设性的风险。" }, "pattern": "If ___, ___ would ___.", "alternatives": ["One mistake could take down every environment."], "dialogueId": "dlg-dis-main", "difficulty": 3 },
+    { "id": "dis-s4", "en": "What if we kept production separate and shared everything else?", "zh": "如果生产独立、其他都共享，怎么样？", "chunks": ["What if we kept production separate", "and shared everything else?"], "words": [{ "text": "What if…", "zh": "如果……会怎样（提议）" }], "grammar": { "en": "'What if + past tense' makes a soft proposal.", "zh": "What if + 过去式 表示委婉提议。" }, "pattern": "What if we ___?", "alternatives": ["How about a middle ground: separate prod only?"], "dialogueId": "dlg-dis-main", "difficulty": 3 },
+    { "id": "dis-s5", "en": "Just to confirm, we've agreed on two clusters, and David will update the design document.", "zh": "确认一下，我们同意用两个集群，David 会更新设计文档。", "chunks": ["Just to confirm,", "we've agreed on two clusters,", "and David will update", "the design document."], "words": [{ "text": "agree on", "zh": "就……达成一致" }], "grammar": { "en": "'agree on + decision' / 'agree with + person'.", "zh": "agree on 决定；agree with 人。" }, "pattern": "Just to confirm, we've agreed on ___, and ___ will ___.", "alternatives": ["Let me summarise the decision."], "dialogueId": "dlg-dis-main", "difficulty": 3 },
+    { "id": "dis-s6", "en": "I'm afraid I can't commit to that date without more information.", "zh": "恐怕没有更多信息我无法承诺那个日期。", "chunks": ["I'm afraid", "I can't commit to that date", "without more information."], "words": [{ "text": "commit to", "zh": "承诺" }, { "text": "I'm afraid…", "zh": "恐怕……（委婉拒绝）" }], "grammar": { "en": "'I'm afraid' softens a refusal.", "zh": "I'm afraid 软化拒绝。" }, "pattern": "I'm afraid I can't ___ without ___.", "alternatives": ["I'd rather not promise a date until we've done the analysis."], "difficulty": 3 },
+    { "id": "dis-s7", "en": "Could you say that again a bit more slowly? I want to make sure I don't miss anything.", "zh": "能再慢一点说一遍吗？我想确保没漏掉什么。", "chunks": ["Could you say that again", "a bit more slowly?", "I want to make sure", "I don't miss anything."], "words": [{ "text": "a bit more slowly", "zh": "稍微慢一点" }], "grammar": { "en": "Adverb comparative: more slowly.", "zh": "副词比较级 more slowly。" }, "pattern": "Could you ___ a bit more slowly?", "alternatives": ["Sorry, I didn't catch the last part."], "difficulty": 2 }
+  ],
+  "dialogues": [
+    { "id": "dlg-dis-main", "title": { "en": "One cluster or two?", "zh": "一个集群还是两个？" }, "difficulty": 3, "sceneId": "scene-dis", "lines": [
+      { "id": "dis-l1", "speaker": "david", "en": "I propose we run everything on one shared cluster to reduce cost and operations.", "zh": "我建议所有东西都跑在一个共享集群上，降低成本和运维。" },
+      { "id": "dis-l2", "speaker": "you", "en": "Sorry, could you clarify what you mean by 'shared'? Production and staging together?", "zh": "抱歉，能澄清“共享”是什么意思吗？生产和 staging 一起？" },
+      { "id": "dis-l3", "speaker": "david", "en": "Yes, separated by namespaces.", "zh": "对，用命名空间隔离。" },
+      { "id": "dis-l4", "speaker": "you", "en": "I see the benefits, but I have some concerns about the blast radius. If a bad change hits the cluster, both production and staging would go down.", "zh": "我看到好处，但对影响范围有顾虑。如果有错误变更影响集群，生产和 staging 都会宕。" },
+      { "id": "dis-l5", "speaker": "david", "en": "Fair point. But two full clusters doubles the control-plane cost.", "zh": "有道理。但两个完整集群会让控制面成本翻倍。" },
+      { "id": "dis-l6", "speaker": "you", "en": "What if we kept production separate and shared everything else — dev, test and staging?", "zh": "如果生产独立，其他都共享——开发、测试和 staging 呢？" },
+      { "id": "dis-l7", "speaker": "sarah", "en": "I like that middle ground. Any objections?", "zh": "我喜欢这个折中。有人反对吗？" },
+      { "id": "dis-l8", "speaker": "david", "en": "No, that works for me.", "zh": "没有，我可以。" },
+      { "id": "dis-l9", "speaker": "you", "en": "Great. Just to confirm, we've agreed on two clusters — production and non-production — and David will update the design document.", "zh": "好。确认一下：我们同意两个集群——生产和非生产——David 更新设计文档。" }
+    ] },
+    { "id": "dlg-dis-l2", "title": { "en": "Simple version", "zh": "简单版" }, "difficulty": 2, "sceneId": "scene-dis", "lines": [
+      { "id": "dis-e1", "speaker": "david", "en": "Let's use one cluster for everything.", "zh": "所有东西都用一个集群吧。" },
+      { "id": "dis-e2", "speaker": "you", "en": "I'm not sure. If it breaks, production also breaks.", "zh": "我不太确定。坏了的话生产也会坏。" },
+      { "id": "dis-e3", "speaker": "david", "en": "Hmm, what do you suggest?", "zh": "嗯，你的建议是？" },
+      { "id": "dis-e4", "speaker": "you", "en": "One cluster for production, one for the others.", "zh": "生产一个集群，其他一个。" }
+    ] }
+  ],
+  "commonMistakes": [
+    { "wrong": "No, you are wrong.", "right": "I see your point, but I have a concern about…" },
+    { "wrong": "Could you clarify what do you mean?", "right": "Could you clarify what you mean?", "note": "No inversion in embedded questions." }
+  ],
+  "collocations": [
+    { "id": "col-dis-1", "phrase": "raise a concern", "zh": "提出顾虑", "example": "I'd like to raise a concern about security.", "context": "meeting" },
+    { "id": "col-dis-2", "phrase": "find a middle ground", "zh": "找到折中", "example": "Let's find a middle ground.", "context": "meeting" },
+    { "id": "col-dis-3", "phrase": "agree on", "zh": "就……达成一致", "example": "We agreed on the new naming convention.", "context": "meeting" }
+  ],
+  "listeningTests": [
+    { "id": "dis-q1", "question": { "en": "What was finally decided?", "zh": "最终决定是什么？" }, "options": ["One shared cluster", "Two clusters: production and non-production", "Three clusters", "Postpone the decision"], "answer": 1, "lineIds": ["dis-l9"] }
+  ],
+  "speakingExercises": [{ "id": "dis-sp1", "type": "free-answer", "prompt": { "en": "Disagree politely with a proposal to skip load testing before launch, and propose an alternative.", "zh": "礼貌地反对“上线前跳过压测”的提议，并提出替代方案。" }, "hints": ["I see the benefits, but…", "If…, …would…", "What if we…?"] }],
+  "roleplayTasks": [],
+  "imageRequests": [{ "id": "img-wp-disagree", "courseId": "wp-disagree-clarify", "category": "meetings", "prompt": "Architecture discussion around a whiteboard showing one cluster versus two clusters, respectful debate", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-wp-disagree.webp", "characterIds": ["david", "sarah"], "altEn": "Architecture debate at a whiteboard", "altZh": "白板前的架构讨论" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

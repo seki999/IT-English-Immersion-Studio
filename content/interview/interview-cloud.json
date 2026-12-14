@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "interview-cloud",
+  "version": 1,
+  "title": { "en": "Cloud Interview Questions: AWS, Azure, GCP, OCI", "zh": "云计算面试题：AWS、Azure、GCP、OCI" },
+  "category": "interview",
+  "courseType": "interview-set",
+  "difficulty": 3,
+  "tags": ["interview", "cloud", "aws", "oci", "azure", "gcp"],
+  "targetRoles": ["cloud-engineer", "infrastructure-engineer", "solution-architect", "devops-engineer"],
+  "location": "cloud-center",
+  "characters": ["interviewer"],
+  "interviewQuestions": [
+    {
+      "id": "cloud-001", "question": "Can you explain the difference between a security group and a network ACL in AWS?", "zh": "请解释 AWS 中安全组和网络 ACL 的区别。", "difficulty": 3,
+      "roles": ["cloud-engineer", "infrastructure-engineer", "solution-architect"], "category": "cloud",
+      "answers": {
+        "basic": "A security group protects instances and is stateful. A network ACL protects subnets and is stateless.",
+        "standard": "A security group is attached to network interfaces, such as EC2 instances, and it's stateful — if you allow inbound traffic, the response is allowed automatically. It only supports allow rules. A network ACL is applied at the subnet level, it's stateless, so you must allow return traffic explicitly, and it supports both allow and deny rules evaluated in number order.",
+        "advanced": "Security groups work at the ENI level, are stateful and allow-only, and can reference other security groups, which makes them ideal for expressing tier-to-tier rules like 'app can talk to DB on 5432'. Network ACLs work at the subnet boundary, are stateless, support explicit deny and are evaluated by rule number, lowest first. In practice I use security groups as the main control and keep NACLs fairly open, using them only for coarse subnet-level blocks — for example denying a known bad CIDR — because stateless rules with ephemeral ports are easy to get wrong."
+      },
+      "experienceTemplate": "In my project, we used security groups to [___] and NACLs to [___]. One issue we hit was [___], which we solved by [___].",
+      "explanation": { "en": "Key words: instance vs. subnet level, stateful vs. stateless, allow-only vs. allow + deny.", "zh": "要点：实例级 vs 子网级、有状态 vs 无状态、只允许 vs 允许+拒绝。" },
+      "vocabulary": [{ "term": "stateful", "zh": "有状态的（自动放行返回流量）" }, { "term": "ephemeral port", "zh": "临时端口" }, { "term": "explicit deny", "zh": "显式拒绝" }],
+      "collocations": ["attach a security group", "allow inbound traffic", "evaluate rules in order"],
+      "alternatives": ["The main difference is the level they apply to and whether they track connections."],
+      "mistakes": [{ "wrong": "Security group can deny traffic.", "right": "Security groups only have allow rules; anything not allowed is denied.", "note": "Also remember the article: 'A security group…'" }],
+      "followUps": [{ "id": "cloud-001-f1", "q": "If a NACL blocks the return traffic, what symptom would you see?", "a": "Connections would time out even though the security group allows them, because the response packets on ephemeral ports are dropped at the subnet boundary." }],
+      "imageIds": [], "diagramCourseId": "tech-aws-vpc-basics"
+    },
+    {
+      "id": "cloud-002", "question": "How would you design a highly available web application on AWS?", "zh": "你会如何在 AWS 上设计高可用的 Web 应用？", "difficulty": 3,
+      "roles": ["cloud-engineer", "solution-architect"], "category": "cloud",
+      "answers": {
+        "basic": "I would use multiple Availability Zones, a load balancer, auto scaling and a Multi-AZ database.",
+        "standard": "I'd spread the application across at least two Availability Zones. An Application Load Balancer sits in public subnets, and the application runs in private subnets in an Auto Scaling group or on EKS. The database is RDS Multi-AZ, static content is on S3 behind CloudFront, and Route 53 health checks handle DNS. That way, the loss of one AZ doesn't take the service down.",
+        "advanced": "I'd start from the availability target and the RTO and RPO, because they drive cost. For a typical 99.9% service: three AZs, ALB in public subnets, stateless app tier in private subnets with Auto Scaling or EKS, sessions in ElastiCache rather than on instances, RDS or Aurora with Multi-AZ and automated backups, S3 plus CloudFront for static assets, and NAT gateways per AZ to avoid a cross-AZ dependency. For higher targets, I'd add a warm standby in a second region with Aurora Global Database and Route 53 failover. And I'd test it — game days where we actually terminate an AZ's instances."
+      },
+      "experienceTemplate": "For [system], the requirement was [availability / RTO / RPO]. I designed [AZ layout, LB, compute, DB]. We validated it by [test]. The result was [___].",
+      "explanation": { "en": "Mention requirements first (RTO/RPO), then each tier, then testing.", "zh": "先说需求（RTO/RPO），再逐层设计，最后讲验证。" },
+      "vocabulary": [{ "term": "Availability Zone (AZ)", "zh": "可用区" }, { "term": "RTO / RPO", "zh": "恢复时间目标 / 恢复点目标" }, { "term": "stateless", "zh": "无状态的" }],
+      "collocations": ["spread across AZs", "single point of failure", "fail over to"],
+      "alternatives": ["The first thing I'd clarify is the availability requirement."],
+      "mistakes": [{ "wrong": "I put the database in public subnet for easy access.", "right": "The database stays in a private subnet; access goes through the app tier or a bastion/SSM.", "note": "Security mistake interviewers notice immediately." }],
+      "followUps": [{ "id": "cloud-002-f1", "q": "How do you handle user sessions?", "a": "I keep the app stateless and store sessions in ElastiCache or use signed tokens, so any instance can serve any request." }],
+      "imageIds": []
+    },
+    {
+      "id": "cloud-003", "question": "What is the difference between IAM roles and IAM users, and when would you use each?", "zh": "IAM 角色和 IAM 用户有什么区别？各自何时使用？", "difficulty": 3,
+      "roles": ["cloud-engineer", "devops-engineer", "solution-architect"], "category": "cloud",
+      "answers": {
+        "basic": "Users have long-term credentials. Roles give temporary credentials and are assumed by services or people.",
+        "standard": "An IAM user is an identity with long-term credentials, like a password or access keys. A role has no long-term credentials; it's assumed and returns temporary credentials through STS. I use roles for almost everything: EC2 instance profiles, Lambda, cross-account access, and CI/CD with OIDC. For humans, I prefer SSO with IAM Identity Center rather than individual IAM users.",
+        "advanced": "The core difference is credential lifetime. Long-term access keys on IAM users are the most common source of cloud breaches, so my default is: no IAM users for people — use Identity Center with permission sets — and no static keys for workloads — use roles via instance profiles, IRSA or Pod Identity on EKS, and OIDC federation for GitHub Actions. The only IAM users I'd accept are break-glass accounts with MFA, monitored by alerts."
+      },
+      "experienceTemplate": "In my environment, we [replaced access keys with roles / set up SSO]. The trigger was [___]. Now [result].",
+      "explanation": { "en": "Emphasise temporary credentials and 'no long-term keys'.", "zh": "强调临时凭证、避免长期密钥。" },
+      "vocabulary": [{ "term": "assume a role", "zh": "承担角色" }, { "term": "temporary credentials", "zh": "临时凭证" }, { "term": "break-glass account", "zh": "紧急备用账户" }],
+      "collocations": ["assume a role", "rotate access keys", "federate identities"],
+      "alternatives": ["Roles are for delegation; users are for permanent identities."],
+      "mistakes": [{ "wrong": "We share one admin user in the team.", "right": "Each person signs in through SSO with their own identity.", "note": "Shared accounts break auditability." }],
+      "followUps": [{ "id": "cloud-003-f1", "q": "How does GitHub Actions get AWS access without keys?", "a": "It uses OIDC: GitHub issues a token, AWS trusts the GitHub OIDC provider, and the workflow assumes a role whose trust policy restricts the repository and branch." }],
+      "imageIds": []
+    },
+    {
+      "id": "cloud-004", "question": "How would you connect an AWS VPC to an OCI VCN privately?", "zh": "如何把 AWS VPC 与 OCI VCN 私有互联？", "difficulty": 4,
+      "roles": ["cloud-engineer", "infrastructure-engineer", "solution-architect"], "category": "cloud",
+      "answers": {
+        "basic": "Use AWS Direct Connect and OCI FastConnect through a partner or colocation, or an IPsec VPN as a simpler option.",
+        "standard": "For a private, high-bandwidth connection, I'd use AWS Direct Connect on the AWS side and OCI FastConnect on the OCI side, meeting at the same colocation facility or through a cloud exchange provider. On AWS, a private virtual interface connects to a Direct Connect gateway, which attaches to a virtual private gateway or transit gateway for the VPC. On OCI, FastConnect terminates on the DRG attached to the VCN. BGP exchanges routes on both sides. For a quick start or backup, a site-to-site IPsec VPN between the VGW and the DRG works too.",
+        "advanced": "The design has three parts. AWS side: VPC → VGW or Transit Gateway → Direct Connect Gateway → private VIF over a Direct Connect connection. Middle: a physical cross-connect or a virtual circuit from an exchange provider, often in Tokyo for both clouds. OCI side: FastConnect virtual circuit → DRG → VCN. BGP runs on each virtual interface, so I plan non-overlapping CIDRs, ASNs and route filtering carefully. I'd also add redundancy — two connections in different locations — and an IPsec VPN as a cheaper backup path, with BGP preferences so the VPN is only used on failure. Finally, I'd confirm security lists, NSGs and security groups allow the flows, and test MTU because jumbo frames are not supported end to end."
+      },
+      "experienceTemplate": "In [project], we connected [AWS ___] and [OCI ___] using [DX/FastConnect/VPN]. The hardest part was [BGP / CIDR overlap / MTU]. We solved it by [___].",
+      "explanation": { "en": "Name each component in order and its role. Don't mix up VGW (AWS) and DRG (OCI).", "zh": "按顺序说出每个组件及作用，不要混淆 AWS 的 VGW 与 OCI 的 DRG。" },
+      "vocabulary": [{ "term": "private virtual interface (VIF)", "zh": "私有虚拟接口" }, { "term": "Direct Connect gateway (DXGW)", "zh": "Direct Connect 网关" }, { "term": "Dynamic Routing Gateway (DRG)", "zh": "OCI 动态路由网关" }],
+      "collocations": ["exchange routes over BGP", "terminate on the DRG", "overlapping CIDR ranges"],
+      "alternatives": ["At a high level, each cloud has its own dedicated-connection service, and they meet in a colocation facility."],
+      "mistakes": [{ "wrong": "Direct Connect connects directly to OCI.", "right": "Direct Connect and FastConnect each connect to the provider's edge; the two meet through a colocation cross-connect or exchange partner.", "note": "Be precise — interviewers test exactly this." }],
+      "followUps": [{ "id": "cloud-004-f1", "q": "How would you make this connection highly available?", "a": "Two physical connections in different locations, BGP on each, plus an IPsec VPN as backup with lower route preference." }],
+      "imageIds": [], "diagramCourseId": "tech-aws-oci-interconnect"
+    },
+    {
+      "id": "cloud-005", "question": "How do you control cloud costs in a growing environment?", "zh": "环境不断扩大时如何控制云成本？", "difficulty": 3,
+      "roles": ["cloud-engineer", "solution-architect", "devops-engineer"], "category": "cloud",
+      "answers": {
+        "basic": "I use tags, budgets, right-sizing and reserved instances or savings plans.",
+        "standard": "First, visibility: mandatory cost-allocation tags and budgets with alerts per team. Second, waste: right-size instances based on metrics, delete unattached volumes and old snapshots, and stop non-production at night. Third, pricing: Savings Plans for the steady baseline and Spot for fault-tolerant workloads.",
+        "advanced": "I treat cost as an engineering metric. We enforce tags through policy, publish a weekly cost report per service owner, and set anomaly detection. Then we work through the usual levers in order of effort: schedule non-prod, right-size with real utilisation data, move storage to cheaper tiers with lifecycle rules, reduce NAT and cross-AZ data transfer, which is often a hidden cost, and finally commit to Savings Plans for the baseline. The key is ownership — every resource has a team that sees its own bill."
+      },
+      "experienceTemplate": "In [environment], monthly cost was [___]. We [actions]. As a result, cost went [down by ___ / stabilised].",
+      "explanation": { "en": "Structure: visibility → waste → pricing → ownership.", "zh": "结构：可见性 → 消除浪费 → 计费模式 → 责任归属。" },
+      "vocabulary": [{ "term": "right-size", "zh": "调整到合适规格" }, { "term": "Savings Plans", "zh": "节省计划（承诺用量折扣）" }, { "term": "data transfer cost", "zh": "数据传输费用" }],
+      "collocations": ["cost allocation tags", "right-size instances", "commit to a baseline"],
+      "alternatives": ["I approach cost optimisation in three steps."],
+      "mistakes": [{ "wrong": "We reduced the cost by buying reserved instance for everything.", "right": "We committed only for the steady baseline.", "note": "Over-commitment wastes money too." }],
+      "followUps": [{ "id": "cloud-005-f1", "q": "What hidden costs do teams often miss?", "a": "NAT gateway processing, cross-AZ and inter-region data transfer, idle load balancers and log storage." }],
+      "imageIds": []
+    },
+    {
+      "id": "cloud-006", "question": "What are the main differences between AWS and OCI networking concepts?", "zh": "AWS 和 OCI 的网络概念主要有什么区别？", "difficulty": 4,
+      "roles": ["cloud-engineer", "infrastructure-engineer", "solution-architect"], "category": "cloud",
+      "answers": {
+        "basic": "AWS uses VPCs and OCI uses VCNs. Both have subnets, route tables and gateways, but the names and some behaviours are different.",
+        "standard": "The concepts map closely. A VPC in AWS is a VCN in OCI. AWS security groups are similar to OCI network security groups, and AWS network ACLs are roughly similar to OCI security lists — though security lists are stateful by default. The internet gateway exists in both. For private connectivity and transit routing, AWS uses VGW or Transit Gateway, while OCI uses the DRG. OCI also has a service gateway for private access to Oracle services, similar to VPC endpoints.",
+        "advanced": "Besides naming, there are behavioural differences worth knowing. OCI subnets are regional by default, while AWS subnets are always tied to one AZ. OCI security lists apply at subnet level but support stateful rules, unlike stateless AWS NACLs. OCI's DRG is a single construct for VPN, FastConnect and inter-VCN transit, which is similar to an AWS Transit Gateway. In a multi-cloud design I write a mapping table for the team so nobody assumes AWS behaviour on OCI."
+      },
+      "experienceTemplate": "When I worked on [project] across AWS and OCI, the difference that surprised the team was [___]. We handled it by [___].",
+      "explanation": { "en": "Give a mapping, then one or two real behavioural differences.", "zh": "先给出概念映射，再说一两个真实行为差异。" },
+      "vocabulary": [{ "term": "security list", "zh": "OCI 安全列表" }, { "term": "service gateway", "zh": "OCI 服务网关" }, { "term": "regional subnet", "zh": "区域级子网" }],
+      "collocations": ["map concepts", "regional by default", "transit routing"],
+      "alternatives": ["Conceptually they're very similar, but a few defaults differ."],
+      "mistakes": [{ "wrong": "OCI security list is the same as AWS NACL.", "right": "It's applied at the subnet level like a NACL, but its rules can be stateful.", "note": "Precision matters here." }],
+      "followUps": [{ "id": "cloud-006-f1", "q": "What is the OCI equivalent of a VPC endpoint for object storage?", "a": "The service gateway, which gives private access to Oracle Services Network such as Object Storage." }],
+      "imageIds": []
+    },
+    {
+      "id": "cloud-007", "question": "When would you choose serverless over containers?", "zh": "什么情况下你会选择 Serverless 而不是容器？", "difficulty": 3,
+      "roles": ["cloud-engineer", "solution-architect", "backend-engineer"], "category": "cloud",
+      "answers": {
+        "basic": "Serverless is good for event-driven and spiky workloads. Containers are better for long-running services.",
+        "standard": "I choose serverless, such as Lambda, for event-driven, short-running and unpredictable workloads — file processing, webhooks, scheduled jobs. There's no server management and you pay per use. I choose containers when the service runs constantly, needs long execution time, special runtimes, or fine control over networking and performance.",
+        "advanced": "It's a trade-off between operational effort, cost profile and control. Serverless wins when traffic is spiky or low, when the team is small, and when the work fits the limits — 15-minute execution, cold starts, package size. Containers win for steady high traffic where per-request pricing becomes expensive, for long-lived connections, or when we need portability across AWS and OCI. Many systems end up mixed: containers for the core API, Lambda for glue and events."
+      },
+      "experienceTemplate": "In [system], we used [serverless/containers] for [workload] because [reason]. Looking back, [what worked / what you'd change].",
+      "explanation": { "en": "Compare workload shape, limits, cost profile and team effort.", "zh": "从负载形态、限制、成本曲线、团队运维负担比较。" },
+      "vocabulary": [{ "term": "cold start", "zh": "冷启动" }, { "term": "spiky traffic", "zh": "突发型流量" }, { "term": "portability", "zh": "可移植性" }],
+      "collocations": ["event-driven workload", "pay per use", "operational overhead"],
+      "alternatives": ["It depends on the workload shape."],
+      "mistakes": [{ "wrong": "Serverless is always cheaper.", "right": "Serverless is cheaper for low or spiky traffic; at steady high load containers are often cheaper.", "note": "Avoid absolute statements." }],
+      "followUps": [{ "id": "cloud-007-f1", "q": "How do you reduce Lambda cold starts?", "a": "Smaller packages, avoiding heavy initialisation, provisioned concurrency for latency-critical paths, and choosing a fast-starting runtime." }],
+      "imageIds": []
+    },
+    {
+      "id": "cloud-008", "question": "How do you design a multi-account or multi-subscription structure in the cloud?", "zh": "你如何设计云上的多账户（多订阅）结构？", "difficulty": 4,
+      "roles": ["cloud-engineer", "solution-architect"], "category": "cloud",
+      "answers": {
+        "basic": "Separate accounts for production, staging and development, managed centrally with AWS Organizations.",
+        "standard": "I use AWS Organizations with organisational units: security, shared infrastructure, workloads production, workloads non-production, and a sandbox. Guardrails are applied with service control policies, logs are centralised into a log-archive account, and access goes through IAM Identity Center. Azure has a similar structure with management groups and subscriptions, and OCI uses compartments.",
+        "advanced": "Accounts are the strongest isolation boundary in AWS, so I use them for blast-radius control. With Control Tower or a custom landing zone: a management account with almost nothing in it, a log-archive account with immutable CloudTrail, a security tooling account running GuardDuty and Security Hub as delegated admin, a network account owning Transit Gateway and Direct Connect, and workload accounts per team and environment. SCPs enforce things like 'no regions outside Tokyo and Osaka' and 'nobody can disable CloudTrail'. New accounts are created through code, so the baseline is always the same."
+      },
+      "experienceTemplate": "Our organisation had [number] accounts/subscriptions organised by [___]. I was involved in [___]. The main guardrails were [___].",
+      "explanation": { "en": "Accounts as isolation, central logging, central identity, guardrails, automation.", "zh": "账户即隔离边界，集中日志、集中身份、防护策略、自动化创建。" },
+      "vocabulary": [{ "term": "landing zone", "zh": "着陆区（标准化多账户环境）" }, { "term": "service control policy (SCP)", "zh": "服务控制策略" }, { "term": "guardrail", "zh": "防护规则" }],
+      "collocations": ["apply guardrails", "centralise logging", "vend accounts"],
+      "alternatives": ["I think of accounts as the primary security boundary."],
+      "mistakes": [{ "wrong": "We put production and development in one account to save cost.", "right": "Separate accounts cost nothing extra and limit the blast radius.", "note": "Accounts themselves are free." }],
+      "followUps": [{ "id": "cloud-008-f1", "q": "What's the OCI equivalent of accounts for isolation?", "a": "Compartments within a tenancy, with IAM policies scoped per compartment; for strong isolation, separate tenancies." }],
+      "imageIds": []
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

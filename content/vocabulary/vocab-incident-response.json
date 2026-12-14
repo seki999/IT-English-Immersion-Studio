@@ -1,0 +1,992 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vocab-incident-response",
+  "version": 1,
+  "title": {
+    "en": "Incident Response Vocabulary",
+    "zh": "故障响应词汇"
+  },
+  "summary": {
+    "en": "Ten high-value words for incident response, each with IPA, IT meaning, collocations, examples and common errors.",
+    "zh": "故障响应词汇：10 个高价值词，含音标、IT 含义、搭配、例句和常见错误。"
+  },
+  "category": "vocabulary",
+  "courseType": "vocabulary-set",
+  "difficulty": 3,
+  "tags": [
+    "incident",
+    "sre",
+    "operations"
+  ],
+  "targetRoles": [
+    "sre",
+    "devops-engineer",
+    "infrastructure-engineer"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Use each word actively in a sentence about your own work.",
+      "zh": "能用每个词主动造一个关于自己工作的句子。"
+    },
+    {
+      "en": "Recall the collocations without looking.",
+      "zh": "不看提示回忆出搭配。"
+    }
+  ],
+  "location": "vocab-library",
+  "characters": [
+    "grace"
+  ],
+  "vocabulary": [
+    {
+      "id": "w-outage",
+      "word": "outage",
+      "pos": "noun",
+      "ipaUk": "/ˈaʊtɪdʒ/",
+      "ipaUs": "/ˈaʊtɪdʒ/",
+      "zh": "中断、宕机",
+      "itMeaning": {
+        "en": "A period when a service is unavailable.",
+        "zh": "服务不可用的一段时间。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-1",
+          "phrase": "a partial outage",
+          "zh": "部分中断",
+          "example": "It was a partial outage affecting only the Tokyo region.",
+          "exampleZh": "那是一次仅影响东京区域的部分中断。",
+          "context": "workplace",
+          "wordIds": [
+            "w-outage"
+          ]
+        },
+        {
+          "id": "col-incident-response-2",
+          "phrase": "cause an outage",
+          "zh": "引起中断",
+          "example": "An expired certificate caused a two-hour outage.",
+          "exampleZh": "一个过期证书引起了两小时的中断。",
+          "context": "workplace",
+          "wordIds": [
+            "w-outage"
+          ]
+        },
+        {
+          "id": "col-incident-response-3",
+          "phrase": "an unplanned outage",
+          "zh": "计划外中断",
+          "example": "We had no unplanned outages last quarter.",
+          "exampleZh": "上季度我们没有计划外中断。",
+          "context": "workplace",
+          "wordIds": [
+            "w-outage"
+          ]
+        }
+      ],
+      "synonyms": [
+        "downtime",
+        "disruption"
+      ],
+      "examples": [
+        {
+          "en": "The outage lasted forty minutes and affected about ten percent of users.",
+          "zh": "中断持续了四十分钟，影响了约一成用户。",
+          "context": "workplace"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The system was outage.",
+          "right": "The system was down. / There was an outage.",
+          "note": "outage 是名词，不能作表语形容词。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-mitigate",
+      "word": "mitigate",
+      "pos": "verb",
+      "ipaUk": "/ˈmɪtɪɡeɪt/",
+      "ipaUs": "/ˈmɪtɪɡeɪt/",
+      "zh": "缓解、减轻",
+      "itMeaning": {
+        "en": "To reduce the impact of a problem before it is fully fixed.",
+        "zh": "在彻底修复前减轻问题的影响。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-4",
+          "phrase": "mitigate the impact",
+          "zh": "减轻影响",
+          "example": "We mitigated the impact by failing over to the standby.",
+          "exampleZh": "我们通过切换到备机减轻了影响。",
+          "context": "meeting",
+          "wordIds": [
+            "w-mitigate"
+          ]
+        },
+        {
+          "id": "col-incident-response-5",
+          "phrase": "mitigate the risk",
+          "zh": "降低风险",
+          "example": "We added a canary stage to mitigate the risk.",
+          "exampleZh": "我们增加金丝雀阶段来降低风险。",
+          "context": "meeting",
+          "wordIds": [
+            "w-mitigate"
+          ]
+        },
+        {
+          "id": "col-incident-response-6",
+          "phrase": "a mitigation step",
+          "zh": "缓解措施",
+          "example": "The first mitigation step was to disable the new feature.",
+          "exampleZh": "第一项缓解措施是关闭新功能。",
+          "context": "meeting",
+          "wordIds": [
+            "w-mitigate"
+          ]
+        }
+      ],
+      "synonyms": [
+        "reduce",
+        "contain",
+        "alleviate"
+      ],
+      "examples": [
+        {
+          "en": "Our priority is to mitigate first and investigate later.",
+          "zh": "我们的优先级是先缓解、后调查。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We mitigated the problem completely.",
+          "right": "We resolved the problem completely.",
+          "note": "mitigate 是“减轻”，彻底解决用 resolve。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-escalate",
+      "word": "escalate",
+      "pos": "verb",
+      "ipaUk": "/ˈeskəleɪt/",
+      "ipaUs": "/ˈeskəleɪt/",
+      "zh": "升级（问题）",
+      "itMeaning": {
+        "en": "To pass an issue to someone with more authority or expertise.",
+        "zh": "把问题交给更高权限或更专业的人。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-7",
+          "phrase": "escalate to the on-call engineer",
+          "zh": "升级给值班工程师",
+          "example": "If it isn't fixed in fifteen minutes, escalate to the on-call engineer.",
+          "exampleZh": "十五分钟内未修复就升级给值班工程师。",
+          "context": "meeting",
+          "wordIds": [
+            "w-escalate"
+          ]
+        },
+        {
+          "id": "col-incident-response-8",
+          "phrase": "escalate an issue",
+          "zh": "升级问题",
+          "example": "I escalated the issue to the vendor's support team.",
+          "exampleZh": "我把问题升级给了供应商支持团队。",
+          "context": "meeting",
+          "wordIds": [
+            "w-escalate"
+          ]
+        },
+        {
+          "id": "col-incident-response-9",
+          "phrase": "an escalation path",
+          "zh": "升级路径",
+          "example": "The runbook defines a clear escalation path.",
+          "exampleZh": "运行手册定义了清晰的升级路径。",
+          "context": "meeting",
+          "wordIds": [
+            "w-escalate"
+          ]
+        }
+      ],
+      "synonyms": [
+        "raise",
+        "refer"
+      ],
+      "examples": [
+        {
+          "en": "Should we escalate this to a Sev-1?",
+          "zh": "要把这个升级为一级故障吗？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I escalated the problem up to my boss.",
+          "right": "I escalated the problem to my manager.",
+          "note": "escalate 本身含“向上”，不需要 up。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-root-cause",
+      "word": "root cause",
+      "pos": "noun",
+      "ipaUk": "/ruːt kɔːz/",
+      "ipaUs": "/ruːt kɔːz/",
+      "zh": "根本原因",
+      "itMeaning": {
+        "en": "The underlying reason a problem happened.",
+        "zh": "问题发生的根本原因。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-10",
+          "phrase": "identify the root cause",
+          "zh": "找出根本原因",
+          "example": "We identified the root cause within an hour.",
+          "exampleZh": "我们在一小时内找到了根本原因。",
+          "context": "meeting",
+          "wordIds": [
+            "w-root-cause"
+          ]
+        },
+        {
+          "id": "col-incident-response-11",
+          "phrase": "root cause analysis",
+          "zh": "根因分析",
+          "example": "The root cause analysis will be shared on Friday.",
+          "exampleZh": "根因分析将在周五分享。",
+          "context": "meeting",
+          "wordIds": [
+            "w-root-cause"
+          ]
+        },
+        {
+          "id": "col-incident-response-12",
+          "phrase": "the underlying cause",
+          "zh": "深层原因",
+          "example": "The memory leak was only a symptom; the underlying cause was a missing timeout.",
+          "exampleZh": "内存泄漏只是症状，深层原因是缺少超时设置。",
+          "context": "meeting",
+          "wordIds": [
+            "w-root-cause"
+          ]
+        }
+      ],
+      "synonyms": [
+        "underlying cause"
+      ],
+      "examples": [
+        {
+          "en": "The root cause was a configuration change, not the code.",
+          "zh": "根本原因是一次配置变更，而不是代码。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The root reason was the DNS.",
+          "right": "The root cause was DNS.",
+          "note": "固定搭配是 root cause。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-workaround",
+      "word": "workaround",
+      "pos": "noun",
+      "ipaUk": "/ˈwɜːkəraʊnd/",
+      "ipaUs": "/ˈwɜːrkəraʊnd/",
+      "zh": "临时解决办法",
+      "itMeaning": {
+        "en": "A temporary way to avoid a problem without fixing it.",
+        "zh": "在不修复问题的前提下绕开它的临时办法。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-13",
+          "phrase": "a temporary workaround",
+          "zh": "临时绕过办法",
+          "example": "As a temporary workaround, restart the pod every night.",
+          "exampleZh": "作为临时办法，每晚重启 Pod。",
+          "context": "workplace",
+          "wordIds": [
+            "w-workaround"
+          ]
+        },
+        {
+          "id": "col-incident-response-14",
+          "phrase": "find a workaround",
+          "zh": "找到绕过办法",
+          "example": "We found a workaround while waiting for the vendor fix.",
+          "exampleZh": "在等供应商修复期间我们找到了绕过办法。",
+          "context": "workplace",
+          "wordIds": [
+            "w-workaround"
+          ]
+        },
+        {
+          "id": "col-incident-response-15",
+          "phrase": "work around the limitation",
+          "zh": "绕过限制",
+          "example": "We worked around the limitation with a cache.",
+          "exampleZh": "我们用缓存绕过了这个限制。",
+          "context": "workplace",
+          "wordIds": [
+            "w-workaround"
+          ]
+        }
+      ],
+      "synonyms": [
+        "stopgap",
+        "temporary fix"
+      ],
+      "examples": [
+        {
+          "en": "Is there a workaround we can give the customer today?",
+          "zh": "今天能给客户一个临时办法吗？",
+          "context": "workplace"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We did a work around.",
+          "right": "We used a workaround.",
+          "note": "名词 workaround 一词；动词 work around 两词。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-degrade",
+      "word": "degrade",
+      "pos": "verb",
+      "ipaUk": "/dɪˈɡreɪd/",
+      "ipaUs": "/dɪˈɡreɪd/",
+      "zh": "性能下降、降级",
+      "itMeaning": {
+        "en": "To work at a lower level of performance or functionality.",
+        "zh": "以较低的性能或功能水平运行。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-16",
+          "phrase": "degraded performance",
+          "zh": "性能下降",
+          "example": "Users saw degraded performance for about twenty minutes.",
+          "exampleZh": "用户经历了约二十分钟的性能下降。",
+          "context": "workplace",
+          "wordIds": [
+            "w-degrade"
+          ]
+        },
+        {
+          "id": "col-incident-response-17",
+          "phrase": "degrade gracefully",
+          "zh": "优雅降级",
+          "example": "The app degrades gracefully when the recommendation service is down.",
+          "exampleZh": "推荐服务宕机时应用能优雅降级。",
+          "context": "workplace",
+          "wordIds": [
+            "w-degrade"
+          ]
+        },
+        {
+          "id": "col-incident-response-18",
+          "phrase": "service degradation",
+          "zh": "服务降级",
+          "example": "The status page shows a service degradation in one region.",
+          "exampleZh": "状态页显示某区域服务降级。",
+          "context": "workplace",
+          "wordIds": [
+            "w-degrade"
+          ]
+        }
+      ],
+      "synonyms": [
+        "deteriorate",
+        "slow down"
+      ],
+      "examples": [
+        {
+          "en": "The API is not down, but it is degraded.",
+          "zh": "API 没有宕机，但已降级。",
+          "context": "workplace"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The performance was degraded down.",
+          "right": "The performance degraded.",
+          "note": "degrade 自带“下降”，不需要 down。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-recover",
+      "word": "recover",
+      "pos": "verb",
+      "ipaUk": "/rɪˈkʌvə/",
+      "ipaUs": "/rɪˈkʌvər/",
+      "zh": "恢复",
+      "itMeaning": {
+        "en": "To return to normal operation after a failure.",
+        "zh": "故障后恢复正常运行。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-19",
+          "phrase": "fully recover",
+          "zh": "完全恢复",
+          "example": "The service fully recovered at 10:45.",
+          "exampleZh": "服务在 10:45 完全恢复。",
+          "context": "meeting",
+          "wordIds": [
+            "w-recover"
+          ]
+        },
+        {
+          "id": "col-incident-response-20",
+          "phrase": "recovery time objective",
+          "zh": "恢复时间目标（RTO）",
+          "example": "Our recovery time objective is one hour.",
+          "exampleZh": "我们的 RTO 是一小时。",
+          "context": "meeting",
+          "wordIds": [
+            "w-recover"
+          ]
+        },
+        {
+          "id": "col-incident-response-21",
+          "phrase": "recover from a failure",
+          "zh": "从故障中恢复",
+          "example": "The cluster can recover from a node failure automatically.",
+          "exampleZh": "集群能自动从节点故障中恢复。",
+          "context": "meeting",
+          "wordIds": [
+            "w-recover"
+          ]
+        }
+      ],
+      "synonyms": [
+        "restore",
+        "come back"
+      ],
+      "examples": [
+        {
+          "en": "How long will it take to recover the data?",
+          "zh": "恢复数据需要多长时间？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The service was recovered.",
+          "right": "The service recovered. / We restored the service.",
+          "note": "服务“自己恢复”用不及物 recover；我们使之恢复用 restore。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-impact",
+      "word": "impact",
+      "pos": "noun",
+      "ipaUk": "/ˈɪmpækt/",
+      "ipaUs": "/ˈɪmpækt/",
+      "zh": "影响",
+      "itMeaning": {
+        "en": "The effect a problem or change has on users or the business.",
+        "zh": "问题或变更对用户或业务造成的影响。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-22",
+          "phrase": "customer impact",
+          "zh": "客户影响",
+          "example": "There was no customer impact.",
+          "exampleZh": "没有客户影响。",
+          "context": "meeting",
+          "wordIds": [
+            "w-impact"
+          ]
+        },
+        {
+          "id": "col-incident-response-23",
+          "phrase": "assess the impact",
+          "zh": "评估影响",
+          "example": "Let's assess the impact before we decide.",
+          "exampleZh": "决定前先评估影响。",
+          "context": "meeting",
+          "wordIds": [
+            "w-impact"
+          ]
+        },
+        {
+          "id": "col-incident-response-24",
+          "phrase": "minimize the impact",
+          "zh": "把影响降到最低",
+          "example": "We scheduled the change at night to minimize the impact.",
+          "exampleZh": "我们把变更安排在夜间以把影响降到最低。",
+          "context": "meeting",
+          "wordIds": [
+            "w-impact"
+          ]
+        }
+      ],
+      "synonyms": [
+        "effect",
+        "consequence"
+      ],
+      "examples": [
+        {
+          "en": "What is the business impact if this job fails?",
+          "zh": "如果这个任务失败，业务影响是什么？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "It gave a big impact to users.",
+          "right": "It had a big impact on users.",
+          "note": "搭配是 have an impact on。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-alert",
+      "word": "alert",
+      "pos": "noun",
+      "ipaUk": "/əˈlɜːt/",
+      "ipaUs": "/əˈlɜːrt/",
+      "zh": "告警",
+      "itMeaning": {
+        "en": "An automatic notification that something needs attention.",
+        "zh": "提示有事需要处理的自动通知。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-25",
+          "phrase": "trigger an alert",
+          "zh": "触发告警",
+          "example": "High latency triggers an alert after five minutes.",
+          "exampleZh": "高延迟持续五分钟后触发告警。",
+          "context": "workplace",
+          "wordIds": [
+            "w-alert"
+          ]
+        },
+        {
+          "id": "col-incident-response-26",
+          "phrase": "alert fatigue",
+          "zh": "告警疲劳",
+          "example": "Too many noisy alerts cause alert fatigue.",
+          "exampleZh": "太多无效告警会导致告警疲劳。",
+          "context": "workplace",
+          "wordIds": [
+            "w-alert"
+          ]
+        },
+        {
+          "id": "col-incident-response-27",
+          "phrase": "an actionable alert",
+          "zh": "可执行的告警",
+          "example": "Every alert should be actionable.",
+          "exampleZh": "每条告警都应该是可执行的。",
+          "context": "workplace",
+          "wordIds": [
+            "w-alert"
+          ]
+        }
+      ],
+      "synonyms": [
+        "alarm",
+        "notification",
+        "page"
+      ],
+      "examples": [
+        {
+          "en": "We got an alert at 2 a.m., but it was a false positive.",
+          "zh": "凌晨两点收到告警，但那是误报。",
+          "context": "workplace"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The alert was rang.",
+          "right": "The alert fired.",
+          "note": "告警“响了”常说 fired 或 went off。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "w-postmortem",
+      "word": "postmortem",
+      "pos": "noun",
+      "ipaUk": "/ˌpəʊstˈmɔːtəm/",
+      "ipaUs": "/ˌpoʊstˈmɔːrtəm/",
+      "zh": "事后复盘",
+      "itMeaning": {
+        "en": "A written review of an incident to learn from it, usually blameless.",
+        "zh": "对故障进行的书面复盘，通常不追责。"
+      },
+      "collocations": [
+        {
+          "id": "col-incident-response-28",
+          "phrase": "a blameless postmortem",
+          "zh": "不追责复盘",
+          "example": "We run a blameless postmortem after every major incident.",
+          "exampleZh": "每次重大故障后我们都做不追责复盘。",
+          "context": "meeting",
+          "wordIds": [
+            "w-postmortem"
+          ]
+        },
+        {
+          "id": "col-incident-response-29",
+          "phrase": "write up a postmortem",
+          "zh": "写复盘报告",
+          "example": "Could you write up the postmortem by Thursday?",
+          "exampleZh": "你能在周四前写好复盘报告吗？",
+          "context": "meeting",
+          "wordIds": [
+            "w-postmortem"
+          ]
+        },
+        {
+          "id": "col-incident-response-30",
+          "phrase": "postmortem action items",
+          "zh": "复盘改进项",
+          "example": "All postmortem action items have an owner and a due date.",
+          "exampleZh": "所有复盘改进项都有负责人和截止日期。",
+          "context": "meeting",
+          "wordIds": [
+            "w-postmortem"
+          ]
+        }
+      ],
+      "synonyms": [
+        "post-incident review",
+        "retrospective"
+      ],
+      "examples": [
+        {
+          "en": "The postmortem showed that detection took too long.",
+          "zh": "复盘显示发现问题用时过长。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We did a postmortem to find who made the mistake.",
+          "right": "We did a postmortem to understand what went wrong.",
+          "note": "复盘关注系统和流程，而不是找人背锅。"
+        }
+      ],
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    }
+  ],
+  "collocations": [
+    {
+      "id": "col-incident-response-31",
+      "phrase": "be on call",
+      "zh": "值班",
+      "example": "I'm on call this week.",
+      "exampleZh": "我这周值班。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-incident-response-32",
+      "phrase": "page the on-call engineer",
+      "zh": "呼叫值班工程师",
+      "example": "The alert pages the on-call engineer.",
+      "exampleZh": "告警会呼叫值班工程师。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-incident-response-33",
+      "phrase": "declare an incident",
+      "zh": "宣布故障",
+      "example": "Don't hesitate to declare an incident.",
+      "exampleZh": "宣布故障时不要犹豫。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-incident-response-34",
+      "phrase": "fail over to the standby",
+      "zh": "切换到备机",
+      "example": "The database failed over to the standby in thirty seconds.",
+      "exampleZh": "数据库在三十秒内切换到备机。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-incident-response-35",
+      "phrase": "restore from backup",
+      "zh": "从备份恢复",
+      "example": "We had to restore from backup.",
+      "exampleZh": "我们不得不从备份恢复。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-incident-response-36",
+      "phrase": "a false positive",
+      "zh": "误报",
+      "example": "Half of these alerts are false positives.",
+      "exampleZh": "这些告警有一半是误报。",
+      "context": "workplace"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "incident-response-s1",
+      "en": "The outage lasted forty minutes and affected about ten percent of users.",
+      "zh": "中断持续了四十分钟，影响了约一成用户。",
+      "words": [
+        {
+          "text": "outage",
+          "zh": "中断、宕机"
+        }
+      ],
+      "pattern": "a partial outage",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s2",
+      "en": "Our priority is to mitigate first and investigate later.",
+      "zh": "我们的优先级是先缓解、后调查。",
+      "words": [
+        {
+          "text": "mitigate",
+          "zh": "缓解、减轻"
+        }
+      ],
+      "pattern": "mitigate the impact",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s3",
+      "en": "Should we escalate this to a Sev-1?",
+      "zh": "要把这个升级为一级故障吗？",
+      "words": [
+        {
+          "text": "escalate",
+          "zh": "升级（问题）"
+        }
+      ],
+      "pattern": "escalate to the on-call engineer",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s4",
+      "en": "The root cause was a configuration change, not the code.",
+      "zh": "根本原因是一次配置变更，而不是代码。",
+      "words": [
+        {
+          "text": "root cause",
+          "zh": "根本原因"
+        }
+      ],
+      "pattern": "identify the root cause",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s5",
+      "en": "Is there a workaround we can give the customer today?",
+      "zh": "今天能给客户一个临时办法吗？",
+      "words": [
+        {
+          "text": "workaround",
+          "zh": "临时解决办法"
+        }
+      ],
+      "pattern": "a temporary workaround",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s6",
+      "en": "The API is not down, but it is degraded.",
+      "zh": "API 没有宕机，但已降级。",
+      "words": [
+        {
+          "text": "degrade",
+          "zh": "性能下降、降级"
+        }
+      ],
+      "pattern": "degraded performance",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s7",
+      "en": "How long will it take to recover the data?",
+      "zh": "恢复数据需要多长时间？",
+      "words": [
+        {
+          "text": "recover",
+          "zh": "恢复"
+        }
+      ],
+      "pattern": "fully recover",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s8",
+      "en": "What is the business impact if this job fails?",
+      "zh": "如果这个任务失败，业务影响是什么？",
+      "words": [
+        {
+          "text": "impact",
+          "zh": "影响"
+        }
+      ],
+      "pattern": "customer impact",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s9",
+      "en": "We got an alert at 2 a.m., but it was a false positive.",
+      "zh": "凌晨两点收到告警，但那是误报。",
+      "words": [
+        {
+          "text": "alert",
+          "zh": "告警"
+        }
+      ],
+      "pattern": "trigger an alert",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "incident-response-s10",
+      "en": "The postmortem showed that detection took too long.",
+      "zh": "复盘显示发现问题用时过长。",
+      "words": [
+        {
+          "text": "postmortem",
+          "zh": "事后复盘"
+        }
+      ],
+      "pattern": "a blameless postmortem",
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre",
+        "operations"
+      ]
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "incident-response-sp1",
+      "type": "free-answer",
+      "prompt": {
+        "en": "Pick three words from this set and describe a real situation from your own work using them.",
+        "zh": "从本组选三个词，描述一个你工作中的真实场景。"
+      },
+      "hints": [
+        "a partial outage",
+        "mitigate the impact",
+        "escalate to the on-call engineer"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

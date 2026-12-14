@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seki999.github.io/IT-English-Immersion-Studio/schemas/learning-progress.schema.json",
+  "title": "IT English Immersion Studio — learning-progress",
+  "description": "Learning backup: progress items and study events. Schema version 1.0.0. Generated from src/types/schema.ts — do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "app": {
+      "type": "string",
+      "const": "it-english-immersion-studio"
+    },
+    "exportedAt": {
+      "type": "string"
+    },
+    "progress": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "word",
+              "collocation",
+              "sentence",
+              "intro-module",
+              "interview",
+              "dialogue",
+              "meeting",
+              "technical",
+              "speaking-error",
+              "listening"
+            ]
+          },
+          "courseId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "mastery": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "dueAt": {
+            "type": "number"
+          },
+          "lastReviewedAt": {
+            "type": "number"
+          },
+          "reviews": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "lapses": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "correct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "favorite": {
+            "default": false,
+            "type": "boolean"
+          },
+          "hidden": {
+            "default": false,
+            "type": "boolean"
+          },
+          "mistake": {
+            "default": false,
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "itemId",
+          "kind",
+          "mastery",
+          "stage",
+          "dueAt",
+          "reviews",
+          "lapses",
+          "correct",
+          "attempts"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "at": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "study",
+              "listening-answer",
+              "speaking",
+              "interview-answer",
+              "review",
+              "playback",
+              "translation-assist",
+              "difficulty-feedback",
+              "course-complete"
+            ]
+          },
+          "refId": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "courseId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "seconds": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "meta": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          }
+        },
+        "required": [
+          "at",
+          "type"
+        ]
+      }
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "displayName": {
+          "default": "",
+          "type": "string",
+          "maxLength": 80
+        },
+        "yearsExperience": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "currentRole": {
+          "default": "",
+          "type": "string",
+          "maxLength": 120
+        },
+        "targetRoles": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "cloud-engineer",
+              "infrastructure-engineer",
+              "devops-engineer",
+              "sre",
+              "full-stack-engineer",
+              "backend-engineer",
+              "solution-architect",
+              "technical-lead",
+              "project-manager"
+            ]
+          }
+        },
+        "skills": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "placeholders": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 600
+          }
+        },
+        "resumeText": {
+          "default": "",
+          "type": "string",
+          "maxLength": 60000
+        },
+        "jobDescriptions": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 30000
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "text"
+            ]
+          }
+        },
+        "preferredLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dailyMinutes": {
+          "default": 60,
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 300
+        },
+        "planSplit": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300
+          }
+        }
+      },
+      "required": [
+        "schemaVersion"
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "importedCourses": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "app",
+    "exportedAt",
+    "progress",
+    "events"
+  ]
+}

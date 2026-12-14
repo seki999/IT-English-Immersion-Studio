@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seki999.github.io/IT-English-Immersion-Studio/schemas/dialogue.schema.json",
+  "title": "IT English Immersion Studio — dialogue",
+  "description": "A dialogue between fictional characters and \"you\". Schema version 1.0.0. Generated from src/types/schema.ts — do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "title": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "en",
+        "zh"
+      ]
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "sceneId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "lines": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "speaker": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "emotion": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "happy",
+              "concerned",
+              "thinking",
+              "serious"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "speaker",
+          "en",
+          "zh"
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "difficulty",
+    "lines"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-onboarding",
+  "version": 1,
+  "title": { "en": "First Day: Introducing Yourself to the Team", "zh": "入职第一天：向团队介绍自己" },
+  "summary": { "en": "Short team introduction, small talk with new colleagues, and asking how things work.", "zh": "简短的团队自我介绍、与新同事寒暄、询问工作方式。" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 2,
+  "tags": ["onboarding", "small-talk", "self-introduction"],
+  "targetRoles": ["cloud-engineer", "devops-engineer", "sre", "backend-engineer", "infrastructure-engineer"],
+  "location": "lounge",
+  "characters": ["sarah", "james", "alex"],
+  "scenes": [{ "id": "scene-onboard", "title": { "en": "Team lounge, first morning", "zh": "第一天上午，团队休息区" }, "description": { "en": "Sarah introduces you to the team over coffee.", "zh": "Sarah 在喝咖啡时把你介绍给团队。" }, "imageId": "img-wp-onboarding", "roles": [{ "characterId": "sarah", "responsibility": "Your manager" }, { "characterId": "james", "responsibility": "Backend engineer, your onboarding buddy" }] }],
+  "sentences": [
+    { "id": "ob-s1", "en": "Hi everyone, I'm happy to be here. I've just joined the platform team as a cloud engineer.", "zh": "大家好，很高兴来到这里。我刚以云工程师身份加入平台团队。", "chunks": ["Hi everyone,", "I'm happy to be here.", "I've just joined the platform team", "as a cloud engineer."], "words": [{ "text": "join", "zh": "加入" }, { "text": "as a …", "zh": "作为……（身份）" }], "grammar": { "en": "Present perfect + 'just' for something that happened very recently.", "zh": "现在完成时 + just 表示刚刚发生。" }, "pattern": "I've just joined ___ as ___.", "alternatives": ["I started today on the platform team."], "dialogueId": "dlg-onboard-main", "imageId": "img-wp-onboarding", "difficulty": 2 },
+    { "id": "ob-s2", "en": "Before this, I worked mostly on infrastructure and cloud projects in Tokyo.", "zh": "在此之前，我主要在东京做基础设施和云项目。", "chunks": ["Before this,", "I worked mostly", "on infrastructure and cloud projects", "in Tokyo."], "words": [{ "text": "mostly", "zh": "主要地" }], "grammar": { "en": "Past simple for a previous job.", "zh": "以前的工作用一般过去时。" }, "pattern": "Before this, I worked mostly on ___.", "alternatives": ["My background is in infrastructure and cloud."], "dialogueId": "dlg-onboard-main", "difficulty": 2 },
+    { "id": "ob-s3", "en": "I'm looking forward to working with all of you.", "zh": "期待与大家一起工作。", "chunks": ["I'm looking forward", "to working", "with all of you."], "words": [{ "text": "look forward to + V-ing", "zh": "期待做某事" }], "grammar": { "en": "'to' is a preposition here, so the verb takes -ing.", "zh": "这里的 to 是介词，后接动名词。" }, "pattern": "I'm looking forward to ___ing.", "alternatives": ["It'll be great to work with you all."], "difficulty": 2 },
+    { "id": "ob-s4", "en": "Who should I talk to if I need access to the AWS accounts?", "zh": "如果我需要 AWS 账号权限，应该找谁？", "chunks": ["Who should I talk to", "if I need access", "to the AWS accounts?"], "words": [{ "text": "access to", "zh": "……的访问权限" }], "grammar": { "en": "Preposition at the end of a question is natural: Who should I talk to?", "zh": "疑问句末尾带介词很自然。" }, "pattern": "Who should I talk to if I need ___?", "alternatives": ["What's the process for getting AWS access?"], "dialogueId": "dlg-onboard-main", "difficulty": 2 },
+    { "id": "ob-s5", "en": "How does the team usually communicate — Slack, email, or meetings?", "zh": "团队平时怎么沟通——Slack、邮件还是会议？", "chunks": ["How does the team usually communicate", "— Slack, email, or meetings?"], "words": [{ "text": "usually", "zh": "通常" }], "grammar": { "en": "Present simple for habits.", "zh": "一般现在时表示习惯。" }, "pattern": "How does the team usually ___?", "alternatives": ["What's the best channel to ask questions?"], "difficulty": 2 },
+    { "id": "ob-s6", "en": "Is there any documentation I should read first?", "zh": "有没有我应该先读的文档？", "chunks": ["Is there any documentation", "I should read first?"], "words": [{ "text": "documentation", "zh": "文档（不可数）" }], "grammar": { "en": "'documentation' is uncountable: any documentation, not 'any documentations'.", "zh": "documentation 不可数。" }, "pattern": "Is there any ___ I should ___ first?", "alternatives": ["Where's the best place to start?"], "difficulty": 2 },
+    { "id": "ob-s7", "en": "Thanks for showing me around. It really helps.", "zh": "谢谢你带我熟悉环境，真的很有帮助。", "chunks": ["Thanks for showing me around.", "It really helps."], "words": [{ "text": "show someone around", "zh": "带某人参观/熟悉" }], "grammar": { "en": "'Thanks for + V-ing'.", "zh": "Thanks for + 动名词。" }, "pattern": "Thanks for ___ing.", "alternatives": ["I appreciate you taking the time."], "dialogueId": "dlg-onboard-main", "difficulty": 1 },
+    { "id": "ob-s8", "en": "Sorry, could you say your name again? I want to make sure I get it right.", "zh": "抱歉，能再说一遍你的名字吗？我想确保没记错。", "chunks": ["Sorry, could you say your name again?", "I want to make sure", "I get it right."], "words": [{ "text": "get it right", "zh": "弄对" }], "grammar": { "en": "'make sure + clause'.", "zh": "make sure + 从句。" }, "pattern": "Could you ___ again? I want to make sure ___.", "alternatives": ["How do you pronounce your name?"], "difficulty": 2 }
+  ],
+  "dialogues": [
+    { "id": "dlg-onboard-main", "title": { "en": "Meeting the team", "zh": "认识团队" }, "difficulty": 2, "sceneId": "scene-onboard", "lines": [
+      { "id": "ob-l1", "speaker": "sarah", "en": "Everyone, this is our new cloud engineer. Would you like to say a few words?", "zh": "各位，这是我们新的云工程师。你想说几句吗？" },
+      { "id": "ob-l2", "speaker": "you", "en": "Sure. Hi everyone, I'm happy to be here. I've just joined the platform team as a cloud engineer. Before this, I worked mostly on infrastructure and cloud projects in Tokyo.", "zh": "好的。大家好，很高兴来到这里。我刚以云工程师身份加入平台团队。在此之前，我主要在东京做基础设施和云项目。" },
+      { "id": "ob-l3", "speaker": "james", "en": "Welcome! I'm James, backend. I'll be your onboarding buddy for the first few weeks.", "zh": "欢迎！我是 James，做后端。头几周我是你的入职伙伴。" },
+      { "id": "ob-l4", "speaker": "you", "en": "Nice to meet you, James. Thanks — that's really helpful. Who should I talk to if I need access to the AWS accounts?", "zh": "很高兴认识你，James。谢谢，这很有帮助。如果我需要 AWS 账号权限，应该找谁？" },
+      { "id": "ob-l5", "speaker": "james", "en": "You raise a request in the access portal, and Alex approves it for our team. It usually takes a day.", "zh": "在权限门户提申请，我们团队由 Alex 审批，一般一天。" },
+      { "id": "ob-l6", "speaker": "alex", "en": "Yep, just ping me on Slack once you've submitted it.", "zh": "对，提交后在 Slack 上提醒我一下。" },
+      { "id": "ob-l7", "speaker": "you", "en": "Great, I will. Is there any documentation I should read first?", "zh": "好的。有没有我应该先读的文档？" },
+      { "id": "ob-l8", "speaker": "james", "en": "Start with the architecture overview in the wiki, then the runbooks. I'll send you the links.", "zh": "先看 wiki 里的架构概览，再看运行手册。我把链接发你。" },
+      { "id": "ob-l9", "speaker": "you", "en": "Thanks for showing me around. It really helps.", "zh": "谢谢你带我熟悉环境，真的很有帮助。" }
+    ] },
+    { "id": "dlg-onboard-l4", "title": { "en": "Small talk at lunch (natural speed)", "zh": "午饭闲聊（自然语速）" }, "difficulty": 3, "sceneId": "scene-onboard", "lines": [
+      { "id": "ob-a1", "speaker": "alex", "en": "So how are you finding it so far? Bit of an information overload?", "zh": "目前感觉怎样？信息量有点大吧？" },
+      { "id": "ob-a2", "speaker": "you", "en": "A little, to be honest, but everyone's been really welcoming. I'm slowly getting the big picture.", "zh": "说实话有点，不过大家都很热情。我在慢慢理解全局。" },
+      { "id": "ob-a3", "speaker": "alex", "en": "Totally normal. Give it a couple of weeks. Are you based in Tokyo, by the way?", "zh": "很正常，过两周就好了。顺便问一下，你常驻东京吗？" },
+      { "id": "ob-a4", "speaker": "you", "en": "Yes, I am. So I'll be a few hours ahead of the Sydney folks — I'll try to keep that in mind for meetings.", "zh": "是的。所以我比悉尼的同事早几个小时——安排会议时我会注意。" }
+    ] }
+  ],
+  "patterns": [
+    { "pattern": "I've just joined ___ as ___.", "zh": "我刚以…身份加入…", "example": "I've just joined the SRE team as a senior engineer." },
+    { "pattern": "Who should I talk to if ___?", "zh": "如果…应该找谁？", "example": "Who should I talk to if the pipeline is broken?" }
+  ],
+  "commonMistakes": [
+    { "wrong": "I'm looking forward to work with you.", "right": "I'm looking forward to working with you." },
+    { "wrong": "Please teach me many things.", "right": "I'd appreciate any tips as I get started.", "note": "Direct translation of 'よろしくお願いします' sounds unnatural." }
+  ],
+  "collocations": [
+    { "id": "col-ob-1", "phrase": "onboarding buddy", "zh": "入职伙伴", "example": "James is my onboarding buddy.", "context": "workplace" },
+    { "id": "col-ob-2", "phrase": "raise a request", "zh": "提交申请", "example": "Raise a request in the access portal.", "context": "workplace" },
+    { "id": "col-ob-3", "phrase": "get the big picture", "zh": "理解全局", "example": "I'm still getting the big picture.", "context": "general" }
+  ],
+  "listeningTests": [
+    { "id": "ob-q1", "question": { "en": "Who approves AWS access for the team?", "zh": "谁为团队审批 AWS 权限？" }, "options": ["Sarah", "James", "Alex", "Priya"], "answer": 2, "lineIds": ["ob-l5"] },
+    { "id": "ob-q2", "question": { "en": "What should the new engineer read first?", "zh": "新工程师应先读什么？" }, "options": ["The runbooks", "The architecture overview in the wiki", "The source code", "The HR handbook"], "answer": 1, "lineIds": ["ob-l8"] }
+  ],
+  "speakingExercises": [
+    { "id": "ob-sp1", "type": "free-answer", "prompt": { "en": "Introduce yourself to a new team in 20 seconds.", "zh": "用 20 秒向新团队介绍自己。" }, "hints": ["I've just joined…", "Before this, I…", "I'm looking forward to…"], "timeLimitSec": 25 }
+  ],
+  "roleplayTasks": [
+    { "id": "ob-rp1", "title": { "en": "Ask your buddy how things work", "zh": "向入职伙伴了解工作方式" }, "partner": "james", "learnerRole": "New cloud engineer", "goal": { "en": "Find out about access, communication and documentation.", "zh": "了解权限、沟通方式与文档。" }, "turns": [
+      { "id": "ob-rp1-t1", "partnerSays": "Welcome! Anything I can help you with today?", "expectedKeywords": ["access"], "sampleAnswer": "Thanks! Who should I talk to if I need access to the AWS accounts?" },
+      { "id": "ob-rp1-t2", "partnerSays": "Raise it in the portal and Alex will approve. What else?", "expectedKeywords": ["communicate", "Slack"], "sampleAnswer": "How does the team usually communicate — Slack, email, or meetings?" },
+      { "id": "ob-rp1-t3", "partnerSays": "Mostly Slack, plus the stand-up. Anything else?", "expectedKeywords": ["documentation", "read"], "sampleAnswer": "Is there any documentation I should read first?" }
+    ] }
+  ],
+  "imageRequests": [
+    { "id": "img-wp-onboarding", "courseId": "wp-onboarding", "category": "workplace", "prompt": "A new senior engineer meeting a diverse team in a bright office lounge with coffee, friendly atmosphere", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/workplace/img-wp-onboarding.webp", "characterIds": ["sarah", "james", "alex"], "altEn": "New engineer meeting the team", "altZh": "新工程师与团队见面" }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

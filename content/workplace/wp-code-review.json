@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-code-review",
+  "version": 1,
+  "title": { "en": "Code Review: Giving and Receiving Feedback", "zh": "代码评审：给出与接受反馈" },
+  "summary": { "en": "Comment on a pull request politely, suggest changes, push back with reasons and resolve a merge conflict.", "zh": "礼貌地评论 PR、提出修改建议、有理由地反驳，并处理合并冲突。" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 3,
+  "tags": ["code-review", "development", "git", "pull-request"],
+  "targetRoles": ["backend-engineer", "full-stack-engineer", "devops-engineer", "technical-lead"],
+  "location": "engineering",
+  "characters": ["james", "alex"],
+  "scenes": [{ "id": "scene-cr", "title": { "en": "Pull request review over a call", "zh": "通话中评审 PR" }, "description": { "en": "You review James's pull request that adds retry logic to the notification worker.", "zh": "你评审 James 为通知 worker 添加重试逻辑的 PR。" }, "imageId": "img-wp-code-review", "roles": [{ "characterId": "james", "responsibility": "Author of the pull request" }] }],
+  "sentences": [
+    { "id": "cr-s1", "en": "Overall this looks good, but I have a couple of suggestions.", "zh": "整体看起来不错，不过我有几点建议。", "chunks": ["Overall this looks good,", "but I have a couple of suggestions."], "words": [{ "text": "overall", "zh": "总体上" }, { "text": "a couple of", "zh": "几个（两三个）" }], "grammar": { "en": "Start positive, then 'but' introduces the point.", "zh": "先肯定，再用 but 引出建议。" }, "pattern": "Overall ___, but ___.", "alternatives": ["Nice work. Just a few comments."], "dialogueId": "dlg-cr-main", "imageId": "img-wp-code-review", "difficulty": 2 },
+    { "id": "cr-s2", "en": "What happens if the downstream service is down for a long time?", "zh": "如果下游服务长时间不可用会怎样？", "chunks": ["What happens", "if the downstream service", "is down for a long time?"], "words": [{ "text": "downstream", "zh": "下游的" }, { "text": "be down", "zh": "宕机、不可用" }], "grammar": { "en": "Asking a question instead of stating a problem sounds collaborative.", "zh": "用提问代替指责，更有合作感。" }, "pattern": "What happens if ___?", "alternatives": ["Have you considered the case where the service is down for hours?"], "dialogueId": "dlg-cr-main", "difficulty": 3 },
+    { "id": "cr-s3", "en": "I'd suggest adding exponential backoff with a maximum number of retries.", "zh": "我建议加上指数退避，并设定最大重试次数。", "chunks": ["I'd suggest adding", "exponential backoff", "with a maximum number of retries."], "words": [{ "text": "suggest + V-ing", "zh": "建议做某事" }, { "text": "exponential backoff", "ipa": "/ˌekspəˈnenʃl ˈbækɒf/", "zh": "指数退避" }], "grammar": { "en": "'suggest' is followed by V-ing or a that-clause, never 'suggest to do'.", "zh": "suggest 后接动名词或 that 从句，不能接 to do。" }, "pattern": "I'd suggest ___ing.", "alternatives": ["How about adding exponential backoff?", "Could we cap the retries?"], "substitutions": [{ "slot": "adding exponential backoff", "options": ["adding a unit test for this case", "moving this into a helper function", "logging the request ID"] }], "dialogueId": "dlg-cr-main", "difficulty": 3 },
+    { "id": "cr-s4", "en": "This is just a nit, so feel free to ignore it.", "zh": "这只是个小细节，可以忽略。", "chunks": ["This is just a nit,", "so feel free to ignore it."], "words": [{ "text": "nit", "zh": "（代码评审中的）小问题、吹毛求疵" }], "grammar": { "en": "'feel free to + verb' gives permission politely.", "zh": "feel free to 表示请随意。" }, "pattern": "Nit: ___. Feel free to ignore.", "alternatives": ["Minor: …", "Optional: …"], "difficulty": 3 },
+    { "id": "cr-s5", "en": "Good catch. I'll fix it and push a new commit.", "zh": "发现得好，我会修复并推送新的提交。", "chunks": ["Good catch.", "I'll fix it", "and push a new commit."], "words": [{ "text": "good catch", "zh": "发现得好" }, { "text": "push a commit", "zh": "推送提交" }], "grammar": { "en": "'I'll' for decisions made at the moment of speaking.", "zh": "说话当下做出的决定用 I'll。" }, "pattern": "Good catch. I'll ___.", "alternatives": ["You're right, I missed that."], "dialogueId": "dlg-cr-main", "difficulty": 2 },
+    { "id": "cr-s6", "en": "I see your point, but I kept it this way because of the timeout on the API gateway.", "zh": "我理解你的意思，但我这样写是因为 API 网关有超时限制。", "chunks": ["I see your point,", "but I kept it this way", "because of the timeout", "on the API gateway."], "words": [{ "text": "I see your point", "zh": "我明白你的意思" }], "grammar": { "en": "'because of + noun' vs. 'because + clause'.", "zh": "because of + 名词；because + 从句。" }, "pattern": "I see your point, but ___ because ___.", "alternatives": ["That's a fair point. The reason I did it this way is…"], "difficulty": 3 },
+    { "id": "cr-s7", "en": "There's a merge conflict in the config file — I'll rebase on main and resolve it.", "zh": "配置文件有合并冲突——我会基于 main 变基并解决。", "chunks": ["There's a merge conflict", "in the config file —", "I'll rebase on main", "and resolve it."], "words": [{ "text": "merge conflict", "zh": "合并冲突" }, { "text": "rebase", "ipa": "/ˌriːˈbeɪs/", "zh": "变基" }], "grammar": { "en": "'There's' introduces a new problem.", "zh": "There's 引出新问题。" }, "pattern": "There's a ___ in ___ — I'll ___.", "alternatives": ["I'll merge main into my branch and fix the conflict."], "difficulty": 3 },
+    { "id": "cr-s8", "en": "Approved. Thanks for addressing the comments so quickly.", "zh": "批准了。感谢你这么快处理了评论。", "chunks": ["Approved.", "Thanks for addressing the comments", "so quickly."], "words": [{ "text": "address a comment", "zh": "处理评审意见" }], "grammar": { "en": "'address' here means deal with.", "zh": "address 在这里意为处理。" }, "pattern": "Thanks for addressing ___.", "alternatives": ["LGTM — looks good to me."], "dialogueId": "dlg-cr-main", "difficulty": 2 }
+  ],
+  "dialogues": [
+    { "id": "dlg-cr-main", "title": { "en": "Reviewing the retry PR", "zh": "评审重试 PR" }, "difficulty": 3, "sceneId": "scene-cr", "lines": [
+      { "id": "cr-l1", "speaker": "james", "en": "Thanks for jumping on a call. Did you get a chance to look at my PR?", "zh": "谢谢你来通话。你看过我的 PR 了吗？" },
+      { "id": "cr-l2", "speaker": "you", "en": "Yes. Overall this looks good, but I have a couple of suggestions. First, what happens if the downstream service is down for a long time?", "zh": "看了。整体不错，但我有几点建议。首先，如果下游服务长时间不可用会怎样？" },
+      { "id": "cr-l3", "speaker": "james", "en": "Right now it just retries every second until it succeeds.", "zh": "目前它每秒重试一次，直到成功。" },
+      { "id": "cr-l4", "speaker": "you", "en": "That could overload the service when it comes back. I'd suggest adding exponential backoff with a maximum number of retries, and sending failed messages to a dead-letter queue.", "zh": "服务恢复时可能会被压垮。我建议加上指数退避和最大重试次数，并把失败消息发到死信队列。" },
+      { "id": "cr-l5", "speaker": "james", "en": "Good catch. I'll fix it and push a new commit. Anything else?", "zh": "发现得好，我会修复并推送新提交。还有吗？" },
+      { "id": "cr-l6", "speaker": "you", "en": "One small thing — the variable name 'tmp2' isn't very clear. This is just a nit, so feel free to ignore it.", "zh": "还有个小点——变量名 tmp2 不太清楚。只是小细节，可以忽略。" },
+      { "id": "cr-l7", "speaker": "james", "en": "No, that's fair. I'll rename it. By the way, GitHub shows a merge conflict now.", "zh": "不，有道理，我会改名。对了，GitHub 现在显示有合并冲突。" },
+      { "id": "cr-l8", "speaker": "you", "en": "That's probably from Alex's config change this morning. Rebase on main and it should be straightforward.", "zh": "可能是 Alex 今早改配置导致的。基于 main 变基一下应该很简单。" },
+      { "id": "cr-l9", "speaker": "james", "en": "Done — conflict resolved and backoff added.", "zh": "好了——冲突解决了，退避也加上了。" },
+      { "id": "cr-l10", "speaker": "you", "en": "Approved. Thanks for addressing the comments so quickly.", "zh": "批准了。感谢你这么快处理了评论。" }
+    ] },
+    { "id": "dlg-cr-l4", "title": { "en": "Pushing back on a review comment", "zh": "对评审意见提出不同看法" }, "difficulty": 4, "sceneId": "scene-cr", "lines": [
+      { "id": "cr-a1", "speaker": "alex", "en": "I'd rather we didn't add another queue. It's one more thing to operate.", "zh": "我不太想再加一个队列，又多一个要运维的东西。" },
+      { "id": "cr-a2", "speaker": "you", "en": "I see your point. My concern is that without a dead-letter queue we lose alerts silently, which is worse for an alerting system.", "zh": "我理解。我的担心是没有死信队列，告警会悄悄丢失，这对告警系统更糟。" },
+      { "id": "cr-a3", "speaker": "alex", "en": "Fair. Could we at least reuse the existing SQS setup instead of a new stack?", "zh": "有道理。那至少能复用现有的 SQS 而不是新建一套吗？" },
+      { "id": "cr-a4", "speaker": "you", "en": "That works for me. Let's go with that and revisit if volume grows.", "zh": "可以。就这么定，量大了再回头看。" }
+    ] }
+  ],
+  "patterns": [
+    { "pattern": "I'd suggest ___ing.", "zh": "我建议……", "example": "I'd suggest extracting this into a function." },
+    { "pattern": "What happens if ___?", "zh": "如果……会怎样？", "example": "What happens if the token expires?" },
+    { "pattern": "I see your point, but ___.", "zh": "我理解，但……", "example": "I see your point, but it would break existing clients." }
+  ],
+  "commonMistakes": [
+    { "wrong": "I suggest to add a test.", "right": "I suggest adding a test. / I suggest that we add a test." },
+    { "wrong": "Your code is wrong.", "right": "I think this might fail when…", "note": "Critique the code, not the person, and use softeners." }
+  ],
+  "collocations": [
+    { "id": "col-cr-1", "phrase": "address a comment", "zh": "处理评审意见", "example": "I've addressed all your comments.", "context": "technical" },
+    { "id": "col-cr-2", "phrase": "resolve a merge conflict", "zh": "解决合并冲突", "example": "I resolved the merge conflict in the config file.", "context": "technical" },
+    { "id": "col-cr-3", "phrase": "push back on", "zh": "对……提出异议", "example": "It's fine to push back on a review comment with reasons.", "context": "workplace" },
+    { "id": "col-cr-4", "phrase": "dead-letter queue", "zh": "死信队列", "example": "Failed messages go to a dead-letter queue.", "context": "technical" }
+  ],
+  "listeningTests": [
+    { "id": "cr-q1", "question": { "en": "What is the main problem with the current retry logic?", "zh": "当前重试逻辑的主要问题是？" }, "options": ["It never retries", "It retries every second forever and can overload the service", "It uses the wrong queue", "It has no tests"], "answer": 1, "lineIds": ["cr-l3", "cr-l4"] },
+    { "id": "cr-q2", "question": { "en": "What caused the merge conflict?", "zh": "合并冲突是什么造成的？" }, "options": ["James's variable rename", "Alex's config change", "A new library version", "The backoff code"], "answer": 1, "lineIds": ["cr-l8"] }
+  ],
+  "speakingExercises": [
+    { "id": "cr-sp1", "type": "free-answer", "prompt": { "en": "Give feedback on a PR that has no tests and a hard-coded password. Be polite but clear.", "zh": "对一个没有测试且硬编码密码的 PR 给出反馈，礼貌但明确。" }, "hints": ["Overall…", "I have a concern about…", "I'd suggest…"], "modelAnswer": "Thanks for the PR. Overall the logic looks fine, but I have two concerns. First, there's a password hard-coded in the config — could we move it to Secrets Manager? That one is a blocker. Second, I'd suggest adding a unit test for the error path. Happy to pair on it if that helps." }
+  ],
+  "roleplayTasks": [
+    { "id": "cr-rp1", "title": { "en": "Respond to review feedback", "zh": "回应评审意见" }, "partner": "alex", "learnerRole": "PR author", "goal": { "en": "Accept one comment, push back on another with a reason.", "zh": "接受一条意见，有理由地反驳另一条。" }, "turns": [
+      { "id": "cr-rp1-t1", "partnerSays": "You're missing a test for the timeout case.", "expectedKeywords": ["good catch", "add"], "sampleAnswer": "Good catch. I'll add a test for the timeout case and push a new commit." },
+      { "id": "cr-rp1-t2", "partnerSays": "Also, I think this should be split into three PRs.", "expectedKeywords": ["see your point", "because"], "sampleAnswer": "I see your point, but the changes depend on each other, so splitting them would leave main in a broken state. Could we keep it as one PR and I'll add a clearer description?" }
+    ] }
+  ],
+  "imageRequests": [
+    { "id": "img-wp-code-review", "courseId": "wp-code-review", "category": "development", "prompt": "Two engineers on a video call reviewing a pull request diff with inline comments, dark editor theme", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/development/img-wp-code-review.webp", "characterIds": ["james"], "altEn": "Reviewing a pull request together", "altZh": "一起评审 PR" }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

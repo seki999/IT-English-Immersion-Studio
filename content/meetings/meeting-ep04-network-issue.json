@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "meeting-ep04-network-issue",
+  "version": 1,
+  "title": { "en": "Project Skyline Ep.4 — Cross-Cloud Connectivity Failure", "zh": "Skyline 项目 第4集 — 跨云连通性故障" },
+  "category": "meeting",
+  "courseType": "meeting",
+  "difficulty": 4,
+  "tags": ["meeting", "networking", "aws", "oci", "troubleshooting", "bgp"],
+  "targetRoles": ["cloud-engineer", "infrastructure-engineer", "sre"],
+  "location": "noc",
+  "characters": ["david", "olivia", "alex", "sarah"],
+  "meeting": {
+    "series": "Project Skyline", "episode": 4, "format": "short",
+    "agenda": [{ "id": "ag1", "en": "Symptoms", "zh": "症状" }, { "id": "ag2", "en": "Investigation", "zh": "调查" }, { "id": "ag3", "en": "Fix and follow-up", "zh": "修复与后续" }],
+    "decisions": [{ "en": "Add the missing OCI route rule via Terraform, not the console.", "zh": "通过 Terraform 而非控制台补上缺失的 OCI 路由规则。" }],
+    "actionItems": [{ "owner": "you", "en": "Add a connectivity test to the pipeline after every network change.", "zh": "在每次网络变更后的流水线中加入连通性测试。", "due": "Friday" }],
+    "summary": { "en": "OCI collectors could not reach AWS after the VPN went live. BGP was up and AWS had the OCI routes, but the OCI subnet route table had no rule pointing AWS prefixes to the DRG.", "zh": "VPN 上线后 OCI 采集器无法访问 AWS。BGP 正常，AWS 也有 OCI 路由，但 OCI 子网路由表缺少把 AWS 网段指向 DRG 的规则。" },
+    "keywords": ["BGP session", "route table", "DRG", "asymmetric", "route rule", "connectivity test"]
+  },
+  "meetingScript": [
+    { "id": "m4-l01", "speaker": "olivia", "agendaId": "ag1", "en": "Thanks for jumping on quickly. Since the VPN went live this morning, none of the OCI collectors can reach the ingestion endpoint in AWS.", "zh": "感谢快速加入。今早 VPN 上线后，没有一个 OCI 采集器能访问 AWS 中的接入端点。" },
+    { "id": "m4-l02", "speaker": "sarah", "agendaId": "ag1", "en": "Is anything else affected, or just the collectors?", "zh": "还有其他受影响的吗，还是只有采集器？" },
+    { "id": "m4-l03", "speaker": "olivia", "agendaId": "ag1", "en": "Just the collectors. Nothing is in production yet, so there's no customer impact.", "zh": "只有采集器。还没有东西在生产，所以没有客户影响。" },
+    { "id": "m4-l04", "speaker": "you", "agendaId": "ag2", "key": true, "diagramNodeId": "vpn", "en": "I checked the VPN first. Both tunnels are up, and the BGP sessions are established.", "zh": "我先查了 VPN。两条隧道都是 up，BGP 会话也建立了。" },
+    { "id": "m4-l05", "speaker": "david", "agendaId": "ag2", "en": "Good. And on the AWS side, does the VPC route table have the OCI prefixes?", "zh": "好。AWS 侧 VPC 路由表里有 OCI 网段吗？" },
+    { "id": "m4-l06", "speaker": "you", "agendaId": "ag2", "en": "Yes, they're propagated from the VGW. So traffic from AWS to OCI should be fine.", "zh": "有，是从 VGW 传播过来的。所以从 AWS 到 OCI 应该没问题。" },
+    { "id": "m4-l07", "speaker": "alex", "agendaId": "ag2", "en": "What about the other direction? A ping from OCI to AWS times out on my side.", "zh": "那反方向呢？我这边从 OCI ping AWS 超时。" },
+    { "id": "m4-l08", "speaker": "you", "agendaId": "ag2", "key": true, "diagramNodeId": "vcn", "en": "That's the clue. I just looked at the OCI subnet's route table — there's no rule that sends the AWS prefix to the DRG. The packets never leave the VCN.", "zh": "这就是线索。我刚看了 OCI 子网路由表——没有把 AWS 网段发往 DRG 的规则。数据包根本没离开 VCN。" },
+    { "id": "m4-l09", "speaker": "david", "agendaId": "ag2", "en": "Right. In OCI, BGP routes are learned by the DRG, but subnets still need an explicit route rule to the DRG.", "zh": "对。在 OCI 中，BGP 路由由 DRG 学习，但子网仍需要一条指向 DRG 的显式路由规则。" },
+    { "id": "m4-l10", "speaker": "olivia", "agendaId": "ag3", "en": "How quickly can we fix it?", "zh": "多快能修好？" },
+    { "id": "m4-l11", "speaker": "you", "agendaId": "ag3", "key": true, "en": "It's a one-line change in the Terraform module. I can have the pull request up in ten minutes and applied in twenty.", "zh": "Terraform 模块里改一行。十分钟内提 PR，二十分钟内应用。" },
+    { "id": "m4-l12", "speaker": "alex", "agendaId": "ag3", "en": "Please do it through the pipeline, even if the console would be faster. Otherwise we'll get drift.", "zh": "即使控制台更快，也请走流水线，否则会产生漂移。" },
+    { "id": "m4-l13", "speaker": "you", "agendaId": "ag3", "en": "Of course. And to catch this earlier next time, I'll add a connectivity test to the pipeline that runs after every network change.", "zh": "当然。为了下次更早发现，我会在流水线中加一个每次网络变更后运行的连通性测试。" },
+    { "id": "m4-l14", "speaker": "sarah", "agendaId": "ag3", "en": "Great teamwork. Olivia, please confirm when the collectors are sending data again.", "zh": "团队合作很棒。Olivia，采集器恢复发送数据后请确认一下。" },
+    { "id": "m4-l15", "speaker": "olivia", "agendaId": "ag3", "en": "Will do. I can already see the first metrics arriving — looks like the fix is working.", "zh": "好的。我已经看到第一批指标到达——看起来修复生效了。" }
+  ],
+  "sentences": [
+    { "id": "m4-s1", "en": "Both tunnels are up, and the BGP sessions are established.", "zh": "两条隧道都 up，BGP 会话已建立。", "chunks": ["Both tunnels are up,", "and the BGP sessions are established."], "words": [{ "text": "tunnel", "zh": "隧道" }, { "text": "establish a session", "zh": "建立会话" }], "grammar": { "zh": "被动语态描述状态。" }, "difficulty": 3 },
+    { "id": "m4-s2", "en": "What about the other direction?", "zh": "那反方向呢？", "chunks": ["What about", "the other direction?"], "words": [{ "text": "What about…?", "zh": "……怎么样？" }], "grammar": { "zh": "简短追问。" }, "difficulty": 2 },
+    { "id": "m4-s3", "en": "That's the clue.", "zh": "这就是线索。", "chunks": ["That's the clue."], "words": [{ "text": "clue", "zh": "线索" }], "grammar": { "zh": "That's 指代前述信息。" }, "difficulty": 2 },
+    { "id": "m4-s4", "en": "The packets never leave the VCN.", "zh": "数据包根本没离开 VCN。", "chunks": ["The packets", "never leave the VCN."], "words": [{ "text": "packet", "zh": "数据包" }], "grammar": { "zh": "never 强调。" }, "difficulty": 3 },
+    { "id": "m4-s5", "en": "It's a one-line change in the Terraform module.", "zh": "在 Terraform 模块中改一行就行。", "chunks": ["It's a one-line change", "in the Terraform module."], "words": [{ "text": "one-line change", "zh": "一行的改动" }], "grammar": { "zh": "复合形容词 one-line。" }, "difficulty": 2 },
+    { "id": "m4-s6", "en": "Looks like the fix is working.", "zh": "看起来修复生效了。", "chunks": ["Looks like", "the fix is working."], "words": [{ "text": "fix", "zh": "修复（名词）" }], "grammar": { "zh": "口语省略主语 It。" }, "difficulty": 2 }
+  ],
+  "listeningTests": [
+    { "id": "m4-q1", "question": { "en": "What was the root cause?", "zh": "根本原因是什么？" }, "options": ["The VPN tunnels were down", "BGP was not established", "The OCI subnet route table had no rule to the DRG", "The AWS security group blocked traffic"], "answer": 2, "lineIds": ["m4-l08", "m4-l09"] },
+    { "id": "m4-q2", "question": { "en": "Why should the fix go through the pipeline?", "zh": "修复为什么要走流水线？" }, "options": ["It's faster", "To avoid drift", "Security requires a ticket", "The console is down"], "answer": 1, "lineIds": ["m4-l12"] }
+  ],
+  "speakingExercises": [{ "id": "m4-sp1", "type": "report", "prompt": { "en": "Write and say a short incident summary: symptom, cause, fix, prevention.", "zh": "说出简短故障总结：症状、原因、修复、预防。" }, "hints": ["Since…, the collectors couldn't…", "The cause was…", "We fixed it by…", "To prevent…"], "modelAnswer": "After the VPN went live, the OCI collectors couldn't reach AWS. BGP was up and AWS had the routes, but the OCI subnet route table had no rule pointing the AWS prefix to the DRG. We added the rule through Terraform, and data started flowing within twenty minutes. To prevent this, we're adding a connectivity test to the pipeline." }],
+  "imageRequests": [{ "id": "img-meet-ep04", "courseId": "meeting-ep04-network-issue", "category": "networking", "prompt": "Engineers troubleshooting a cross-cloud VPN on a call, route tables and BGP status on screens", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/networking/img-meet-ep04.webp", "altEn": "Troubleshooting cross-cloud connectivity", "altZh": "排查跨云连通性" }],
+  "scenes": [{ "id": "scene-m4", "title": { "en": "Troubleshooting call", "zh": "排障电话" }, "description": { "en": "Week six: VPN backup is live but OCI can't reach AWS.", "zh": "第六周：VPN 备选已上线，但 OCI 访问不了 AWS。" }, "imageId": "img-meet-ep04" }],
+  "relatedCourseIds": ["tech-aws-oci-interconnect"],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

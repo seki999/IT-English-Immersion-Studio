@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "interview-network-security",
+  "version": 1,
+  "title": { "en": "Networking & Security Interview Questions", "zh": "网络与安全面试题" },
+  "category": "interview",
+  "courseType": "interview-set",
+  "difficulty": 3,
+  "tags": ["interview", "networking", "security", "dns", "tls"],
+  "targetRoles": ["infrastructure-engineer", "cloud-engineer", "sre", "solution-architect"],
+  "location": "noc",
+  "characters": ["interviewer"],
+  "interviewQuestions": [
+    {
+      "id": "net-001", "question": "What happens when you type a URL into a browser and press Enter?", "zh": "在浏览器输入 URL 并回车后发生了什么？", "difficulty": 3,
+      "roles": ["infrastructure-engineer", "cloud-engineer", "sre", "full-stack-engineer", "backend-engineer"], "category": "network-security",
+      "answers": {
+        "basic": "The browser resolves the domain with DNS, opens a TCP connection, does a TLS handshake, sends an HTTP request and renders the response.",
+        "standard": "First, the browser checks its cache, then asks a DNS resolver to turn the hostname into an IP address. It opens a TCP connection with a three-way handshake, and for HTTPS it does a TLS handshake to agree on keys and verify the certificate. Then it sends the HTTP request; the server — often behind a load balancer and CDN — returns a response, and the browser parses HTML, loads CSS and JavaScript, and renders the page.",
+        "advanced": "DNS: browser cache, OS cache, then a recursive resolver that walks root, TLD and authoritative servers, honouring TTLs. Transport: TCP three-way handshake, or QUIC over UDP for HTTP/3. Security: TLS 1.3 handshake with ECDHE key exchange, certificate chain validation and SNI. Request: HTTP/2 or HTTP/3 with headers and cookies, typically hitting a CDN edge, then a load balancer, a reverse proxy and the app. Response: status, caching headers, compression. Browser: parse HTML into the DOM, CSS into the CSSOM, execute JavaScript, layout and paint. As an SRE, I'd add that every step can be measured — DNS time, connect time, TLS time, TTFB."
+      },
+      "experienceTemplate": "When I troubleshoot slow pages, I break the time into [DNS / connect / TLS / TTFB / download]. Once the cause was [___].",
+      "explanation": { "en": "Go layer by layer; depth shows seniority.", "zh": "逐层讲解，深度体现资历。" },
+      "vocabulary": [{ "term": "recursive resolver", "zh": "递归解析器" }, { "term": "three-way handshake", "zh": "三次握手" }, { "term": "TTFB (time to first byte)", "zh": "首字节时间" }],
+      "collocations": ["resolve a hostname", "establish a connection", "validate a certificate"],
+      "alternatives": ["Let me go through it layer by layer."],
+      "mistakes": [{ "wrong": "DNS resolves the IP to the domain.", "right": "DNS resolves the domain name to an IP address.", "note": "Direction matters (reverse DNS is the opposite)." }],
+      "followUps": [{ "id": "net-001-f1", "q": "How would you debug a DNS problem?", "a": "Use dig or nslookup against different resolvers, check the authoritative answer, TTL and any split-horizon or private zone configuration." }],
+      "imageIds": [], "diagramCourseId": "tech-http-request-journey"
+    },
+    {
+      "id": "net-002", "question": "Explain the OSI model and how you use it in troubleshooting.", "zh": "解释 OSI 模型，以及你如何在排障中使用它。", "difficulty": 2,
+      "roles": ["infrastructure-engineer", "cloud-engineer", "sre"], "category": "network-security",
+      "answers": {
+        "basic": "OSI has seven layers from physical to application. I check problems from the bottom layer up.",
+        "standard": "The OSI model has seven layers: physical, data link, network, transport, session, presentation and application. In practice I use it as a checklist. Is the link up? Is there an IP route? Can I reach the port with TCP? Does TLS succeed? Does the application return the right response? Working layer by layer stops me from guessing.",
+        "advanced": "Real networks follow TCP/IP more than OSI, but OSI is a great shared language. When someone says 'the network is down', I narrow it down: L1/L2 — interface status, errors; L3 — ping, traceroute, route tables, security lists; L4 — nc or a TCP check to the port, which separates firewall issues from app issues; L5–L7 — TLS handshake with openssl s_client, HTTP status with curl -v. Each test cuts the search space in half, and the result tells me which team to involve."
+      },
+      "experienceTemplate": "For example, in [incident], ping worked but [L4/L7 check] failed, which showed the cause was [___].",
+      "explanation": { "en": "Name the layers, then show a bottom-up troubleshooting method.", "zh": "说出各层，并展示自下而上的排查方法。" },
+      "vocabulary": [{ "term": "bottom-up", "zh": "自下而上" }, { "term": "narrow down", "zh": "缩小范围" }, { "term": "search space", "zh": "排查范围" }],
+      "collocations": ["work layer by layer", "reach a port", "rule out a cause"],
+      "alternatives": ["I use the OSI model as a troubleshooting checklist."],
+      "mistakes": [{ "wrong": "Ping works, so the network is fine.", "right": "Ping only proves ICMP at layer 3; the TCP port or TLS may still fail.", "note": "Classic trap." }],
+      "followUps": [{ "id": "net-002-f1", "q": "Which layer does a load balancer work at?", "a": "It depends: a Network Load Balancer works at layer 4, an Application Load Balancer at layer 7." }],
+      "imageIds": [], "diagramCourseId": "tech-osi-tcpip"
+    },
+    {
+      "id": "net-003", "question": "How does TLS work, and what is mutual TLS?", "zh": "TLS 如何工作？什么是双向 TLS？", "difficulty": 3,
+      "roles": ["infrastructure-engineer", "cloud-engineer", "sre", "backend-engineer"], "category": "network-security",
+      "answers": {
+        "basic": "TLS encrypts traffic and verifies the server with a certificate. In mutual TLS, the client also has a certificate.",
+        "standard": "In the TLS handshake, the client and server agree on a cipher suite, the server presents a certificate signed by a trusted CA, and they derive shared session keys — in TLS 1.3 using ephemeral Diffie-Hellman. After that, data is encrypted symmetrically. With mutual TLS, the server also asks for a client certificate, so both sides prove their identity. It's common for service-to-service traffic, for example in a service mesh.",
+        "advanced": "TLS gives confidentiality, integrity and authentication. TLS 1.3 reduced the handshake to one round trip: the ClientHello includes key shares, the server responds with its share, certificate and a signature proving it owns the private key, and both derive keys with ECDHE, which gives forward secrecy. The client validates the chain, expiry, hostname via SAN, and revocation. Mutual TLS adds client authentication, used for zero-trust service communication and B2B APIs. Operationally, the hard part isn't cryptography — it's certificate lifecycle: issuance, rotation and expiry monitoring."
+      },
+      "experienceTemplate": "I've dealt with TLS when [certificate expiry / mTLS rollout / handshake failure]. The fix was [___].",
+      "explanation": { "en": "Handshake, certificate validation, symmetric encryption, then mTLS and operations.", "zh": "握手、证书校验、对称加密，然后 mTLS 与运维。" },
+      "vocabulary": [{ "term": "certificate authority (CA)", "zh": "证书颁发机构" }, { "term": "forward secrecy", "zh": "前向保密" }, { "term": "certificate chain", "zh": "证书链" }],
+      "collocations": ["present a certificate", "terminate TLS", "rotate certificates"],
+      "alternatives": ["TLS solves three problems: privacy, integrity and identity."],
+      "mistakes": [{ "wrong": "TLS encrypts with the server's public key for the whole session.", "right": "Public-key crypto is used to agree on keys; the session uses symmetric encryption.", "note": "Common misunderstanding." }],
+      "followUps": [{ "id": "net-003-f1", "q": "How do you prevent certificate expiry outages?", "a": "Automate issuance and renewal with ACME or a cloud certificate manager, and alert at 30, 14 and 7 days before expiry." }],
+      "imageIds": []
+    },
+    {
+      "id": "net-004", "question": "An application in a private subnet cannot reach the internet. How do you troubleshoot it?", "zh": "私有子网中的应用无法访问互联网，你如何排查？", "difficulty": 3,
+      "roles": ["cloud-engineer", "infrastructure-engineer", "sre"], "category": "network-security",
+      "answers": {
+        "basic": "I check the route table, NAT gateway, security group and NACL.",
+        "standard": "I follow the path. First, the subnet's route table must have a default route to a NAT gateway. The NAT gateway must be in a public subnet whose route table points to an internet gateway. Then I check the security group's outbound rules and the NACL in both directions, including ephemeral ports. Finally DNS — if the name doesn't resolve, it looks like a network problem but isn't.",
+        "advanced": "I'd test from the instance first: DNS resolution, then curl to an IP to separate DNS from routing. Then I follow the packet: route table → 0.0.0.0/0 to NAT gateway; NAT gateway in a public subnet with an Elastic IP, routed to the IGW; security group egress; NACLs both ways with ephemeral ports 1024–65535 for return traffic; any network firewall or proxy in the path. VPC Reachability Analyzer and flow logs show where packets stop. On OCI the equivalent checks are the route rules to the NAT gateway and the security lists or NSGs."
+      },
+      "experienceTemplate": "In [project], the cause turned out to be [___]. I found it by [tool/test].",
+      "explanation": { "en": "Follow the packet: DNS → route → NAT → IGW → SG/NACL.", "zh": "沿数据包路径：DNS → 路由 → NAT → IGW → 安全组/NACL。" },
+      "vocabulary": [{ "term": "default route", "zh": "默认路由" }, { "term": "NAT gateway", "zh": "NAT 网关" }, { "term": "flow logs", "zh": "流日志" }],
+      "collocations": ["follow the packet", "add a default route", "check both directions"],
+      "alternatives": ["I'd start by separating DNS issues from routing issues."],
+      "mistakes": [{ "wrong": "I put the NAT gateway in the private subnet.", "right": "The NAT gateway must be in a public subnet.", "note": "Typical misconfiguration." }],
+      "followUps": [{ "id": "net-004-f1", "q": "How could the instance reach S3 without the internet?", "a": "Through a VPC gateway endpoint for S3, which adds a route to S3 prefix lists in the route table." }],
+      "imageIds": []
+    },
+    {
+      "id": "net-005", "question": "What is the difference between TCP and UDP? Give examples.", "zh": "TCP 和 UDP 有什么区别？请举例。", "difficulty": 2,
+      "roles": ["infrastructure-engineer", "cloud-engineer", "sre", "backend-engineer"], "category": "network-security",
+      "answers": {
+        "basic": "TCP is reliable and connection-oriented. UDP is faster but has no guarantee. HTTP uses TCP and DNS mostly uses UDP.",
+        "standard": "TCP is connection-oriented: it uses a handshake, guarantees ordered delivery, retransmits lost packets and controls congestion. UDP is connectionless — it just sends datagrams with no delivery guarantee, which means lower overhead. Web traffic, SSH and databases use TCP. DNS queries, syslog, SNMP traps, video and VoIP typically use UDP.",
+        "advanced": "The trade-off is reliability versus latency and overhead. TCP gives a reliable byte stream with flow and congestion control, but head-of-line blocking can hurt latency. UDP gives message boundaries and no built-in reliability, so the application decides. That's why QUIC builds reliability on UDP for HTTP/3. For monitoring, this matters: SNMP traps and syslog over UDP can be lost silently under load, so for critical events I prefer TCP or TLS syslog, or a polling check as a backup."
+      },
+      "experienceTemplate": "In monitoring work, I used [SNMP / syslog / TCP ping] over [TCP/UDP]. One issue was [___].",
+      "explanation": { "en": "Reliability vs. overhead; real protocol examples; monitoring impact.", "zh": "可靠性 vs 开销；真实协议例子；对监控的影响。" },
+      "vocabulary": [{ "term": "connection-oriented", "zh": "面向连接的" }, { "term": "retransmit", "zh": "重传" }, { "term": "datagram", "zh": "数据报" }],
+      "collocations": ["guarantee delivery", "lose packets", "send a trap"],
+      "alternatives": ["TCP trades latency for reliability; UDP does the opposite."],
+      "mistakes": [{ "wrong": "UDP is always better because it is faster.", "right": "UDP has less overhead, but the application must handle loss.", "note": "Avoid absolute claims." }],
+      "followUps": [{ "id": "net-005-f1", "q": "What is an SNMP trap versus an SNMP GET?", "a": "GET is a poll: the manager asks the device for a value. A trap is a push: the device sends an event to the manager when something happens." }],
+      "imageIds": []
+    },
+    {
+      "id": "sec-001", "question": "How do you apply the principle of least privilege in the cloud?", "zh": "你如何在云中落实最小权限原则？", "difficulty": 3,
+      "roles": ["cloud-engineer", "solution-architect", "devops-engineer"], "category": "network-security",
+      "answers": {
+        "basic": "Give each user and service only the permissions they need, and review them regularly.",
+        "standard": "I start with roles per job function and per workload, not shared admin access. Policies grant specific actions on specific resources, with conditions where possible. I use tools like IAM Access Analyzer to find unused permissions and remove them, and I require MFA and short-lived credentials. Reviews happen on a regular schedule and when people change teams.",
+        "advanced": "Least privilege is a process, not a one-time policy. Start broad enough to be productive in sandbox accounts, then tighten using evidence: Access Analyzer's policy generation from CloudTrail activity, last-accessed data, and unused-access findings. Guardrails at the organisation level with SCPs, permission boundaries for teams that create their own roles, and just-in-time elevation for admin tasks. Everything is defined in code and reviewed in pull requests, so permission changes are visible and auditable."
+      },
+      "experienceTemplate": "In our environment we reduced permissions for [___] by [method]. The challenge was [___].",
+      "explanation": { "en": "Roles, scoped policies, evidence-based tightening, guardrails, review.", "zh": "角色、限定范围的策略、基于证据收紧、防护规则、定期审查。" },
+      "vocabulary": [{ "term": "least privilege", "zh": "最小权限" }, { "term": "permission boundary", "zh": "权限边界" }, { "term": "just-in-time access", "zh": "按需临时授权" }],
+      "collocations": ["grant permissions", "scope a policy", "review access regularly"],
+      "alternatives": ["My default is to deny everything and allow only what's needed."],
+      "mistakes": [{ "wrong": "We give AdministratorAccess and restrict later.", "right": "We start scoped and expand with justification.", "note": "'Later' rarely happens." }],
+      "followUps": [{ "id": "sec-001-f1", "q": "How do you handle emergency admin access?", "a": "Break-glass roles with MFA, time-limited sessions, and an alert to the security team whenever they're used." }],
+      "imageIds": []
+    },
+    {
+      "id": "sec-002", "question": "How would you respond if an access key was accidentally pushed to a public GitHub repository?", "zh": "如果访问密钥被误推到公开 GitHub 仓库，你会如何应对？", "difficulty": 3,
+      "roles": ["cloud-engineer", "devops-engineer", "sre"], "category": "network-security", "method": "STAR",
+      "answers": {
+        "basic": "Disable the key immediately, create a new one, and check logs for misuse.",
+        "standard": "Treat it as a security incident. First, deactivate and delete the key immediately — removing the commit is not enough, because bots scan GitHub within minutes. Then check CloudTrail for any activity using that key, look for new users, instances or unexpected regions, and inform the security team. Finally, fix the root cause: move to roles or a secrets manager and add secret scanning to the pipeline.",
+        "advanced": "Contain, investigate, eradicate, prevent. Contain: revoke the credential first, attach a deny-all policy to the principal if needed. Investigate: CloudTrail across all regions for the key ID, billing anomalies, new IAM entities, crypto-mining instances, data access to S3. Eradicate: remove anything created, rotate related secrets, and rewrite Git history only as a clean-up step. Prevent: GitHub push protection and secret scanning, pre-commit hooks, and eliminate long-term keys with OIDC and roles. Then a blameless review — the goal is a system where one mistake can't cause damage."
+      },
+      "experienceTemplate": "(Only if real) Situation: [___]. Action: [___]. Result: [___]. Otherwise: describe the procedure you would follow.",
+      "explanation": { "en": "Revoke first, then investigate. Deleting the commit is not a fix.", "zh": "先吊销再调查；删除提交并不能解决问题。" },
+      "vocabulary": [{ "term": "revoke", "zh": "吊销" }, { "term": "contain", "zh": "遏制" }, { "term": "secret scanning", "zh": "密钥扫描" }],
+      "collocations": ["revoke a credential", "rotate secrets", "rewrite Git history"],
+      "alternatives": ["My first priority would be to make the key useless."],
+      "mistakes": [{ "wrong": "I would delete the commit and force-push.", "right": "First revoke the key; history clean-up comes later.", "note": "The key is already compromised." }],
+      "followUps": [{ "id": "sec-002-f1", "q": "How do you prevent this from happening again?", "a": "Remove long-term keys entirely, use OIDC for CI, enable push protection, and run secret scanning on every commit." }],
+      "imageIds": []
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

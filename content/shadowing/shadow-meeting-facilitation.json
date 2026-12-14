@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-meeting-facilitation",
+  "version": 1,
+  "title": {
+    "en": "Meeting Facilitation Shadowing",
+    "zh": "主持会议跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Open, steer and close meetings.",
+    "zh": "10 个地道句子，用于跟读与复述。开场、引导与收尾会议。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 3,
+  "tags": [
+    "shadowing",
+    "meeting"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Open, steer and close meetings.",
+      "zh": "开场、引导与收尾会议。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-meeting-facilitation-s1",
+      "en": "Thanks, everyone, for joining. Let's get started.",
+      "zh": "感谢大家参加，我们开始吧。",
+      "chunks": [
+        "Thanks,",
+        "everyone,",
+        "for joining.",
+        "Let's get started."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s2",
+      "en": "The goal of today's meeting is to agree on the migration plan.",
+      "zh": "今天会议的目标是就迁移计划达成一致。",
+      "chunks": [
+        "The goal of today's meeting is to agree on the migration plan."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s3",
+      "en": "We have three items on the agenda and forty-five minutes.",
+      "zh": "议程有三项，时间四十五分钟。",
+      "chunks": [
+        "We have three items on the agenda and forty-five minutes."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s4",
+      "en": "Let's hear from the network team first.",
+      "zh": "先听听网络团队的意见。",
+      "chunks": [
+        "Let's hear from the network team first."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s5",
+      "en": "That's a good point. Let's park it and come back to it later.",
+      "zh": "这点很好，先放一放，稍后再讨论。",
+      "chunks": [
+        "That's a good point.",
+        "Let's park it and come back to it later."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s6",
+      "en": "We're running short on time, so let's move on.",
+      "zh": "时间不多了，我们继续下一项。",
+      "chunks": [
+        "We're running short on time,",
+        "so let's move on."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s7",
+      "en": "Does anyone have any concerns before we decide?",
+      "zh": "决定之前大家有什么顾虑吗？",
+      "chunks": [
+        "Does anyone have any concerns before we decide?"
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s8",
+      "en": "So, to summarize, we'll go with option B.",
+      "zh": "总结一下，我们采用方案 B。",
+      "chunks": [
+        "So,",
+        "to summarize,",
+        "we'll go with option B."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s9",
+      "en": "Let's confirm the action items and owners.",
+      "zh": "确认一下行动项和负责人。",
+      "chunks": [
+        "Let's confirm the action items and owners."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-meeting-facilitation-s10",
+      "en": "I'll send out the minutes after the meeting.",
+      "zh": "会后我会发出会议纪要。",
+      "chunks": [
+        "I'll send out the minutes after the meeting."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "meeting"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-meeting-facilitation-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-meeting-facilitation-s1",
+        "sh-meeting-facilitation-s2",
+        "sh-meeting-facilitation-s3",
+        "sh-meeting-facilitation-s4",
+        "sh-meeting-facilitation-s5",
+        "sh-meeting-facilitation-s6",
+        "sh-meeting-facilitation-s7",
+        "sh-meeting-facilitation-s8",
+        "sh-meeting-facilitation-s9",
+        "sh-meeting-facilitation-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-meeting-facilitation-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-meeting-facilitation-s1",
+        "sh-meeting-facilitation-s2",
+        "sh-meeting-facilitation-s3",
+        "sh-meeting-facilitation-s4",
+        "sh-meeting-facilitation-s5",
+        "sh-meeting-facilitation-s6",
+        "sh-meeting-facilitation-s7",
+        "sh-meeting-facilitation-s8",
+        "sh-meeting-facilitation-s9",
+        "sh-meeting-facilitation-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-meeting-facilitation-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "Thanks, everyone, for joining. Let's get started.",
+        "We're running short on time, so let's move on."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "meeting-ep05-rca",
+  "version": 1,
+  "title": { "en": "Project Skyline Ep.5 — Root Cause Analysis Review", "zh": "Skyline 项目 第5集 — 根因分析复盘会" },
+  "category": "meeting",
+  "courseType": "meeting",
+  "difficulty": 4,
+  "tags": ["meeting", "incident", "sre", "rca", "postmortem"],
+  "targetRoles": ["sre", "devops-engineer", "technical-lead", "project-manager"],
+  "location": "conference-room",
+  "characters": ["olivia", "james", "michael", "sarah", "priya"],
+  "meeting": {
+    "series": "Project Skyline", "episode": 5, "format": "short",
+    "agenda": [{ "id": "ag1", "en": "Timeline", "zh": "时间线" }, { "id": "ag2", "en": "Root cause and contributing factors", "zh": "根因与促成因素" }, { "id": "ag3", "en": "Action items", "zh": "改进项" }],
+    "decisions": [{ "en": "Configuration changes get the same validation as code.", "zh": "配置变更与代码同样接受校验。" }, { "en": "Add an alert on connection-pool saturation.", "zh": "增加连接池饱和告警。" }],
+    "actionItems": [{ "owner": "james", "en": "Add config validation to CI.", "zh": "在 CI 中加入配置校验。", "due": "Next sprint" }, { "owner": "olivia", "en": "Create the saturation alert and runbook.", "zh": "创建饱和告警与运行手册。", "due": "Friday" }, { "owner": "you", "en": "Write the customer-facing summary.", "zh": "撰写面向客户的总结。", "due": "Tomorrow" }],
+    "summary": { "en": "A config change cut the DB connection limit, delaying notifications for 40 minutes. Detection took 18 minutes because no alert watched the queue. Fixes: config validation, saturation alerts, and faster incident declaration.", "zh": "一次配置变更削减了数据库连接上限，导致通知延迟 40 分钟。因为没有监控队列的告警，发现用了 18 分钟。改进：配置校验、饱和告警、更早宣布故障。" },
+    "keywords": ["blameless", "timeline", "detection", "contributing factor", "saturation", "action item"]
+  },
+  "meetingScript": [
+    { "id": "m5-l01", "speaker": "olivia", "agendaId": "ag1", "en": "Welcome to the post-incident review. As always, this is blameless. We're here to understand the system, not to find someone to blame.", "zh": "欢迎参加事后复盘。照例不追责。我们是来理解系统的，不是找人担责。" },
+    { "id": "m5-l02", "speaker": "olivia", "agendaId": "ag1", "key": true, "en": "Quick timeline. At 00:05, a configuration change was deployed. At 00:12, notifications started to slow down. We only got paged at 00:30, and service was fully recovered at 00:45.", "zh": "简要时间线。00:05 部署了一次配置变更。00:12 通知开始变慢。00:30 我们才被呼叫，00:45 服务完全恢复。" },
+    { "id": "m5-l03", "speaker": "michael", "agendaId": "ag1", "en": "So the customer impact was about forty minutes of delayed notifications?", "zh": "所以客户影响大约是四十分钟的通知延迟？" },
+    { "id": "m5-l04", "speaker": "olivia", "agendaId": "ag1", "en": "Correct. Delayed, not lost. Every notification was eventually delivered.", "zh": "对。是延迟，不是丢失。所有通知最终都送达了。" },
+    { "id": "m5-l05", "speaker": "james", "agendaId": "ag2", "key": true, "en": "The root cause was my change. I meant to reduce the pool for the reporting job, but the setting was shared, so it reduced the limit for the notification worker too.", "zh": "根因是我的变更。我本想减少报表任务的连接池，但这个设置是共享的，所以也降低了通知 worker 的上限。" },
+    { "id": "m5-l06", "speaker": "sarah", "agendaId": "ag2", "en": "Thanks for being open about it, James. The real question is why the system allowed a shared setting to change without any check.", "zh": "谢谢你坦诚，James。真正的问题是系统为什么允许在没有任何检查的情况下修改共享设置。" },
+    { "id": "m5-l07", "speaker": "you", "agendaId": "ag2", "key": true, "en": "I see two contributing factors. First, configuration isn't validated in CI the way code is. Second, nothing alerted on the queue depth, so detection took eighteen minutes.", "zh": "我看到两个促成因素。第一，配置不像代码那样在 CI 中校验。第二，没有针对队列深度的告警，所以发现用了十八分钟。" },
+    { "id": "m5-l08", "speaker": "priya", "agendaId": "ag2", "en": "I'd add a third: the change went out at midnight with nobody watching. Can we avoid unattended deployments?", "zh": "我补充第三点：变更在午夜发布，没人盯着。能避免无人值守的部署吗？" },
+    { "id": "m5-l09", "speaker": "olivia", "agendaId": "ag2", "en": "Good point. Where did we get lucky?", "zh": "说得好。我们在哪里比较幸运？" },
+    { "id": "m5-l10", "speaker": "james", "agendaId": "ag2", "en": "The standby database was healthy, and failover worked the first time. If it hadn't, the outage would have been much longer.", "zh": "备库是健康的，切换一次就成功。如果没成功，故障会长得多。" },
+    { "id": "m5-l11", "speaker": "olivia", "agendaId": "ag3", "en": "Let's agree on action items. Each needs one owner and a date.", "zh": "我们确定改进项。每项要有一个负责人和日期。" },
+    { "id": "m5-l12", "speaker": "james", "agendaId": "ag3", "en": "I'll add config validation to CI in the next sprint, including a check that shared settings can't be changed without a second approval.", "zh": "下个迭代我会在 CI 中加入配置校验，包括共享设置未经二次审批不能修改的检查。" },
+    { "id": "m5-l13", "speaker": "olivia", "agendaId": "ag3", "en": "I'll create an alert on connection-pool saturation and queue depth, with a runbook, by Friday.", "zh": "我会在周五前创建连接池饱和与队列深度告警，并附运行手册。" },
+    { "id": "m5-l14", "speaker": "michael", "agendaId": "ag3", "en": "The customer will want a written summary. Can someone draft it?", "zh": "客户会想要书面总结。谁能起草？" },
+    { "id": "m5-l15", "speaker": "you", "agendaId": "ag3", "key": true, "en": "I can. I'll keep it short and non-technical: impact, cause, what we've fixed, and what we're doing to prevent it. I'll send it to you for review tomorrow.", "zh": "我来。我会写得简短、非技术：影响、原因、已修复的内容和预防措施。明天发你审阅。" },
+    { "id": "m5-l16", "speaker": "sarah", "agendaId": "ag3", "en": "Thanks, everyone. This was a really constructive review.", "zh": "谢谢大家。这次复盘非常有建设性。" }
+  ],
+  "sentences": [
+    { "id": "m5-s1", "en": "We're here to understand the system, not to find someone to blame.", "zh": "我们是来理解系统的，不是找人担责。", "chunks": ["We're here to understand the system,", "not to find someone to blame."], "words": [{ "text": "blame", "zh": "责备" }], "grammar": { "zh": "不定式表目的，not 对比。" }, "difficulty": 3 },
+    { "id": "m5-s2", "en": "Delayed, not lost.", "zh": "是延迟，不是丢失。", "chunks": ["Delayed,", "not lost."], "words": [{ "text": "delayed", "zh": "延迟的" }], "grammar": { "zh": "省略句强调对比。" }, "difficulty": 2 },
+    { "id": "m5-s3", "en": "I meant to reduce the pool for the reporting job.", "zh": "我本想减少报表任务的连接池。", "chunks": ["I meant to reduce the pool", "for the reporting job."], "words": [{ "text": "mean to do", "zh": "打算做" }], "grammar": { "zh": "meant to 表示原本的意图。" }, "difficulty": 3 },
+    { "id": "m5-s4", "en": "I see two contributing factors.", "zh": "我看到两个促成因素。", "chunks": ["I see", "two contributing factors."], "words": [{ "text": "contributing factor", "zh": "促成因素" }], "grammar": { "zh": "see 意为认为、发现。" }, "difficulty": 3 },
+    { "id": "m5-s5", "en": "If it hadn't, the outage would have been much longer.", "zh": "如果没有成功，故障会长得多。", "chunks": ["If it hadn't,", "the outage would have been", "much longer."], "words": [{ "text": "outage", "zh": "中断、故障" }], "grammar": { "zh": "第三条件句：与过去事实相反。" }, "difficulty": 4 },
+    { "id": "m5-s6", "en": "Each needs one owner and a date.", "zh": "每项都要有一个负责人和日期。", "chunks": ["Each needs", "one owner and a date."], "words": [{ "text": "owner", "zh": "负责人" }], "grammar": { "zh": "each 作主语用单数。" }, "difficulty": 2 }
+  ],
+  "listeningTests": [
+    { "id": "m5-q1", "question": { "en": "How long did detection take?", "zh": "发现用了多久？" }, "options": ["5 minutes", "12 minutes", "18 minutes", "40 minutes"], "answer": 2, "lineIds": ["m5-l07"] },
+    { "id": "m5-q2", "question": { "en": "Why did the change affect notifications?", "zh": "变更为什么影响了通知？" }, "options": ["The setting was shared", "The database was deleted", "The network failed", "TLS expired"], "answer": 0, "lineIds": ["m5-l05"] },
+    { "id": "m5-q3", "question": { "en": "Where did the team 'get lucky'?", "zh": "团队在哪里“幸运”？" }, "options": ["Nobody noticed", "The standby database and failover worked", "It happened on a weekend", "The customer was offline"], "answer": 1, "lineIds": ["m5-l10"] }
+  ],
+  "speakingExercises": [{ "id": "m5-sp1", "type": "summary", "prompt": { "en": "Give the customer-facing summary you promised: impact, cause, fix, prevention (non-technical).", "zh": "给出你承诺的客户版总结：影响、原因、修复、预防（非技术）。" }, "hints": ["Impact:", "Cause:", "What we've fixed:", "Prevention:"], "timeLimitSec": 90 }],
+  "imageRequests": [{ "id": "img-meet-ep05", "courseId": "meeting-ep05-rca", "category": "meetings", "prompt": "Blameless post-incident review meeting, timeline on a whiteboard, calm and constructive atmosphere", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-meet-ep05.webp", "altEn": "Blameless post-incident review", "altZh": "不追责的事后复盘" }],
+  "scenes": [{ "id": "scene-m5", "title": { "en": "Post-incident review", "zh": "事后复盘" }, "description": { "en": "Two days after the night incident.", "zh": "夜间故障两天后。" }, "imageId": "img-meet-ep05" }],
+  "relatedCourseIds": ["wp-production-incident", "wp-customer-report"],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

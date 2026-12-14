@@ -1,0 +1,994 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vocab-interview-career",
+  "version": 1,
+  "title": {
+    "en": "Interview & Career Vocabulary",
+    "zh": "面试与职业词汇"
+  },
+  "summary": {
+    "en": "Ten high-value words for interview & career, each with IPA, IT meaning, collocations, examples and common errors.",
+    "zh": "面试与职业词汇：10 个高价值词，含音标、IT 含义、搭配、例句和常见错误。"
+  },
+  "category": "vocabulary",
+  "courseType": "vocabulary-set",
+  "difficulty": 3,
+  "tags": [
+    "interview",
+    "career",
+    "behavioral"
+  ],
+  "targetRoles": [
+    "cloud-engineer",
+    "technical-lead",
+    "solution-architect",
+    "sre"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Use each word actively in a sentence about your own work.",
+      "zh": "能用每个词主动造一个关于自己工作的句子。"
+    },
+    {
+      "en": "Recall the collocations without looking.",
+      "zh": "不看提示回忆出搭配。"
+    }
+  ],
+  "location": "vocab-library",
+  "characters": [
+    "grace"
+  ],
+  "vocabulary": [
+    {
+      "id": "w-lead",
+      "word": "lead",
+      "pos": "verb",
+      "ipaUk": "/liːd/",
+      "ipaUs": "/liːd/",
+      "zh": "带领、主导",
+      "itMeaning": {
+        "en": "To be in charge of a team or project.",
+        "zh": "负责带领团队或项目。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-1",
+          "phrase": "lead a team of",
+          "zh": "带领……人的团队",
+          "example": "I led a team of six engineers.",
+          "exampleZh": "我带领过六名工程师的团队。",
+          "context": "interview",
+          "wordIds": [
+            "w-lead"
+          ]
+        },
+        {
+          "id": "col-interview-career-2",
+          "phrase": "lead the migration",
+          "zh": "主导迁移",
+          "example": "I led the migration of our payment system to AWS.",
+          "exampleZh": "我主导了支付系统迁移到 AWS。",
+          "context": "interview",
+          "wordIds": [
+            "w-lead"
+          ]
+        },
+        {
+          "id": "col-interview-career-3",
+          "phrase": "take the lead on",
+          "zh": "牵头负责",
+          "example": "I took the lead on the incident process.",
+          "exampleZh": "我牵头负责了故障流程。",
+          "context": "interview",
+          "wordIds": [
+            "w-lead"
+          ]
+        }
+      ],
+      "synonyms": [
+        "manage",
+        "head",
+        "drive"
+      ],
+      "examples": [
+        {
+          "en": "In my current role, I lead the infrastructure team.",
+          "zh": "在现职中我带领基础设施团队。",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I leaded the project.",
+          "right": "I led the project.",
+          "note": "lead 的过去式是 led。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-deliver",
+      "word": "deliver",
+      "pos": "verb",
+      "ipaUk": "/dɪˈlɪvə/",
+      "ipaUs": "/dɪˈlɪvər/",
+      "zh": "交付、达成",
+      "itMeaning": {
+        "en": "To complete and hand over a result, especially on time.",
+        "zh": "完成并交出成果，尤其是按时。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-4",
+          "phrase": "deliver on time",
+          "zh": "按时交付",
+          "example": "We delivered the project on time and under budget.",
+          "exampleZh": "我们按时且低于预算交付了项目。",
+          "context": "interview",
+          "wordIds": [
+            "w-deliver"
+          ]
+        },
+        {
+          "id": "col-interview-career-5",
+          "phrase": "deliver results",
+          "zh": "取得成果",
+          "example": "I focus on delivering results, not just activity.",
+          "exampleZh": "我注重交付成果，而不仅是做事。",
+          "context": "interview",
+          "wordIds": [
+            "w-deliver"
+          ]
+        },
+        {
+          "id": "col-interview-career-6",
+          "phrase": "deliver value to the business",
+          "zh": "为业务创造价值",
+          "example": "The platform delivered real value to the business.",
+          "exampleZh": "这个平台为业务创造了实际价值。",
+          "context": "interview",
+          "wordIds": [
+            "w-deliver"
+          ]
+        }
+      ],
+      "synonyms": [
+        "ship",
+        "complete",
+        "achieve"
+      ],
+      "examples": [
+        {
+          "en": "We delivered the first milestone two weeks early.",
+          "zh": "我们提前两周交付了第一个里程碑。",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We delivered the project to success.",
+          "right": "We delivered the project successfully.",
+          "note": "用副词 successfully。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-responsibility",
+      "word": "responsibility",
+      "pos": "noun",
+      "ipaUk": "/rɪˌspɒnsəˈbɪləti/",
+      "ipaUs": "/rɪˌspɑːnsəˈbɪləti/",
+      "zh": "职责",
+      "itMeaning": {
+        "en": "A duty that is part of your job.",
+        "zh": "工作中的职责。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-7",
+          "phrase": "be responsible for",
+          "zh": "负责",
+          "example": "I'm responsible for the cloud platform and CI/CD.",
+          "exampleZh": "我负责云平台和 CI/CD。",
+          "context": "interview",
+          "wordIds": [
+            "w-responsibility"
+          ]
+        },
+        {
+          "id": "col-interview-career-8",
+          "phrase": "take on more responsibility",
+          "zh": "承担更多职责",
+          "example": "I'm looking to take on more responsibility.",
+          "exampleZh": "我希望承担更多职责。",
+          "context": "interview",
+          "wordIds": [
+            "w-responsibility"
+          ]
+        },
+        {
+          "id": "col-interview-career-9",
+          "phrase": "my main responsibilities include",
+          "zh": "我的主要职责包括",
+          "example": "My main responsibilities include capacity planning and cost control.",
+          "exampleZh": "我的主要职责包括容量规划和成本控制。",
+          "context": "interview",
+          "wordIds": [
+            "w-responsibility"
+          ]
+        }
+      ],
+      "synonyms": [
+        "duty",
+        "role"
+      ],
+      "examples": [
+        {
+          "en": "What were your responsibilities in that project?",
+          "zh": "你在那个项目中的职责是什么？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I was in charge to the network.",
+          "right": "I was in charge of the network.",
+          "note": "in charge of，介词是 of。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-initiative",
+      "word": "initiative",
+      "pos": "noun",
+      "ipaUk": "/ɪˈnɪʃətɪv/",
+      "ipaUs": "/ɪˈnɪʃətɪv/",
+      "zh": "主动性；举措",
+      "itMeaning": {
+        "en": "The ability to act without being told; also a new plan or project.",
+        "zh": "无需指示主动行动的能力；也指新计划。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-10",
+          "phrase": "take the initiative",
+          "zh": "主动去做",
+          "example": "I took the initiative to automate the release process.",
+          "exampleZh": "我主动把发布流程自动化了。",
+          "context": "interview",
+          "wordIds": [
+            "w-initiative"
+          ]
+        },
+        {
+          "id": "col-interview-career-11",
+          "phrase": "on my own initiative",
+          "zh": "出于我自己的主动",
+          "example": "I built the cost dashboard on my own initiative.",
+          "exampleZh": "成本仪表盘是我主动做的。",
+          "context": "interview",
+          "wordIds": [
+            "w-initiative"
+          ]
+        },
+        {
+          "id": "col-interview-career-12",
+          "phrase": "a company-wide initiative",
+          "zh": "全公司举措",
+          "example": "It became a company-wide initiative.",
+          "exampleZh": "它后来成了全公司的举措。",
+          "context": "interview",
+          "wordIds": [
+            "w-initiative"
+          ]
+        }
+      ],
+      "synonyms": [
+        "proactiveness",
+        "drive"
+      ],
+      "examples": [
+        {
+          "en": "Tell me about a time you took the initiative.",
+          "zh": "讲一个你主动做事的经历。",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I took initiative and made.",
+          "right": "I took the initiative and built a prototype.",
+          "note": "说清楚做了什么具体事情。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-challenge",
+      "word": "challenge",
+      "pos": "noun",
+      "ipaUk": "/ˈtʃælɪndʒ/",
+      "ipaUs": "/ˈtʃælɪndʒ/",
+      "zh": "挑战、难题",
+      "itMeaning": {
+        "en": "A difficult task or problem.",
+        "zh": "困难的任务或问题。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-13",
+          "phrase": "the biggest challenge",
+          "zh": "最大的挑战",
+          "example": "The biggest challenge was migrating without downtime.",
+          "exampleZh": "最大的挑战是零停机迁移。",
+          "context": "interview",
+          "wordIds": [
+            "w-challenge"
+          ]
+        },
+        {
+          "id": "col-interview-career-14",
+          "phrase": "overcome a challenge",
+          "zh": "克服挑战",
+          "example": "We overcame the challenge by splitting the migration into phases.",
+          "exampleZh": "我们通过分阶段迁移克服了挑战。",
+          "context": "interview",
+          "wordIds": [
+            "w-challenge"
+          ]
+        },
+        {
+          "id": "col-interview-career-15",
+          "phrase": "a technical challenge",
+          "zh": "技术难题",
+          "example": "The main technical challenge was data consistency.",
+          "exampleZh": "主要的技术难题是数据一致性。",
+          "context": "interview",
+          "wordIds": [
+            "w-challenge"
+          ]
+        }
+      ],
+      "synonyms": [
+        "difficulty",
+        "obstacle"
+      ],
+      "examples": [
+        {
+          "en": "What was the most difficult challenge in your career?",
+          "zh": "你职业生涯中最难的挑战是什么？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "It was a challenge thing.",
+          "right": "It was challenging.",
+          "note": "形容词用 challenging。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-improve",
+      "word": "improve",
+      "pos": "verb",
+      "ipaUk": "/ɪmˈpruːv/",
+      "ipaUs": "/ɪmˈpruːv/",
+      "zh": "改善、提升",
+      "itMeaning": {
+        "en": "To make something better, ideally measurably.",
+        "zh": "使变得更好，最好可量化。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-16",
+          "phrase": "improve reliability",
+          "zh": "提升可靠性",
+          "example": "We improved reliability from 99.5% to 99.95%.",
+          "exampleZh": "我们把可靠性从 99.5% 提升到 99.95%。",
+          "context": "interview",
+          "wordIds": [
+            "w-improve"
+          ]
+        },
+        {
+          "id": "col-interview-career-17",
+          "phrase": "reduce costs by",
+          "zh": "把成本降低……",
+          "example": "We reduced costs by thirty percent.",
+          "exampleZh": "我们把成本降低了三成。",
+          "context": "interview",
+          "wordIds": [
+            "w-improve"
+          ]
+        },
+        {
+          "id": "col-interview-career-18",
+          "phrase": "cut deployment time from … to …",
+          "zh": "把部署时间从……缩短到……",
+          "example": "We cut deployment time from two hours to ten minutes.",
+          "exampleZh": "我们把部署时间从两小时缩短到十分钟。",
+          "context": "interview",
+          "wordIds": [
+            "w-improve"
+          ]
+        }
+      ],
+      "synonyms": [
+        "enhance",
+        "optimize"
+      ],
+      "examples": [
+        {
+          "en": "How did you measure the improvement?",
+          "zh": "你如何衡量改进效果？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We improved 30% of the speed.",
+          "right": "We improved the speed by 30%.",
+          "note": "幅度用 by。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-experience",
+      "word": "experience",
+      "pos": "noun",
+      "ipaUk": "/ɪkˈspɪəriəns/",
+      "ipaUs": "/ɪkˈspɪriəns/",
+      "zh": "经验",
+      "itMeaning": {
+        "en": "Knowledge and skill gained from doing something.",
+        "zh": "做事获得的知识和技能。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-19",
+          "phrase": "hands-on experience",
+          "zh": "实际动手经验",
+          "example": "I have hands-on experience with Kubernetes in production.",
+          "exampleZh": "我有生产环境 Kubernetes 的实际经验。",
+          "context": "interview",
+          "wordIds": [
+            "w-experience"
+          ]
+        },
+        {
+          "id": "col-interview-career-20",
+          "phrase": "years of experience in",
+          "zh": "在……方面的多年经验",
+          "example": "I have over twenty years of experience in infrastructure.",
+          "exampleZh": "我有二十多年的基础设施经验。",
+          "context": "interview",
+          "wordIds": [
+            "w-experience"
+          ]
+        },
+        {
+          "id": "col-interview-career-21",
+          "phrase": "relevant experience",
+          "zh": "相关经验",
+          "example": "Let me share some relevant experience.",
+          "exampleZh": "我分享一些相关经验。",
+          "context": "interview",
+          "wordIds": [
+            "w-experience"
+          ]
+        }
+      ],
+      "synonyms": [
+        "background",
+        "expertise"
+      ],
+      "examples": [
+        {
+          "en": "I don't have direct experience with that tool, but I've used a similar one.",
+          "zh": "我没直接用过那个工具，但用过类似的。",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I have many experiences of AWS.",
+          "right": "I have a lot of experience with AWS.",
+          "note": "“经验”不可数；“经历”才可数。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-strength",
+      "word": "strength",
+      "pos": "noun",
+      "ipaUk": "/streŋθ/",
+      "ipaUs": "/streŋθ/",
+      "zh": "优势、强项",
+      "itMeaning": {
+        "en": "Something you are particularly good at.",
+        "zh": "你特别擅长的方面。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-22",
+          "phrase": "my greatest strength",
+          "zh": "我最大的优势",
+          "example": "My greatest strength is troubleshooting complex systems.",
+          "exampleZh": "我最大的优势是排查复杂系统。",
+          "context": "interview",
+          "wordIds": [
+            "w-strength"
+          ]
+        },
+        {
+          "id": "col-interview-career-23",
+          "phrase": "play to your strengths",
+          "zh": "发挥长处",
+          "example": "I try to play to my strengths and to the team's.",
+          "exampleZh": "我尽量发挥自己和团队的长处。",
+          "context": "interview",
+          "wordIds": [
+            "w-strength"
+          ]
+        },
+        {
+          "id": "col-interview-career-24",
+          "phrase": "strengths and weaknesses",
+          "zh": "优缺点",
+          "example": "Everyone has strengths and weaknesses.",
+          "exampleZh": "每个人都有优缺点。",
+          "context": "interview",
+          "wordIds": [
+            "w-strength"
+          ]
+        }
+      ],
+      "synonyms": [
+        "asset",
+        "forte"
+      ],
+      "examples": [
+        {
+          "en": "One of my strengths is explaining technical issues to non-technical people.",
+          "zh": "我的强项之一是向非技术人员解释技术问题。",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "My strong point is a patient.",
+          "right": "My strength is patience.",
+          "note": "用名词 patience，或说 I'm patient。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-motivation",
+      "word": "motivation",
+      "pos": "noun",
+      "ipaUk": "/ˌməʊtɪˈveɪʃn/",
+      "ipaUs": "/ˌmoʊtɪˈveɪʃn/",
+      "zh": "动机",
+      "itMeaning": {
+        "en": "The reason you want to do something.",
+        "zh": "你想做某事的原因。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-25",
+          "phrase": "my motivation for applying",
+          "zh": "我应聘的动机",
+          "example": "My main motivation for applying is your global platform.",
+          "exampleZh": "我应聘的主要动机是你们的全球平台。",
+          "context": "interview",
+          "wordIds": [
+            "w-motivation"
+          ]
+        },
+        {
+          "id": "col-interview-career-26",
+          "phrase": "be motivated by",
+          "zh": "被……激励",
+          "example": "I'm motivated by solving hard problems.",
+          "exampleZh": "解决难题让我有动力。",
+          "context": "interview",
+          "wordIds": [
+            "w-motivation"
+          ]
+        },
+        {
+          "id": "col-interview-career-27",
+          "phrase": "highly motivated",
+          "zh": "积极性很高",
+          "example": "The team was highly motivated after the launch.",
+          "exampleZh": "上线后团队积极性很高。",
+          "context": "interview",
+          "wordIds": [
+            "w-motivation"
+          ]
+        }
+      ],
+      "synonyms": [
+        "reason",
+        "drive"
+      ],
+      "examples": [
+        {
+          "en": "Why do you want to work for an international company?",
+          "zh": "你为什么想在外企工作？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "My motivation is money.",
+          "right": "I'm looking for a role where I can grow and be rewarded for impact.",
+          "note": "谈动机时聚焦成长与贡献更得体。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "w-contribute",
+      "word": "contribute",
+      "pos": "verb",
+      "ipaUk": "/kənˈtrɪbjuːt/",
+      "ipaUs": "/kənˈtrɪbjuːt/",
+      "zh": "贡献",
+      "itMeaning": {
+        "en": "To give your effort or skills to help something succeed.",
+        "zh": "贡献力量或技能促成成功。"
+      },
+      "collocations": [
+        {
+          "id": "col-interview-career-28",
+          "phrase": "contribute to the team",
+          "zh": "为团队做贡献",
+          "example": "I can contribute to the team from day one.",
+          "exampleZh": "我从第一天就能为团队做贡献。",
+          "context": "interview",
+          "wordIds": [
+            "w-contribute"
+          ]
+        },
+        {
+          "id": "col-interview-career-29",
+          "phrase": "a key contributor",
+          "zh": "关键贡献者",
+          "example": "I was a key contributor to the design.",
+          "exampleZh": "我是设计的关键贡献者。",
+          "context": "interview",
+          "wordIds": [
+            "w-contribute"
+          ]
+        },
+        {
+          "id": "col-interview-career-30",
+          "phrase": "my contribution was",
+          "zh": "我的贡献是",
+          "example": "My specific contribution was the network design.",
+          "exampleZh": "我的具体贡献是网络设计。",
+          "context": "interview",
+          "wordIds": [
+            "w-contribute"
+          ]
+        }
+      ],
+      "synonyms": [
+        "add value",
+        "help"
+      ],
+      "examples": [
+        {
+          "en": "What would you contribute in your first ninety days?",
+          "zh": "你前九十天会做出什么贡献？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I contributed the project.",
+          "right": "I contributed to the project.",
+          "note": "contribute to + 项目。"
+        }
+      ],
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    }
+  ],
+  "collocations": [
+    {
+      "id": "col-interview-career-31",
+      "phrase": "a proven track record",
+      "zh": "经过验证的业绩",
+      "example": "I have a proven track record in cloud migration.",
+      "exampleZh": "我在云迁移方面有经过验证的业绩。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-interview-career-32",
+      "phrase": "be a good fit for",
+      "zh": "非常匹配",
+      "example": "I believe I'm a good fit for this role.",
+      "exampleZh": "我相信我很适合这个职位。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-interview-career-33",
+      "phrase": "cross-functional team",
+      "zh": "跨职能团队",
+      "example": "I worked closely with a cross-functional team.",
+      "exampleZh": "我和一个跨职能团队密切合作。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-interview-career-34",
+      "phrase": "learn from mistakes",
+      "zh": "从错误中学习",
+      "example": "The key is to learn from mistakes quickly.",
+      "exampleZh": "关键是快速从错误中学习。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-interview-career-35",
+      "phrase": "notice period",
+      "zh": "离职通知期",
+      "example": "My notice period is one month.",
+      "exampleZh": "我的离职通知期是一个月。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-interview-career-36",
+      "phrase": "salary expectations",
+      "zh": "期望薪资",
+      "example": "My salary expectations are in line with the market.",
+      "exampleZh": "我的期望薪资与市场一致。",
+      "context": "workplace"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "interview-career-s1",
+      "en": "In my current role, I lead the infrastructure team.",
+      "zh": "在现职中我带领基础设施团队。",
+      "words": [
+        {
+          "text": "lead",
+          "zh": "带领、主导"
+        }
+      ],
+      "pattern": "lead a team of",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s2",
+      "en": "We delivered the first milestone two weeks early.",
+      "zh": "我们提前两周交付了第一个里程碑。",
+      "words": [
+        {
+          "text": "deliver",
+          "zh": "交付、达成"
+        }
+      ],
+      "pattern": "deliver on time",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s3",
+      "en": "What were your responsibilities in that project?",
+      "zh": "你在那个项目中的职责是什么？",
+      "words": [
+        {
+          "text": "responsibility",
+          "zh": "职责"
+        }
+      ],
+      "pattern": "be responsible for",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s4",
+      "en": "Tell me about a time you took the initiative.",
+      "zh": "讲一个你主动做事的经历。",
+      "words": [
+        {
+          "text": "initiative",
+          "zh": "主动性；举措"
+        }
+      ],
+      "pattern": "take the initiative",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s5",
+      "en": "What was the most difficult challenge in your career?",
+      "zh": "你职业生涯中最难的挑战是什么？",
+      "words": [
+        {
+          "text": "challenge",
+          "zh": "挑战、难题"
+        }
+      ],
+      "pattern": "the biggest challenge",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s6",
+      "en": "How did you measure the improvement?",
+      "zh": "你如何衡量改进效果？",
+      "words": [
+        {
+          "text": "improve",
+          "zh": "改善、提升"
+        }
+      ],
+      "pattern": "improve reliability",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s7",
+      "en": "I don't have direct experience with that tool, but I've used a similar one.",
+      "zh": "我没直接用过那个工具，但用过类似的。",
+      "words": [
+        {
+          "text": "experience",
+          "zh": "经验"
+        }
+      ],
+      "pattern": "hands-on experience",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s8",
+      "en": "One of my strengths is explaining technical issues to non-technical people.",
+      "zh": "我的强项之一是向非技术人员解释技术问题。",
+      "words": [
+        {
+          "text": "strength",
+          "zh": "优势、强项"
+        }
+      ],
+      "pattern": "my greatest strength",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s9",
+      "en": "Why do you want to work for an international company?",
+      "zh": "你为什么想在外企工作？",
+      "words": [
+        {
+          "text": "motivation",
+          "zh": "动机"
+        }
+      ],
+      "pattern": "my motivation for applying",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    },
+    {
+      "id": "interview-career-s10",
+      "en": "What would you contribute in your first ninety days?",
+      "zh": "你前九十天会做出什么贡献？",
+      "words": [
+        {
+          "text": "contribute",
+          "zh": "贡献"
+        }
+      ],
+      "pattern": "contribute to the team",
+      "difficulty": 3,
+      "tags": [
+        "interview",
+        "career",
+        "behavioral"
+      ]
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "interview-career-sp1",
+      "type": "free-answer",
+      "prompt": {
+        "en": "Pick three words from this set and describe a real situation from your own work using them.",
+        "zh": "从本组选三个词，描述一个你工作中的真实场景。"
+      },
+      "hints": [
+        "lead a team of",
+        "deliver on time",
+        "be responsible for"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "interview-iac-cicd",
+  "version": 1,
+  "title": { "en": "Terraform, IaC & CI/CD Interview Questions", "zh": "Terraform、IaC 与 CI/CD 面试题" },
+  "category": "interview",
+  "courseType": "interview-set",
+  "difficulty": 3,
+  "tags": ["interview", "terraform", "iac", "ci-cd", "github-actions", "devops"],
+  "targetRoles": ["devops-engineer", "cloud-engineer", "sre", "infrastructure-engineer"],
+  "location": "devops-center",
+  "characters": ["interviewer"],
+  "interviewQuestions": [
+    {
+      "id": "iac-001", "question": "What is Terraform state, and how do you manage it in a team?", "zh": "什么是 Terraform state？团队中如何管理？", "difficulty": 3,
+      "roles": ["devops-engineer", "cloud-engineer", "infrastructure-engineer"], "category": "iac-cicd",
+      "answers": {
+        "basic": "State maps Terraform resources to real resources. In a team we store it remotely with locking.",
+        "standard": "Terraform state is a file that maps resources in the code to real objects in the cloud, with their IDs and attributes. Terraform uses it to calculate the plan. In a team, the state must be remote — for example an S3 bucket with versioning and encryption, plus locking so two people can't apply at the same time. We also split state by environment and component to reduce the blast radius.",
+        "advanced": "State is Terraform's record of what it manages; without it, Terraform can't know what to update or destroy. Team practices: remote backend with encryption and versioning, state locking, never editing state by hand — use terraform state mv, import blocks or moved blocks for refactoring — and splitting state per environment and per layer, such as network, platform and apps, so a mistake in one can't destroy another. State can contain secrets, so access is restricted and applies run only from CI with a role, not from laptops."
+      },
+      "experienceTemplate": "In our team, state was stored in [backend], split by [___]. Once we had [state problem], and we fixed it with [___].",
+      "explanation": { "en": "Purpose of state, remote backend, locking, splitting, security.", "zh": "state 的作用、远程后端、锁、拆分、安全。" },
+      "vocabulary": [{ "term": "state locking", "zh": "状态锁" }, { "term": "drift", "zh": "配置漂移" }, { "term": "blast radius", "zh": "影响范围" }],
+      "collocations": ["remote backend", "lock the state", "import existing resources"],
+      "alternatives": ["State is how Terraform remembers what it created."],
+      "mistakes": [{ "wrong": "We commit terraform.tfstate to Git.", "right": "State goes to a remote, encrypted backend, never to Git.", "note": "It may contain secrets and causes conflicts." }],
+      "followUps": [{ "id": "iac-001-f1", "q": "How do you rename a resource without destroying it?", "a": "Use a moved block in the code, or terraform state mv, so Terraform maps the old address to the new one." }],
+      "imageIds": [], "diagramCourseId": "tech-terraform-workflow"
+    },
+    {
+      "id": "iac-002", "question": "How do you review a Terraform plan before applying it?", "zh": "执行 apply 前你如何审查 Terraform plan？", "difficulty": 3,
+      "roles": ["devops-engineer", "cloud-engineer", "infrastructure-engineer"], "category": "iac-cicd",
+      "answers": {
+        "basic": "I check what will be created, changed and destroyed, and pay special attention to destroy.",
+        "standard": "I read the summary first — how many resources will be added, changed and destroyed. Any destroy or 'forces replacement' gets special attention, especially for databases, load balancers and networking. I make sure the plan only touches what the change is supposed to touch, and in CI the plan is posted to the pull request so reviewers see it.",
+        "advanced": "The plan is the real change, not the code diff, so that's what we review. In our pipeline, every pull request runs fmt, validate, tflint and a security scanner like Checkov, then posts the plan as a PR comment. Reviewers look for unexpected replacements — often caused by changed immutable attributes — unexpected drift, IAM and security-group widening, and anything with prevent_destroy. Apply happens only from the saved plan file after approval, so what we reviewed is exactly what gets applied."
+      },
+      "experienceTemplate": "In one review I noticed [unexpected change]. It was caused by [___]. We prevented it by [___].",
+      "explanation": { "en": "Focus on destroy/replace, scope, and 'apply the reviewed plan'.", "zh": "重点看删除/替换、变更范围，并确保 apply 的就是审查过的 plan。" },
+      "vocabulary": [{ "term": "forces replacement", "zh": "强制替换（先删后建）" }, { "term": "drift", "zh": "漂移" }, { "term": "saved plan", "zh": "保存的执行计划" }],
+      "collocations": ["review a plan", "post a comment on the PR", "apply from a saved plan"],
+      "alternatives": ["I always read the plan output, not just the code diff."],
+      "mistakes": [{ "wrong": "I run apply with auto-approve in production to save time.", "right": "Production applies need a reviewed plan and approval.", "note": "Auto-approve is fine only for disposable environments." }],
+      "followUps": [{ "id": "iac-002-f1", "q": "The plan shows changes nobody made. Why?", "a": "Probably drift — someone changed the resource in the console — or a provider upgrade changed defaults. I'd investigate before applying." }],
+      "imageIds": []
+    },
+    {
+      "id": "iac-003", "question": "How do you structure Terraform code for multiple environments?", "zh": "多环境下你如何组织 Terraform 代码？", "difficulty": 3,
+      "roles": ["devops-engineer", "cloud-engineer"], "category": "iac-cicd",
+      "answers": {
+        "basic": "I use reusable modules and a separate folder for each environment.",
+        "standard": "I put reusable logic into modules, for example a VPC module or an EKS module, and keep a thin root configuration per environment — dev, staging, prod — that calls the modules with different variables. Each environment has its own state. Module versions are pinned so production upgrades only when we decide.",
+        "advanced": "Modules for reuse, root configurations for composition. I prefer separate directories per environment and per layer over workspaces for production, because the difference is visible in code review and each has its own backend and permissions. Modules are versioned in a registry or Git tags, with examples and tests using terraform test or Terratest. Common values come from a small shared locals file or from remote state outputs, and tools like Terragrunt help if there are many accounts."
+      },
+      "experienceTemplate": "Our repository had [structure]. The main problem was [___], and we improved it by [___].",
+      "explanation": { "en": "Modules + per-environment roots + separate state + pinned versions.", "zh": "模块 + 每环境根配置 + 独立 state + 固定版本。" },
+      "vocabulary": [{ "term": "module", "zh": "模块" }, { "term": "root configuration", "zh": "根配置" }, { "term": "pin a module version", "zh": "固定模块版本" }],
+      "collocations": ["reusable module", "promote a change", "separate state per environment"],
+      "alternatives": ["I separate 'what' (modules) from 'where' (environment roots)."],
+      "mistakes": [{ "wrong": "We copy the same code for each environment and edit it.", "right": "We reuse modules and only change variables.", "note": "Copy-paste leads to drift between environments." }],
+      "followUps": [{ "id": "iac-003-f1", "q": "Why not use Terraform workspaces?", "a": "They're fine for identical, short-lived copies, but production usually differs in sizing, accounts and permissions, which is clearer as separate roots." }],
+      "imageIds": []
+    },
+    {
+      "id": "cicd-001", "question": "Describe a CI/CD pipeline you have built.", "zh": "介绍一个你搭建过的 CI/CD 流水线。", "difficulty": 3,
+      "roles": ["devops-engineer", "sre", "cloud-engineer", "backend-engineer"], "category": "iac-cicd", "method": "STAR",
+      "answers": {
+        "basic": "On every push, GitHub Actions runs tests, builds a Docker image and deploys to Kubernetes.",
+        "standard": "On each pull request, GitHub Actions runs linting, unit tests and a security scan. After merge to main, it builds a container image, tags it with the commit SHA, pushes it to ECR, and updates the Helm values. Argo CD then syncs it to the staging cluster. Promotion to production is a pull request that needs approval, and we use rolling updates with automatic rollback on failed health checks.",
+        "advanced": "The pipeline had four stages. Verify: lint, unit tests, SAST and dependency scanning, all on the PR. Build: a reproducible image built once, tagged by commit SHA, signed, with an SBOM. Deploy: GitOps with Argo CD — the pipeline only commits a new image tag to the environment repo. Release: canary with Argo Rollouts, analysing error rate and latency from Prometheus and rolling back automatically. AWS access was via OIDC roles, no static keys. Result: deployment went from a manual half-day task to [___] minutes and several deploys a day."
+      },
+      "experienceTemplate": "Situation: before, deployment was [___]. Task: I had to [___]. Action: I built [stages, tools]. Result: [deploy frequency / lead time / failure rate — real numbers].",
+      "explanation": { "en": "Describe stages in order, tools, security, and the measurable improvement.", "zh": "按阶段描述、工具、安全措施和可量化改进。" },
+      "vocabulary": [{ "term": "promote", "zh": "（把版本）晋级到下一环境" }, { "term": "canary release", "zh": "金丝雀发布" }, { "term": "lead time", "zh": "交付前置时间" }],
+      "collocations": ["trigger a pipeline", "build once, deploy many", "roll back automatically"],
+      "alternatives": ["Let me walk you through the stages."],
+      "mistakes": [{ "wrong": "We rebuild the image for each environment.", "right": "We build once and promote the same image.", "note": "Rebuilding means you didn't test what you deploy." }],
+      "followUps": [{ "id": "cicd-001-f1", "q": "How do you handle database migrations in the pipeline?", "a": "Backward-compatible migrations run as a separate step before the deploy, using expand-and-contract so old and new versions can run together." }],
+      "imageIds": [], "diagramCourseId": "tech-cicd-pipeline"
+    },
+    {
+      "id": "cicd-002", "question": "What deployment strategies do you know, and when would you use each?", "zh": "你了解哪些部署策略？分别什么时候使用？", "difficulty": 3,
+      "roles": ["devops-engineer", "sre", "cloud-engineer"], "category": "iac-cicd",
+      "answers": {
+        "basic": "Rolling, blue-green and canary.",
+        "standard": "Rolling updates replace instances gradually and are the default in Kubernetes — simple, but old and new versions run together. Blue-green runs a full new environment and switches traffic at once, which makes rollback instant but doubles capacity for a while. Canary sends a small percentage of traffic to the new version first and increases it while watching metrics, which is the safest for user-facing services.",
+        "advanced": "I choose by risk and cost. Rolling for low-risk internal services. Blue-green when the switch must be atomic — for example a schema-coupled release — or when instant rollback matters more than cost. Canary for high-traffic services where metrics can tell good from bad, ideally automated with Argo Rollouts or Flagger. Feature flags complement all of them by separating deployment from release. Whatever the strategy, the database must be backward compatible."
+      },
+      "experienceTemplate": "We used [strategy] for [service] because [reason]. It helped when [incident / release].",
+      "explanation": { "en": "Compare risk, rollback speed and cost.", "zh": "比较风险、回滚速度和成本。" },
+      "vocabulary": [{ "term": "blue-green deployment", "zh": "蓝绿部署" }, { "term": "feature flag", "zh": "功能开关" }, { "term": "atomic", "zh": "原子的（一次性切换）" }],
+      "collocations": ["shift traffic", "roll out gradually", "decouple deployment from release"],
+      "alternatives": ["The choice depends on risk, rollback needs and budget."],
+      "mistakes": [{ "wrong": "Canary means testing in production without monitoring.", "right": "Canary only works with clear metrics and automatic rollback.", "note": "No metrics, no canary." }],
+      "followUps": [{ "id": "cicd-002-f1", "q": "What metrics would you watch during a canary?", "a": "Error rate, latency percentiles like p95 and p99, saturation, and a business metric such as checkout success." }],
+      "imageIds": []
+    },
+    {
+      "id": "cicd-003", "question": "A pipeline that worked yesterday is failing today. How do you investigate?", "zh": "昨天还正常的流水线今天失败了，你如何排查？", "difficulty": 2,
+      "roles": ["devops-engineer", "sre", "backend-engineer"], "category": "iac-cicd",
+      "answers": {
+        "basic": "I read the error log, check what changed since yesterday, and try to reproduce it.",
+        "standard": "First, I read the failing step's log carefully, not just the last line. Then I ask what changed: our code, a dependency version, the runner image, a third-party action, credentials or an external service. I compare with the last successful run, and re-run once to see if it's flaky. If it's a dependency, I pin the version and open a follow-up to upgrade properly.",
+        "advanced": "I treat it as a small incident. Unblock first — if main is broken, I revert or pin rather than debug for hours. Then diagnose by diffing the last green run against the red one: commit range, lockfile, runner image version, action versions, environment variables and secrets expiry. Typical causes are an unpinned dependency or action, an expired token, rate limits, or a flaky test. Prevention: pin actions by SHA, use lockfiles, cache with keys, and track flaky tests explicitly."
+      },
+      "experienceTemplate": "Once our pipeline failed because [___]. I found it by [___]. Afterwards we [prevention].",
+      "explanation": { "en": "Read logs → what changed → compare runs → unblock → prevent.", "zh": "看日志 → 查变更 → 对比运行 → 先解除阻塞 → 防再发。" },
+      "vocabulary": [{ "term": "flaky test", "zh": "不稳定的测试" }, { "term": "pin by SHA", "zh": "用提交哈希固定版本" }, { "term": "unblock", "zh": "解除阻塞" }],
+      "collocations": ["re-run a job", "compare with the last green build", "pin a dependency"],
+      "alternatives": ["The first question I ask is: what changed?"],
+      "mistakes": [{ "wrong": "I just re-run it until it passes.", "right": "I re-run once to check flakiness, then fix the cause.", "note": "Repeated re-runs hide real problems." }],
+      "followUps": [{ "id": "cicd-003-f1", "q": "How do you deal with flaky tests?", "a": "Quarantine them with a ticket and an owner, fix the cause — usually timing or shared state — and don't let them silently block or pass builds." }],
+      "imageIds": []
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-small-talk",
+  "version": 1,
+  "title": {
+    "en": "Workplace Small Talk Shadowing",
+    "zh": "职场闲聊跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Build relationships with colleagues through light conversation.",
+    "zh": "10 个地道句子，用于跟读与复述。通过轻松对话与同事建立关系。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 2,
+  "tags": [
+    "shadowing",
+    "small-talk",
+    "workplace"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Build relationships with colleagues through light conversation.",
+      "zh": "通过轻松对话与同事建立关系。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-small-talk-s1",
+      "en": "How was your weekend?",
+      "zh": "周末过得怎么样？",
+      "chunks": [
+        "How was your weekend?"
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s2",
+      "en": "Not bad, thanks. I mostly relaxed at home.",
+      "zh": "还不错，谢谢，主要在家休息。",
+      "chunks": [
+        "Not bad,",
+        "thanks.",
+        "I mostly relaxed at home."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s3",
+      "en": "Which team are you on?",
+      "zh": "你在哪个团队？",
+      "chunks": [
+        "Which team are you on?"
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s4",
+      "en": "I just joined the platform team last month.",
+      "zh": "我上个月刚加入平台团队。",
+      "chunks": [
+        "I just joined the platform team last month."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s5",
+      "en": "How long have you been with the company?",
+      "zh": "你在公司多久了？",
+      "chunks": [
+        "How long have you been with the company?"
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s6",
+      "en": "It's been a busy week, hasn't it?",
+      "zh": "这周挺忙的，对吧？",
+      "chunks": [
+        "It's been a busy week,",
+        "hasn't it?"
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s7",
+      "en": "Are you going to the team lunch on Friday?",
+      "zh": "你周五去团队午餐吗？",
+      "chunks": [
+        "Are you going to the team lunch on Friday?"
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s8",
+      "en": "I hear you're working on the new data platform.",
+      "zh": "听说你在做新数据平台。",
+      "chunks": [
+        "I hear you're working on the new data platform."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s9",
+      "en": "That sounds really interesting. How's it going?",
+      "zh": "听起来很有意思，进展如何？",
+      "chunks": [
+        "That sounds really interesting.",
+        "How's it going?"
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-small-talk-s10",
+      "en": "It was great talking to you. See you at the stand-up.",
+      "zh": "和你聊得很开心，站会见。",
+      "chunks": [
+        "It was great talking to you.",
+        "See you at the stand-up."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "small-talk",
+        "workplace"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-small-talk-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-small-talk-s1",
+        "sh-small-talk-s2",
+        "sh-small-talk-s3",
+        "sh-small-talk-s4",
+        "sh-small-talk-s5",
+        "sh-small-talk-s6",
+        "sh-small-talk-s7",
+        "sh-small-talk-s8",
+        "sh-small-talk-s9",
+        "sh-small-talk-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-small-talk-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-small-talk-s1",
+        "sh-small-talk-s2",
+        "sh-small-talk-s3",
+        "sh-small-talk-s4",
+        "sh-small-talk-s5",
+        "sh-small-talk-s6",
+        "sh-small-talk-s7",
+        "sh-small-talk-s8",
+        "sh-small-talk-s9",
+        "sh-small-talk-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-small-talk-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "How was your weekend?",
+        "It's been a busy week, hasn't it?"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seki999.github.io/IT-English-Immersion-Studio/schemas/vocabulary.schema.json",
+  "title": "IT English Immersion Studio — vocabulary",
+  "description": "One vocabulary entry with IPA, collocations, examples and common errors. Schema version 1.0.0. Generated from src/types/schema.ts — do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "pos": {
+      "type": "string",
+      "enum": [
+        "noun",
+        "verb",
+        "adjective",
+        "adverb",
+        "phrase",
+        "phrasal-verb",
+        "preposition",
+        "conjunction"
+      ]
+    },
+    "ipaUk": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "ipaUs": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "zh": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "itMeaning": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "zh": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "collocations": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "phrase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "example": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "exampleZh": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "context": {
+            "type": "string",
+            "enum": [
+              "workplace",
+              "technical",
+              "interview",
+              "meeting",
+              "general"
+            ]
+          },
+          "wordIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "phrase",
+          "zh"
+        ]
+      }
+    },
+    "phrases": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "synonyms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      }
+    },
+    "antonyms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      }
+    },
+    "similar": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "difference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "expression",
+          "difference"
+        ]
+      }
+    },
+    "formality": {
+      "default": "neutral",
+      "type": "string",
+      "enum": [
+        "neutral",
+        "formal",
+        "informal"
+      ]
+    },
+    "examples": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "context": {
+            "default": "general",
+            "type": "string",
+            "enum": [
+              "workplace",
+              "interview",
+              "technical",
+              "meeting",
+              "dialogue",
+              "general"
+            ]
+          }
+        },
+        "required": [
+          "en",
+          "zh"
+        ]
+      }
+    },
+    "imageId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+    },
+    "related": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      }
+    },
+    "relatedCourseIds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+      }
+    },
+    "relatedQuestionIds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+      }
+    },
+    "commonErrors": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "wrong": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "right": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "wrong",
+          "right"
+        ]
+      }
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 40
+      }
+    }
+  },
+  "required": [
+    "id",
+    "word",
+    "pos",
+    "zh"
+  ]
+}

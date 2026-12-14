@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "meeting-ep02-standup",
+  "version": 1,
+  "title": { "en": "Project Skyline Ep.2 — Daily Stand-up, Week 2", "zh": "Skyline 项目 第2集 — 第二周每日站会" },
+  "category": "meeting",
+  "courseType": "meeting",
+  "difficulty": 2,
+  "tags": ["meeting", "standup", "reporting", "terraform"],
+  "targetRoles": ["cloud-engineer", "devops-engineer", "sre", "backend-engineer"],
+  "location": "conference-room",
+  "characters": ["sarah", "alex", "james", "olivia", "david"],
+  "meeting": {
+    "series": "Project Skyline", "episode": 2, "format": "short",
+    "agenda": [{ "id": "ag1", "en": "Round of updates", "zh": "轮流更新" }, { "id": "ag2", "en": "Blockers", "zh": "阻塞问题" }],
+    "decisions": [{ "en": "The circuit delay is escalated to the vendor account manager.", "zh": "专线延迟升级到供应商客户经理。" }],
+    "actionItems": [{ "owner": "michael", "en": "Escalate the circuit order with the vendor.", "zh": "向供应商升级专线订单。", "due": "Today" }, { "owner": "you", "en": "Pair with James on the alert schema.", "zh": "与 James 结对确定告警数据结构。", "due": "Today 14:00" }],
+    "summary": { "en": "Terraform repo and EKS staging are progressing. The circuit vendor has not confirmed a date, which threatens milestone two.", "zh": "Terraform 仓库与 EKS staging 在推进。专线供应商尚未确认日期，威胁到里程碑二。" },
+    "keywords": ["update", "blocker", "escalate", "pair", "milestone"]
+  },
+  "meetingScript": [
+    { "id": "m2-l01", "speaker": "sarah", "agendaId": "ag1", "en": "Morning, all. Let's keep it to fifteen minutes. Alex, go ahead.", "zh": "大家早。控制在十五分钟内。Alex，你先。" },
+    { "id": "m2-l02", "speaker": "alex", "agendaId": "ag1", "en": "Yesterday I got the EKS staging cluster up with Terraform. Today I'm installing the ingress controller and cert-manager. No blockers.", "zh": "昨天我用 Terraform 把 EKS staging 集群搭起来了。今天装 ingress 控制器和 cert-manager。无阻塞。" },
+    { "id": "m2-l03", "speaker": "sarah", "agendaId": "ag1", "en": "Nice progress. You're next.", "zh": "进展不错。下一个是你。" },
+    { "id": "m2-l04", "speaker": "you", "agendaId": "ag1", "key": true, "en": "Yesterday I finished the remote state setup and the module structure. The pipeline now runs plan on every pull request. Today I'm going to add policy checks with Checkov.", "zh": "昨天我完成了远程 state 和模块结构。现在每个 PR 都会跑 plan。今天打算用 Checkov 加策略检查。" },
+    { "id": "m2-l05", "speaker": "you", "agendaId": "ag1", "en": "No blockers, but I'd like fifteen minutes with James later about the alert schema.", "zh": "没有阻塞，不过稍后想和 James 花十五分钟讨论告警数据结构。" },
+    { "id": "m2-l06", "speaker": "james", "agendaId": "ag1", "en": "Sure, two o'clock? Yesterday I drafted the ingestion API spec in OpenAPI. Today I'm writing the validation layer. I'm on track for the end of the week.", "zh": "好，两点？昨天我用 OpenAPI 起草了接入 API 规范。今天写校验层。本周末能按计划完成。" },
+    { "id": "m2-l07", "speaker": "olivia", "agendaId": "ag1", "en": "I reviewed the three hundred existing alerts. About sixty percent never led to any action, so I'm proposing we drop them.", "zh": "我审查了现有的三百条告警。大约六成从未引发任何行动，所以我提议删掉。" },
+    { "id": "m2-l08", "speaker": "sarah", "agendaId": "ag1", "en": "That's a big change. Let's review the list together on Thursday before we decide.", "zh": "这是个大变动。周四一起过一遍清单再决定。" },
+    { "id": "m2-l09", "speaker": "sarah", "agendaId": "ag2", "en": "David, any update on the circuit?", "zh": "David，专线有更新吗？" },
+    { "id": "m2-l10", "speaker": "david", "agendaId": "ag2", "key": true, "en": "That's my blocker. The vendor still hasn't confirmed a delivery date. If it's later than week six, milestone two is at risk.", "zh": "这就是我的阻塞。供应商仍未确认交付日期。如果晚于第六周，里程碑二就有风险。" },
+    { "id": "m2-l11", "speaker": "sarah", "agendaId": "ag2", "en": "Okay. I'll ask Michael to escalate it with their account manager today.", "zh": "好。我请 Michael 今天找他们的客户经理升级。" },
+    { "id": "m2-l12", "speaker": "you", "agendaId": "ag2", "key": true, "en": "As a backup, we could start with a site-to-site VPN. It's slower, but it would let us test the OCI collectors on time.", "zh": "作为备选，我们可以先用站点到站点 VPN。虽然慢一些，但能按时测试 OCI 采集器。" },
+    { "id": "m2-l13", "speaker": "david", "agendaId": "ag2", "en": "Good idea. The VPN is cheap and quick to set up. Let's discuss the details after the stand-up.", "zh": "好主意。VPN 便宜且搭建快。站会后讨论细节。" },
+    { "id": "m2-l14", "speaker": "sarah", "agendaId": "ag2", "en": "Great. That's everyone. Thanks — let's get back to work.", "zh": "很好，所有人都说完了。谢谢——回去工作吧。" }
+  ],
+  "sentences": [
+    { "id": "m2-s1", "en": "Let's keep it to fifteen minutes.", "zh": "控制在十五分钟内。", "chunks": ["Let's keep it", "to fifteen minutes."], "words": [{ "text": "keep it to", "zh": "控制在……以内" }], "grammar": { "zh": "keep sth to + 限度。" }, "difficulty": 2 },
+    { "id": "m2-s2", "en": "The pipeline now runs plan on every pull request.", "zh": "现在每个 PR 都会运行 plan。", "chunks": ["The pipeline now runs plan", "on every pull request."], "words": [{ "text": "run", "zh": "运行" }], "grammar": { "zh": "一般现在时表示当前状态。" }, "difficulty": 2 },
+    { "id": "m2-s3", "en": "About sixty percent never led to any action.", "zh": "大约六成从未引发任何行动。", "chunks": ["About sixty percent", "never led to any action."], "words": [{ "text": "lead to", "zh": "导致" }], "grammar": { "zh": "led 为 lead 的过去式。" }, "difficulty": 3 },
+    { "id": "m2-s4", "en": "If it's later than week six, milestone two is at risk.", "zh": "如果晚于第六周，里程碑二就有风险。", "chunks": ["If it's later than week six,", "milestone two is at risk."], "words": [{ "text": "at risk", "zh": "处于风险中" }], "grammar": { "zh": "第一条件句。" }, "difficulty": 3 },
+    { "id": "m2-s5", "en": "I'll ask Michael to escalate it with their account manager.", "zh": "我请 Michael 找他们的客户经理升级。", "chunks": ["I'll ask Michael", "to escalate it", "with their account manager."], "words": [{ "text": "escalate", "zh": "升级（问题）" }], "grammar": { "zh": "ask sb to do。" }, "difficulty": 3 },
+    { "id": "m2-s6", "en": "It's slower, but it would let us test on time.", "zh": "虽然慢一些，但能让我们按时测试。", "chunks": ["It's slower,", "but it would let us", "test on time."], "words": [{ "text": "on time", "zh": "按时" }], "grammar": { "zh": "would 表示假设结果。" }, "difficulty": 3 }
+  ],
+  "listeningTests": [
+    { "id": "m2-q1", "question": { "en": "What did Alex do yesterday?", "zh": "Alex 昨天做了什么？" }, "options": ["Wrote the API spec", "Set up the EKS staging cluster", "Ordered the circuit", "Reviewed alerts"], "answer": 1, "lineIds": ["m2-l02"] },
+    { "id": "m2-q2", "question": { "en": "What backup did you propose?", "zh": "你提出了什么备选方案？" }, "options": ["Use the internet without encryption", "Start with a site-to-site VPN", "Delay the project", "Use another vendor"], "answer": 1, "lineIds": ["m2-l12"] },
+    { "id": "m2-q3", "question": { "en": "What percentage of alerts never led to action?", "zh": "多少比例的告警从未引发行动？" }, "options": ["About 16%", "About 30%", "About 60%", "About 90%"], "answer": 2, "lineIds": ["m2-l07"] }
+  ],
+  "speakingExercises": [{ "id": "m2-sp1", "type": "role-read", "prompt": { "en": "Read your two lines as yourself, then give your own real update.", "zh": "先读你的两句台词，再给出你自己的真实更新。" }, "hints": ["Yesterday…", "Today…", "Blockers…"] }],
+  "imageRequests": [{ "id": "img-meet-ep02", "courseId": "meeting-ep02-standup", "category": "meetings", "prompt": "Morning stand-up in front of a kanban board, five engineers standing, one on a big screen", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-meet-ep02.webp", "altEn": "Team stand-up at the kanban board", "altZh": "看板前的团队站会" }],
+  "scenes": [{ "id": "scene-m2", "title": { "en": "Stand-up, Tuesday 9:30", "zh": "站会，周二 9:30" }, "description": { "en": "Week two of Skyline.", "zh": "Skyline 第二周。" }, "imageId": "img-meet-ep02" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

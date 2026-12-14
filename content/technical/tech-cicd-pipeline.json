@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-cicd-pipeline",
+  "version": 1,
+  "title": { "en": "CI/CD with GitHub Actions and GitOps", "zh": "基于 GitHub Actions 与 GitOps 的 CI/CD" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 3,
+  "tags": ["ci-cd", "github-actions", "devops", "kubernetes", "gitops"],
+  "targetRoles": ["devops-engineer", "sre", "backend-engineer"],
+  "location": "devops-center",
+  "sentences": [
+    { "id": "ci-s1", "en": "Every pull request triggers the pipeline to lint, test and scan the code.", "zh": "每个 PR 都会触发流水线进行代码检查、测试和扫描。", "chunks": ["Every pull request triggers the pipeline", "to lint, test and scan the code."], "words": [{ "text": "trigger", "zh": "触发" }], "grammar": { "zh": "trigger sth to do。" }, "sceneNodeId": "pr", "imageId": "img-tech-cicd", "difficulty": 3 },
+    { "id": "ci-s2", "en": "We build the image once and promote the same artifact through every environment.", "zh": "镜像只构建一次，同一个制品依次晋级到每个环境。", "chunks": ["We build the image once", "and promote the same artifact", "through every environment."], "words": [{ "text": "artifact", "zh": "制品" }, { "text": "promote", "zh": "晋级" }], "grammar": { "zh": "once 放在宾语后。" }, "sceneNodeId": "build", "difficulty": 3 },
+    { "id": "ci-s3", "en": "Images are tagged with the commit SHA, so we always know exactly what is running.", "zh": "镜像用提交 SHA 打标签，所以我们总能准确知道运行的是什么。", "chunks": ["Images are tagged with the commit SHA,", "so we always know", "exactly what is running."], "words": [{ "text": "tag", "zh": "打标签" }], "grammar": { "zh": "被动语态 + so 结果。" }, "sceneNodeId": "registry", "difficulty": 3 },
+    { "id": "ci-s4", "en": "The pipeline authenticates to AWS with OIDC, so there are no long-lived keys in GitHub.", "zh": "流水线通过 OIDC 认证到 AWS，所以 GitHub 里没有长期密钥。", "chunks": ["The pipeline authenticates to AWS", "with OIDC,", "so there are no long-lived keys", "in GitHub."], "words": [{ "text": "long-lived", "zh": "长期有效的" }], "grammar": { "zh": "authenticate to 向……认证。" }, "sceneNodeId": "actions", "difficulty": 4 },
+    { "id": "ci-s5", "en": "Instead of pushing to the cluster, the pipeline commits the new tag to the GitOps repository.", "zh": "流水线不直接推送到集群，而是把新标签提交到 GitOps 仓库。", "chunks": ["Instead of pushing to the cluster,", "the pipeline commits the new tag", "to the GitOps repository."], "words": [{ "text": "instead of + V-ing", "zh": "而不是……" }], "grammar": { "zh": "instead of 后接动名词。" }, "sceneNodeId": "gitops", "difficulty": 4 },
+    { "id": "ci-s6", "en": "Argo CD notices the change and syncs the cluster to match the repository.", "zh": "Argo CD 发现变化，把集群同步成与仓库一致。", "chunks": ["Argo CD notices the change", "and syncs the cluster", "to match the repository."], "words": [{ "text": "sync", "zh": "同步" }], "grammar": { "zh": "to do 表目的。" }, "sceneNodeId": "argo", "difficulty": 3 },
+    { "id": "ci-s7", "en": "If the error rate rises during the canary, the rollout is rolled back automatically.", "zh": "如果金丝雀期间错误率上升，发布会自动回滚。", "chunks": ["If the error rate rises", "during the canary,", "the rollout is rolled back automatically."], "words": [{ "text": "roll back", "zh": "回滚" }], "grammar": { "zh": "被动语态 is rolled back。" }, "sceneNodeId": "prod", "difficulty": 3 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "dev", "label": { "en": "Developer", "zh": "开发者" }, "shape": "sphere", "color": "#94a3b8", "position": [-15, 1, 0], "size": [1.6, 1.6, 1.6], "layer": "source", "description": { "en": "Pushes a branch and opens a pull request.", "zh": "推送分支并创建 PR。" }, "narration": "A developer pushes a branch and opens a pull request." },
+      { "id": "pr", "label": { "en": "Pull request", "zh": "Pull Request" }, "shape": "box", "color": "#64748b", "position": [-11, 0, 0], "size": [2, 1.6, 2], "layer": "source", "description": { "en": "Code review plus required checks.", "zh": "代码评审与必需检查。" }, "narration": "Every pull request triggers the pipeline to lint, test and scan the code." },
+      { "id": "actions", "label": { "en": "GitHub Actions", "zh": "GitHub Actions" }, "shape": "torus", "color": "#2563eb", "position": [-7, 1, 0], "size": [2.2, 2.2, 1.2], "layer": "ci", "description": { "en": "Workflow runner; authenticates to AWS via OIDC.", "zh": "工作流执行器；通过 OIDC 认证 AWS。" }, "narration": "GitHub Actions runs the workflow and authenticates to AWS with OIDC, so there are no long-lived keys." },
+      { "id": "build", "label": { "en": "Build & test", "zh": "构建与测试" }, "shape": "box", "color": "#3b82f6", "position": [-3, 0, 0], "size": [2, 2, 2], "layer": "ci", "description": { "en": "Unit tests, SAST, container build, SBOM.", "zh": "单元测试、SAST、镜像构建、SBOM。" }, "narration": "We build the image once and promote the same artifact through every environment." },
+      { "id": "registry", "label": { "en": "Container registry", "zh": "镜像仓库" }, "shape": "cylinder", "color": "#f59e0b", "position": [1, 0, -3], "size": [2, 2, 2], "layer": "ci", "description": { "en": "ECR stores images tagged by commit SHA.", "zh": "ECR 存储以 SHA 为标签的镜像。" }, "narration": "Images are tagged with the commit SHA and pushed to the registry." },
+      { "id": "gitops", "label": { "en": "GitOps repo", "zh": "GitOps 仓库" }, "shape": "box", "color": "#10b981", "position": [3, 0, 3], "size": [2, 1.6, 2], "layer": "cd", "description": { "en": "Declares which version runs in which environment.", "zh": "声明各环境运行哪个版本。" }, "narration": "Instead of pushing to the cluster, the pipeline commits the new tag to the GitOps repository." },
+      { "id": "argo", "label": { "en": "Argo CD", "zh": "Argo CD" }, "shape": "octahedron", "color": "#f97316", "position": [7, 1.5, 0], "size": [2, 2, 2], "layer": "cd", "description": { "en": "Pulls desired state from Git and syncs the cluster.", "zh": "从 Git 拉取期望状态并同步集群。" }, "narration": "Argo CD notices the change and syncs the cluster to match the repository." },
+      { "id": "staging", "label": { "en": "Staging", "zh": "预发布" }, "shape": "plane", "color": "#22d3ee", "position": [12, 0, -3], "size": [4, 0.2, 3], "layer": "runtime", "description": { "en": "Automatic deploy and smoke tests.", "zh": "自动部署与冒烟测试。" }, "narration": "Staging gets every change automatically and runs smoke tests." },
+      { "id": "prod", "label": { "en": "Production (canary)", "zh": "生产（金丝雀）" }, "shape": "plane", "color": "#ef4444", "position": [12, 0, 3], "size": [4, 0.2, 3], "layer": "runtime", "description": { "en": "Promotion by approved PR; canary analysis with auto rollback.", "zh": "经审批 PR 晋级；金丝雀分析与自动回滚。" }, "narration": "Production is promoted by an approved pull request. If the error rate rises during the canary, the rollout is rolled back automatically." }
+    ],
+    "edges": [
+      { "id": "c1", "from": "dev", "to": "pr", "style": "flow" },
+      { "id": "c2", "from": "pr", "to": "actions", "label": "trigger", "style": "flow" },
+      { "id": "c3", "from": "actions", "to": "build", "style": "flow" },
+      { "id": "c4", "from": "build", "to": "registry", "label": "push image", "style": "flow" },
+      { "id": "c5", "from": "build", "to": "gitops", "label": "commit tag", "style": "flow" },
+      { "id": "c6", "from": "gitops", "to": "argo", "label": "watch", "style": "dashed" },
+      { "id": "c7", "from": "argo", "to": "staging", "label": "sync", "style": "flow" },
+      { "id": "c8", "from": "argo", "to": "prod", "label": "sync", "style": "flow" },
+      { "id": "c9", "from": "registry", "to": "staging", "label": "pull", "style": "dashed" }
+    ],
+    "animations": [
+      { "id": "ci-flow", "type": "flow", "title": { "en": "From commit to production", "zh": "从提交到生产" }, "path": ["dev", "pr", "actions", "build", "registry", "gitops", "argo", "staging", "prod"], "narration": ["Commit and pull request.", "Checks start.", "The workflow assumes an AWS role with OIDC.", "Build and test once.", "Push the image.", "Commit the new tag.", "Argo CD syncs.", "Staging first.", "Then a canary in production."] },
+      { "id": "ci-fail", "type": "failure", "title": { "en": "Canary failure and rollback", "zh": "金丝雀失败与回滚" }, "path": ["prod"], "narration": ["Error rate on the canary exceeds the threshold, so the rollout is aborted and traffic returns to the stable version."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [{ "id": "ci-q1", "question": { "en": "How does the pipeline authenticate to AWS?", "zh": "流水线如何认证到 AWS？" }, "options": ["Static access keys", "OIDC role assumption", "Username and password", "SSH keys"], "answer": 1 }],
+  "speakingExercises": [{ "id": "ci-sp1", "type": "explain-diagram", "prompt": { "en": "Describe your ideal CI/CD pipeline from commit to production.", "zh": "描述从提交到生产的理想 CI/CD 流水线。" }, "hints": ["trigger", "build once", "tag by SHA", "GitOps", "canary", "roll back"] }],
+  "imageRequests": [{ "id": "img-tech-cicd", "courseId": "tech-cicd-pipeline", "category": "devops", "prompt": "Pipeline diagram from pull request through build, registry, GitOps repository and Argo CD to staging and production canary", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/devops/img-tech-cicd.webp", "altEn": "CI/CD pipeline with GitOps", "altZh": "基于 GitOps 的 CI/CD 流水线" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

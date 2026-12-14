@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-pipeline-failure",
+  "version": 1,
+  "title": { "en": "CI/CD Pipeline Failure on Release Day", "zh": "发布日 CI/CD 流水线失败" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 3,
+  "tags": ["ci-cd", "github-actions", "devops", "troubleshooting"],
+  "targetRoles": ["devops-engineer", "sre", "backend-engineer"],
+  "location": "devops-center",
+  "characters": ["alex", "michael"],
+  "scenes": [{ "id": "scene-pipe", "title": { "en": "Release morning, pipeline is red", "zh": "发布日早上，流水线变红" }, "description": { "en": "The release pipeline fails at the deploy step. Michael asks about the impact on the schedule.", "zh": "发布流水线在部署步骤失败，Michael 询问对计划的影响。" }, "imageId": "img-wp-pipeline", "roles": [{ "characterId": "michael", "responsibility": "Project manager" }] }],
+  "sentences": [
+    { "id": "pf-s1", "en": "The pipeline failed at the deploy stage with a permission error.", "zh": "流水线在部署阶段因权限错误失败了。", "chunks": ["The pipeline failed", "at the deploy stage", "with a permission error."], "words": [{ "text": "stage", "zh": "阶段" }], "grammar": { "en": "'fail at + stage' / 'fail with + error'.", "zh": "fail at 阶段 / fail with 错误。" }, "pattern": "___ failed at ___ with ___.", "alternatives": ["The deploy step is red because of a permissions issue."], "dialogueId": "dlg-pipe-main", "imageId": "img-wp-pipeline", "difficulty": 3 },
+    { "id": "pf-s2", "en": "It looks like the OIDC role's trust policy doesn't include the new branch name.", "zh": "看起来 OIDC 角色的信任策略不包含新的分支名。", "chunks": ["It looks like", "the OIDC role's trust policy", "doesn't include the new branch name."], "words": [{ "text": "trust policy", "zh": "信任策略" }, { "text": "It looks like…", "zh": "看起来……（推测）" }], "grammar": { "en": "'It looks like + clause' softens a hypothesis.", "zh": "It looks like 引出推测，语气缓和。" }, "pattern": "It looks like ___.", "alternatives": ["My guess is the trust policy is too strict."], "dialogueId": "dlg-pipe-main", "difficulty": 4 },
+    { "id": "pf-s3", "en": "Nothing has been deployed, so production is not affected.", "zh": "还没有部署任何东西，所以生产环境不受影响。", "chunks": ["Nothing has been deployed,", "so production", "is not affected."], "words": [{ "text": "affected", "zh": "受影响的" }], "grammar": { "en": "Present perfect passive: has been deployed.", "zh": "现在完成时被动语态。" }, "pattern": "___, so ___ is not affected.", "alternatives": ["There's no customer impact."], "dialogueId": "dlg-pipe-main", "difficulty": 3 },
+    { "id": "pf-s4", "en": "I expect to have a fix within an hour, and I'll update you either way.", "zh": "我预计一小时内修复，无论结果如何都会告诉你。", "chunks": ["I expect to have a fix", "within an hour,", "and I'll update you either way."], "words": [{ "text": "either way", "zh": "无论哪种情况" }], "grammar": { "en": "'within + time' = before the end of that period.", "zh": "within + 时间 = 在…之内。" }, "pattern": "I expect to ___ within ___, and I'll update you ___.", "alternatives": ["I'll give you an update by 11."], "dialogueId": "dlg-pipe-main", "difficulty": 3 },
+    { "id": "pf-s5", "en": "The release might slip by a couple of hours, but we can still ship today.", "zh": "发布可能推迟几个小时，但今天仍能发布。", "chunks": ["The release might slip", "by a couple of hours,", "but we can still ship today."], "words": [{ "text": "slip", "zh": "（进度）推迟" }, { "text": "ship", "zh": "发布、交付" }], "grammar": { "en": "'slip by + amount'.", "zh": "slip by + 时间量。" }, "pattern": "___ might slip by ___, but ___.", "alternatives": ["We may be a little late, but today is still realistic."], "dialogueId": "dlg-pipe-main", "difficulty": 3 },
+    { "id": "pf-s6", "en": "I've re-run the job and it passed, so it was the trust policy.", "zh": "我重跑了任务，通过了，所以就是信任策略的问题。", "chunks": ["I've re-run the job", "and it passed,", "so it was the trust policy."], "words": [{ "text": "re-run", "zh": "重新运行" }], "grammar": { "en": "Present perfect for a recent action with a current result.", "zh": "现在完成时表示刚完成、有当前结果。" }, "pattern": "I've ___ and it ___, so ___.", "alternatives": ["Confirmed: the fix worked."], "dialogueId": "dlg-pipe-main", "difficulty": 3 },
+    { "id": "pf-s7", "en": "To prevent this next time, we'll add a check for the trust policy to the release checklist.", "zh": "为了下次避免，我们会在发布清单中加入信任策略检查。", "chunks": ["To prevent this next time,", "we'll add a check", "for the trust policy", "to the release checklist."], "words": [{ "text": "checklist", "zh": "检查清单" }], "grammar": { "en": "Infinitive of purpose at the start: 'To prevent this…'.", "zh": "句首不定式表目的。" }, "pattern": "To prevent this, we'll ___.", "alternatives": ["As a follow-up, we'll automate this check."], "difficulty": 3 }
+  ],
+  "dialogues": [
+    { "id": "dlg-pipe-main", "title": { "en": "Explaining the failure to the PM", "zh": "向 PM 解释失败" }, "difficulty": 3, "sceneId": "scene-pipe", "lines": [
+      { "id": "pf-l1", "speaker": "michael", "en": "I saw the release pipeline is red. What's going on?", "zh": "我看到发布流水线红了，怎么回事？" },
+      { "id": "pf-l2", "speaker": "you", "en": "The pipeline failed at the deploy stage with a permission error. It looks like the OIDC role's trust policy doesn't include the new branch name.", "zh": "流水线在部署阶段因权限错误失败。看起来 OIDC 角色的信任策略不包含新分支名。" },
+      { "id": "pf-l3", "speaker": "michael", "en": "Is production affected?", "zh": "生产受影响了吗？" },
+      { "id": "pf-l4", "speaker": "you", "en": "No. Nothing has been deployed, so production is not affected.", "zh": "没有。还没部署任何东西，生产不受影响。" },
+      { "id": "pf-l5", "speaker": "michael", "en": "Okay, good. What about the timeline? We promised the customer today.", "zh": "好。时间呢？我们答应客户今天发布。" },
+      { "id": "pf-l6", "speaker": "you", "en": "The release might slip by a couple of hours, but we can still ship today. I expect to have a fix within an hour, and I'll update you either way.", "zh": "可能推迟几个小时，但今天仍能发布。预计一小时内修复，无论如何都会通知你。" },
+      { "id": "pf-l7", "speaker": "alex", "en": "I can approve the IAM change as soon as you open the PR.", "zh": "你提 PR 我马上批 IAM 变更。" },
+      { "id": "pf-l8", "speaker": "you", "en": "Thanks. Update: I've re-run the job and it passed, so it was the trust policy. To prevent this next time, we'll add a check to the release checklist.", "zh": "谢谢。更新：重跑通过了，确实是信任策略。为避免再发，我们会加入发布清单检查。" }
+    ] },
+    { "id": "dlg-pipe-l2", "title": { "en": "Simple version", "zh": "简单版" }, "difficulty": 2, "sceneId": "scene-pipe", "lines": [
+      { "id": "pf-e1", "speaker": "michael", "en": "Is there a problem with the release?", "zh": "发布有问题吗？" },
+      { "id": "pf-e2", "speaker": "you", "en": "Yes, the pipeline failed. It's a permission problem.", "zh": "是的，流水线失败了，是权限问题。" },
+      { "id": "pf-e3", "speaker": "michael", "en": "Can we release today?", "zh": "今天能发布吗？" },
+      { "id": "pf-e4", "speaker": "you", "en": "Yes, maybe two hours late. I will tell you when it's fixed.", "zh": "可以，可能晚两个小时。修好我告诉你。" }
+    ] }
+  ],
+  "commonMistakes": [{ "wrong": "The pipeline was failed.", "right": "The pipeline failed.", "note": "'fail' is intransitive here; no passive." }],
+  "collocations": [
+    { "id": "col-pf-1", "phrase": "re-run a job", "zh": "重跑任务", "example": "I re-ran the job after the fix.", "context": "technical" },
+    { "id": "col-pf-2", "phrase": "slip by", "zh": "推迟（多少）", "example": "The release slipped by a day.", "context": "workplace" },
+    { "id": "col-pf-3", "phrase": "update someone either way", "zh": "无论结果都通知某人", "example": "I'll update you either way.", "context": "workplace" }
+  ],
+  "listeningTests": [
+    { "id": "pf-q1", "question": { "en": "What caused the failure?", "zh": "失败原因是什么？" }, "options": ["A failing unit test", "The OIDC trust policy did not include the new branch", "The runner was offline", "A merge conflict"], "answer": 1, "lineIds": ["pf-l2"] },
+    { "id": "pf-q2", "question": { "en": "Will the release happen today?", "zh": "今天会发布吗？" }, "options": ["No, next week", "Yes, possibly a couple of hours late", "Only to staging", "Not decided"], "answer": 1, "lineIds": ["pf-l6"] }
+  ],
+  "speakingExercises": [{ "id": "pf-sp1", "type": "report", "prompt": { "en": "Report a failed pipeline to a non-technical manager: cause, impact, ETA.", "zh": "向非技术经理汇报流水线失败：原因、影响、预计时间。" }, "hints": ["The pipeline failed because…", "There's no impact on…", "I expect…"] }],
+  "roleplayTasks": [],
+  "imageRequests": [{ "id": "img-wp-pipeline", "courseId": "wp-pipeline-failure", "category": "devops", "prompt": "CI dashboard with a red failed deploy stage and an engineer explaining to a project manager", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/devops/img-wp-pipeline.webp", "characterIds": ["michael"], "altEn": "Failed deploy stage in a CI pipeline", "altZh": "CI 流水线部署阶段失败" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

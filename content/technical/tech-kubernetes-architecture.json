@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-kubernetes-architecture",
+  "version": 1,
+  "title": { "en": "Kubernetes Architecture: Control Plane to Pod", "zh": "Kubernetes 架构：从控制面到 Pod" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 3,
+  "tags": ["kubernetes", "containers", "devops"],
+  "targetRoles": ["devops-engineer", "sre", "cloud-engineer"],
+  "location": "devops-center",
+  "sentences": [
+    { "id": "k8a-s1", "en": "The API server is the front door of the cluster; every component talks to it.", "zh": "API Server 是集群的前门，所有组件都与它通信。", "chunks": ["The API server", "is the front door of the cluster;", "every component talks to it."], "words": [{ "text": "front door", "zh": "入口（比喻）" }], "grammar": { "zh": "分号连接两个相关句子。" }, "sceneNodeId": "api", "imageId": "img-tech-k8s", "difficulty": 3 },
+    { "id": "k8a-s2", "en": "etcd stores the desired state of every object in the cluster.", "zh": "etcd 存储集群中每个对象的期望状态。", "chunks": ["etcd stores", "the desired state", "of every object in the cluster."], "words": [{ "text": "desired state", "zh": "期望状态" }], "grammar": { "zh": "every + 单数名词。" }, "sceneNodeId": "etcd", "difficulty": 3 },
+    { "id": "k8a-s3", "en": "The scheduler decides which node each new Pod should run on.", "zh": "调度器决定每个新 Pod 应该运行在哪个节点上。", "chunks": ["The scheduler decides", "which node each new Pod", "should run on."], "words": [{ "text": "decide which…", "zh": "决定哪一个……" }], "grammar": { "zh": "which 引导宾语从句，介词 on 放句末。" }, "sceneNodeId": "sched", "difficulty": 3 },
+    { "id": "k8a-s4", "en": "Controllers keep comparing the actual state with the desired state and fix any difference.", "zh": "控制器持续比较实际状态和期望状态，并修正差异。", "chunks": ["Controllers keep comparing", "the actual state with the desired state", "and fix any difference."], "words": [{ "text": "keep + V-ing", "zh": "持续做" }], "grammar": { "zh": "keep doing 表示持续。" }, "sceneNodeId": "cm", "difficulty": 3 },
+    { "id": "k8a-s5", "en": "On each worker node, the kubelet starts containers and reports their health.", "zh": "在每个工作节点上，kubelet 启动容器并上报健康状态。", "chunks": ["On each worker node,", "the kubelet starts containers", "and reports their health."], "words": [{ "text": "worker node", "zh": "工作节点" }], "grammar": { "zh": "each + 单数名词。" }, "sceneNodeId": "kubelet1", "difficulty": 3 },
+    { "id": "k8a-s6", "en": "A Service gives a group of Pods one stable address and load-balances between them.", "zh": "Service 为一组 Pod 提供一个稳定地址，并在它们之间负载均衡。", "chunks": ["A Service gives a group of Pods", "one stable address", "and load-balances between them."], "words": [{ "text": "load-balance", "zh": "负载均衡" }], "grammar": { "zh": "give sb sth 双宾语。" }, "sceneNodeId": "svc", "difficulty": 3 },
+    { "id": "k8a-s7", "en": "The Ingress controller routes external HTTP requests to the right Service by host and path.", "zh": "Ingress 控制器根据主机名和路径，把外部 HTTP 请求路由到正确的 Service。", "chunks": ["The Ingress controller routes", "external HTTP requests", "to the right Service", "by host and path."], "words": [{ "text": "route", "zh": "路由（动词）" }], "grammar": { "zh": "by 表示依据。" }, "sceneNodeId": "ing", "difficulty": 3 },
+    { "id": "k8a-s8", "en": "If a node fails, the controllers recreate its Pods on healthy nodes.", "zh": "如果节点故障，控制器会在健康节点上重建其 Pod。", "chunks": ["If a node fails,", "the controllers recreate its Pods", "on healthy nodes."], "words": [{ "text": "recreate", "zh": "重建" }], "grammar": { "zh": "第一条件句：if + 现在时，主句一般现在时。" }, "sceneNodeId": "node2", "difficulty": 3 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "user", "label": { "en": "User / kubectl", "zh": "用户 / kubectl" }, "shape": "sphere", "color": "#94a3b8", "position": [-14, 1, 0], "size": [1.6, 1.6, 1.6], "layer": "client", "description": { "en": "Engineer using kubectl or a CI pipeline.", "zh": "使用 kubectl 或 CI 的工程师。" }, "narration": "An engineer or a pipeline sends a manifest with kubectl apply." },
+      { "id": "api", "label": { "en": "API server", "zh": "API 服务器" }, "shape": "box", "color": "#3b82f6", "position": [-7, 0, 0], "size": [2.4, 3, 2.4], "layer": "control-plane", "description": { "en": "kube-apiserver: authenticates, authorises, validates and persists every request.", "zh": "认证、授权、校验并持久化每个请求。" }, "narration": "The API server is the front door of the cluster; every component talks to it." },
+      { "id": "etcd", "label": { "en": "etcd", "zh": "etcd" }, "shape": "cylinder", "color": "#1d4ed8", "position": [-7, 0, -5], "size": [2, 2.2, 2], "layer": "control-plane", "description": { "en": "Consistent key-value store holding cluster state.", "zh": "保存集群状态的一致性键值存储。" }, "narration": "etcd stores the desired state of every object in the cluster." },
+      { "id": "sched", "label": { "en": "Scheduler", "zh": "调度器" }, "shape": "octahedron", "color": "#60a5fa", "position": [-3, 2, -4], "size": [1.8, 1.8, 1.8], "layer": "control-plane", "description": { "en": "Assigns Pods to nodes based on resources, affinity and taints.", "zh": "根据资源、亲和性和污点把 Pod 分配到节点。" }, "narration": "The scheduler decides which node each new Pod should run on." },
+      { "id": "cm", "label": { "en": "Controller manager", "zh": "控制器管理器" }, "shape": "torus", "color": "#2563eb", "position": [-3, 1, 4], "size": [2, 2, 1.2], "layer": "control-plane", "description": { "en": "Runs reconcile loops: Deployment, ReplicaSet, Node controllers and more.", "zh": "运行调和循环：Deployment、ReplicaSet、Node 等控制器。" }, "narration": "Controllers keep comparing the actual state with the desired state and fix any difference." },
+      { "id": "node1", "label": { "en": "Worker node 1", "zh": "工作节点 1" }, "shape": "plane", "color": "#10b981", "position": [4, 0, -3], "size": [5, 0.2, 4], "layer": "data-plane", "description": { "en": "A VM running kubelet, a container runtime and kube-proxy.", "zh": "运行 kubelet、容器运行时与 kube-proxy 的虚拟机。" } },
+      { "id": "kubelet1", "label": { "en": "kubelet", "zh": "kubelet" }, "shape": "box", "color": "#059669", "position": [2.5, 0, -3], "size": [1.2, 1.2, 1.2], "layer": "data-plane", "description": { "en": "Node agent that starts containers via the CRI and reports status.", "zh": "节点代理，通过 CRI 启动容器并上报状态。" }, "narration": "On each worker node, the kubelet starts containers and reports their health." },
+      { "id": "pod1", "label": { "en": "Pod", "zh": "Pod" }, "shape": "sphere", "color": "#34d399", "position": [5, 0.8, -3], "size": [1.4, 1.4, 1.4], "layer": "data-plane", "description": { "en": "Smallest deployable unit: one or more containers sharing network and storage.", "zh": "最小部署单元：共享网络与存储的一个或多个容器。" }, "narration": "A Pod is the smallest unit Kubernetes runs: one or more containers that share an IP address." },
+      { "id": "node2", "label": { "en": "Worker node 2", "zh": "工作节点 2" }, "shape": "plane", "color": "#10b981", "position": [4, 0, 3], "size": [5, 0.2, 4], "layer": "data-plane", "description": { "en": "Second node for redundancy.", "zh": "用于冗余的第二个节点。" }, "narration": "If a node fails, the controllers recreate its Pods on healthy nodes." },
+      { "id": "pod2", "label": { "en": "Pod", "zh": "Pod" }, "shape": "sphere", "color": "#34d399", "position": [5, 0.8, 3], "size": [1.4, 1.4, 1.4], "layer": "data-plane", "description": { "en": "Replica of the same app on another node.", "zh": "同一应用在另一节点上的副本。" } },
+      { "id": "svc", "label": { "en": "Service", "zh": "Service" }, "shape": "cone", "color": "#a855f7", "position": [10, 0, 0], "size": [2, 2.4, 2], "layer": "networking", "description": { "en": "Stable virtual IP and DNS name for a set of Pods selected by labels.", "zh": "为按标签选择的一组 Pod 提供稳定虚拟 IP 与 DNS。" }, "narration": "A Service gives a group of Pods one stable address and load-balances between them." },
+      { "id": "ing", "label": { "en": "Ingress", "zh": "Ingress" }, "shape": "capsule", "color": "#c084fc", "position": [14, 0, 0], "size": [1.8, 2.4, 1.8], "layer": "networking", "description": { "en": "L7 routing by host and path with TLS termination, implemented by an ingress controller.", "zh": "按主机名与路径做 L7 路由并终结 TLS，由 Ingress 控制器实现。" }, "narration": "The Ingress controller routes external HTTP requests to the right Service by host and path." }
+    ],
+    "edges": [
+      { "id": "k1", "from": "user", "to": "api", "label": "kubectl apply", "style": "flow" },
+      { "id": "k2", "from": "api", "to": "etcd", "label": "persist", "style": "solid" },
+      { "id": "k3", "from": "sched", "to": "api", "label": "watch/bind", "style": "dashed" },
+      { "id": "k4", "from": "cm", "to": "api", "label": "reconcile", "style": "dashed" },
+      { "id": "k5", "from": "kubelet1", "to": "api", "label": "status", "style": "dashed" },
+      { "id": "k6", "from": "kubelet1", "to": "pod1", "style": "solid" },
+      { "id": "k7", "from": "svc", "to": "pod1", "style": "flow", "color": "#c084fc" },
+      { "id": "k8", "from": "svc", "to": "pod2", "style": "flow", "color": "#c084fc" },
+      { "id": "k9", "from": "ing", "to": "svc", "style": "flow", "color": "#c084fc" }
+    ],
+    "animations": [
+      { "id": "k8a-deploy", "type": "flow", "title": { "en": "What happens on kubectl apply", "zh": "kubectl apply 时发生了什么" }, "path": ["user", "api", "etcd", "cm", "sched", "kubelet1", "pod1"], "narration": ["kubectl sends the Deployment.", "The API server checks and accepts it.", "It's stored in etcd.", "The controller creates a ReplicaSet and Pods.", "The scheduler picks a node.", "The kubelet starts the containers.", "The Pod is running."] },
+      { "id": "k8a-request", "type": "flow", "title": { "en": "An HTTP request reaching a Pod", "zh": "HTTP 请求到达 Pod" }, "path": ["ing", "svc", "pod2"], "narration": ["The request hits the Ingress controller.", "It's routed to the Service.", "The Service forwards it to a ready Pod."] },
+      { "id": "k8a-node-fail", "type": "failure", "title": { "en": "Node failure", "zh": "节点故障" }, "path": ["node1"], "narration": ["Worker node 1 stops responding. After the timeout, its Pods are marked for deletion and the ReplicaSet controller creates replacements on node 2."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [
+    { "id": "k8a-q1", "question": { "en": "Which component decides where a Pod runs?", "zh": "哪个组件决定 Pod 运行在哪里？" }, "options": ["kubelet", "Scheduler", "etcd", "Service"], "answer": 1 },
+    { "id": "k8a-q2", "question": { "en": "Where is the desired state stored?", "zh": "期望状态存储在哪里？" }, "options": ["etcd", "kubelet", "Ingress", "Container registry"], "answer": 0 }
+  ],
+  "speakingExercises": [
+    { "id": "k8a-sp1", "type": "explain-diagram", "prompt": { "en": "Explain the Kubernetes control plane to a new team member.", "zh": "向新成员讲解 Kubernetes 控制面。" }, "hints": ["API server", "etcd", "scheduler", "controllers", "kubelet"], "modelAnswer": "The control plane has four main parts. The API server is the front door — everything goes through it. etcd stores the desired state. The scheduler decides which node a new Pod runs on, and the controllers keep comparing actual and desired state and fix differences. On every worker node, the kubelet starts the containers and reports back.", "timeLimitSec": 90 }
+  ],
+  "imageRequests": [
+    { "id": "img-tech-k8s", "courseId": "tech-kubernetes-architecture", "category": "kubernetes", "prompt": "Clean diagram of a Kubernetes cluster: control plane (API server, etcd, scheduler, controller manager) and two worker nodes with Pods, Service and Ingress", "style": "isometric-diagram", "aspectRatio": "16:9", "path": "assets/images/kubernetes/img-tech-k8s.webp", "altEn": "Kubernetes cluster architecture", "altZh": "Kubernetes 集群架构" }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

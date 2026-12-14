@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-incident-comms",
+  "version": 1,
+  "title": {
+    "en": "Incident Communication Shadowing",
+    "zh": "故障沟通跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Communicate calmly and clearly during incidents.",
+    "zh": "10 个地道句子，用于跟读与复述。故障中冷静清晰地沟通。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 3,
+  "tags": [
+    "shadowing",
+    "incident",
+    "sre"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Communicate calmly and clearly during incidents.",
+      "zh": "故障中冷静清晰地沟通。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-incident-comms-s1",
+      "en": "We're seeing elevated error rates on the checkout service.",
+      "zh": "我们看到结算服务错误率升高。",
+      "chunks": [
+        "We're seeing elevated error rates on the checkout service."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s2",
+      "en": "I'm declaring this a Sev-2 incident.",
+      "zh": "我宣布这是一个二级故障。",
+      "chunks": [
+        "I'm declaring this a Sev-2 incident."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s3",
+      "en": "I'll be the incident commander for now.",
+      "zh": "目前由我担任故障指挥。",
+      "chunks": [
+        "I'll be the incident commander for now."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s4",
+      "en": "The impact is limited to users in the Tokyo region.",
+      "zh": "影响仅限东京区域的用户。",
+      "chunks": [
+        "The impact is limited to users in the Tokyo region."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s5",
+      "en": "Our current theory is that the latest deployment caused it.",
+      "zh": "我们目前的推测是最新一次部署导致的。",
+      "chunks": [
+        "Our current theory is that the latest deployment caused it."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s6",
+      "en": "We're rolling back the release as a first step.",
+      "zh": "第一步我们正在回滚版本。",
+      "chunks": [
+        "We're rolling back the release as a first step."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s7",
+      "en": "Error rates are going down, but we're still monitoring.",
+      "zh": "错误率在下降，但我们仍在监控。",
+      "chunks": [
+        "Error rates are going down,",
+        "but we're still monitoring."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s8",
+      "en": "The next update will be in fifteen minutes.",
+      "zh": "下次更新在十五分钟后。",
+      "chunks": [
+        "The next update will be in fifteen minutes."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s9",
+      "en": "The service has been stable for thirty minutes, so we're resolving the incident.",
+      "zh": "服务已稳定三十分钟，我们将关闭故障。",
+      "chunks": [
+        "The service has been stable for thirty minutes,",
+        "so we're resolving the incident."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    },
+    {
+      "id": "sh-incident-comms-s10",
+      "en": "We'll share the postmortem by the end of the week.",
+      "zh": "我们会在本周内分享复盘报告。",
+      "chunks": [
+        "We'll share the postmortem by the end of the week."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "incident",
+        "sre"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-incident-comms-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-incident-comms-s1",
+        "sh-incident-comms-s2",
+        "sh-incident-comms-s3",
+        "sh-incident-comms-s4",
+        "sh-incident-comms-s5",
+        "sh-incident-comms-s6",
+        "sh-incident-comms-s7",
+        "sh-incident-comms-s8",
+        "sh-incident-comms-s9",
+        "sh-incident-comms-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-incident-comms-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-incident-comms-s1",
+        "sh-incident-comms-s2",
+        "sh-incident-comms-s3",
+        "sh-incident-comms-s4",
+        "sh-incident-comms-s5",
+        "sh-incident-comms-s6",
+        "sh-incident-comms-s7",
+        "sh-incident-comms-s8",
+        "sh-incident-comms-s9",
+        "sh-incident-comms-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-incident-comms-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "We're seeing elevated error rates on the checkout service.",
+        "We're rolling back the release as a first step."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

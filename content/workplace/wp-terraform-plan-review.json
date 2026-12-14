@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-terraform-plan-review",
+  "version": 1,
+  "title": { "en": "Terraform Plan Review: Spotting a Risky Replacement", "zh": "Terraform Plan 评审：发现高风险替换" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 3,
+  "tags": ["terraform", "iac", "devops", "review"],
+  "targetRoles": ["devops-engineer", "cloud-engineer", "infrastructure-engineer"],
+  "location": "devops-center",
+  "characters": ["alex", "david"],
+  "scenes": [{ "id": "scene-tf", "title": { "en": "Reviewing a plan in a pull request", "zh": "在 PR 中评审 plan" }, "description": { "en": "Alex's PR changes the RDS subnet group. The plan says the database will be replaced.", "zh": "Alex 的 PR 修改了 RDS 子网组，plan 显示数据库将被替换。" }, "imageId": "img-wp-terraform", "roles": [{ "characterId": "alex", "responsibility": "Author" }, { "characterId": "david", "responsibility": "Architect reviewer" }] }],
+  "sentences": [
+    { "id": "tf-s1", "en": "The plan shows one resource to destroy and one to add — that's the database.", "zh": "plan 显示要删除一个、新增一个资源——就是数据库。", "chunks": ["The plan shows", "one resource to destroy", "and one to add —", "that's the database."], "words": [{ "text": "destroy", "zh": "销毁" }], "grammar": { "en": "'resource to destroy' — infinitive after a noun shows what will happen.", "zh": "名词后接不定式表示将要发生的动作。" }, "pattern": "The plan shows ___ to ___.", "alternatives": ["Terraform wants to replace the database."], "dialogueId": "dlg-tf-main", "imageId": "img-wp-terraform", "difficulty": 3 },
+    { "id": "tf-s2", "en": "Changing the subnet group forces a replacement, so we would lose the data.", "zh": "修改子网组会强制替换，我们会丢失数据。", "chunks": ["Changing the subnet group", "forces a replacement,", "so we would lose the data."], "words": [{ "text": "force a replacement", "zh": "强制替换" }], "grammar": { "en": "Gerund subject: 'Changing … forces …'.", "zh": "动名词作主语。" }, "pattern": "___ forces a replacement.", "alternatives": ["This attribute can't be updated in place."], "dialogueId": "dlg-tf-main", "difficulty": 3 },
+    { "id": "tf-s3", "en": "Let's add prevent_destroy to the database so this can't happen by accident.", "zh": "给数据库加上 prevent_destroy，避免意外发生。", "chunks": ["Let's add prevent_destroy", "to the database", "so this can't happen by accident."], "words": [{ "text": "by accident", "zh": "意外地" }], "grammar": { "en": "'so (that) + can't' expresses a preventive purpose.", "zh": "so + can't 表示防止。" }, "pattern": "Let's add ___ so ___ can't happen.", "alternatives": ["We should protect it with a lifecycle rule."], "dialogueId": "dlg-tf-main", "difficulty": 3 },
+    { "id": "tf-s4", "en": "Was this drift, or did someone change it in the console?", "zh": "这是漂移，还是有人在控制台改了？", "chunks": ["Was this drift,", "or did someone change it", "in the console?"], "words": [{ "text": "drift", "zh": "配置漂移" }], "grammar": { "en": "Alternative question with 'or'.", "zh": "用 or 的选择疑问句。" }, "pattern": "Was this ___, or did someone ___?", "alternatives": ["Do we know why the state differs from the code?"], "difficulty": 3 },
+    { "id": "tf-s5", "en": "I'll split this into two PRs: one for the network and one for the database.", "zh": "我会把它拆成两个 PR：一个网络，一个数据库。", "chunks": ["I'll split this into two PRs:", "one for the network", "and one for the database."], "words": [{ "text": "split into", "zh": "拆分成" }], "grammar": { "en": "Colon introduces the list of parts.", "zh": "冒号引出组成部分。" }, "pattern": "I'll split ___ into ___.", "alternatives": ["Let's separate the network change from the database change."], "dialogueId": "dlg-tf-main", "difficulty": 2 },
+    { "id": "tf-s6", "en": "Can you run the plan again and paste the output in the PR?", "zh": "能再跑一次 plan，把输出贴到 PR 里吗？", "chunks": ["Can you run the plan again", "and paste the output", "in the PR?"], "words": [{ "text": "paste", "zh": "粘贴" }], "grammar": { "en": "Two verbs joined by 'and' share the same subject.", "zh": "and 连接两个共用主语的动词。" }, "pattern": "Can you ___ and ___?", "alternatives": ["Please attach the updated plan."], "difficulty": 2 },
+    { "id": "tf-s7", "en": "The state is locked — someone else is running an apply right now.", "zh": "state 被锁了——有人正在执行 apply。", "chunks": ["The state is locked —", "someone else is running an apply", "right now."], "words": [{ "text": "locked", "zh": "被锁定" }], "grammar": { "en": "Present continuous for an action in progress.", "zh": "现在进行时表示正在进行。" }, "pattern": "___ is locked — ___ is running ___.", "alternatives": ["I can't apply because of the state lock."], "difficulty": 3 }
+  ],
+  "dialogues": [
+    { "id": "dlg-tf-main", "title": { "en": "The surprising replacement", "zh": "意外的替换" }, "difficulty": 3, "sceneId": "scene-tf", "lines": [
+      { "id": "tf-l1", "speaker": "alex", "en": "Can someone approve my PR? It's just moving the database to the new subnets.", "zh": "谁能批一下我的 PR？只是把数据库移到新子网。" },
+      { "id": "tf-l2", "speaker": "you", "en": "I had a look. The plan shows one resource to destroy and one to add — that's the database.", "zh": "我看了。plan 显示一删一增——就是数据库。" },
+      { "id": "tf-l3", "speaker": "david", "en": "Yes, changing the subnet group forces a replacement, so we would lose the data.", "zh": "对，修改子网组会强制替换，会丢数据。" },
+      { "id": "tf-l4", "speaker": "alex", "en": "Oh no. I only read the code diff, not the plan. Good thing you checked.", "zh": "糟了，我只看了代码 diff，没看 plan。幸好你检查了。" },
+      { "id": "tf-l5", "speaker": "you", "en": "No problem. Let's add prevent_destroy to the database so this can't happen by accident.", "zh": "没事。给数据库加上 prevent_destroy，避免意外。" },
+      { "id": "tf-l6", "speaker": "david", "en": "Agreed. For the move itself, we should create a snapshot and restore into the new subnets during a maintenance window.", "zh": "同意。迁移本身应在维护窗口里做快照并恢复到新子网。" },
+      { "id": "tf-l7", "speaker": "alex", "en": "Makes sense. I'll split this into two PRs: one for the network and one for the database.", "zh": "有道理。我拆成两个 PR：一个网络，一个数据库。" }
+    ] },
+    { "id": "dlg-tf-l2", "title": { "en": "Simple version", "zh": "简单版" }, "difficulty": 2, "sceneId": "scene-tf", "lines": [
+      { "id": "tf-e1", "speaker": "alex", "en": "Please approve my Terraform change.", "zh": "请批准我的 Terraform 变更。" },
+      { "id": "tf-e2", "speaker": "you", "en": "Wait. The plan will delete the database.", "zh": "等等，plan 会删除数据库。" },
+      { "id": "tf-e3", "speaker": "alex", "en": "Really? I didn't see that.", "zh": "真的？我没注意到。" },
+      { "id": "tf-e4", "speaker": "you", "en": "Let's protect the database first and change it later.", "zh": "先保护数据库，之后再改。" }
+    ] }
+  ],
+  "commonMistakes": [{ "wrong": "I reviewed the code so the plan is fine.", "right": "I reviewed the plan output, because that's what will actually change.", "note": "The plan is the real change." }],
+  "collocations": [
+    { "id": "col-tf-1", "phrase": "run a plan", "zh": "执行 plan", "example": "Run a plan before every apply.", "context": "technical" },
+    { "id": "col-tf-2", "phrase": "force a replacement", "zh": "强制替换", "example": "Changing the AMI forces a replacement.", "context": "technical" },
+    { "id": "col-tf-3", "phrase": "maintenance window", "zh": "维护窗口", "example": "We'll do it in Saturday's maintenance window.", "context": "workplace" }
+  ],
+  "listeningTests": [
+    { "id": "tf-q1", "question": { "en": "Why is the change dangerous?", "zh": "这个变更为什么危险？" }, "options": ["It opens a port", "It replaces the database and loses data", "It costs more", "It breaks the pipeline"], "answer": 1, "lineIds": ["tf-l3"] },
+    { "id": "tf-q2", "question": { "en": "What will Alex do next?", "zh": "Alex 接下来会做什么？" }, "options": ["Apply immediately", "Split the change into two PRs", "Delete the database", "Ask security"], "answer": 1, "lineIds": ["tf-l7"] }
+  ],
+  "speakingExercises": [{ "id": "tf-sp1", "type": "summary", "prompt": { "en": "Summarise the review outcome in three sentences for the team channel.", "zh": "用三句话为团队频道总结评审结论。" }, "hints": ["The plan showed…", "We agreed to…", "Next steps:"], "modelAnswer": "The plan for moving the database showed a replacement, which would have deleted the data. We agreed to add prevent_destroy and to move the database with a snapshot and restore in a maintenance window. Alex will split the change into a network PR and a database PR." }],
+  "roleplayTasks": [],
+  "imageRequests": [{ "id": "img-wp-terraform", "courseId": "wp-terraform-plan-review", "category": "devops", "prompt": "Terminal showing a Terraform plan with a highlighted 'forces replacement' line for a database, engineer pointing at it", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/devops/img-wp-terraform.webp", "altEn": "Terraform plan showing a database replacement", "altZh": "Terraform plan 显示数据库将被替换" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

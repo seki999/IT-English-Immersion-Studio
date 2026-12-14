@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-customer-comms",
+  "version": 1,
+  "title": {
+    "en": "Customer Communication Shadowing",
+    "zh": "客户沟通跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Communicate with customers clearly and professionally.",
+    "zh": "10 个地道句子，用于跟读与复述。清晰专业地与客户沟通。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 3,
+  "tags": [
+    "shadowing",
+    "customer",
+    "workplace"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Communicate with customers clearly and professionally.",
+      "zh": "清晰专业地与客户沟通。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-customer-comms-s1",
+      "en": "Thank you for reporting this issue.",
+      "zh": "感谢您报告这个问题。",
+      "chunks": [
+        "Thank you for reporting this issue."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s2",
+      "en": "I understand how this affects your team.",
+      "zh": "我理解这对贵团队的影响。",
+      "chunks": [
+        "I understand how this affects your team."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s3",
+      "en": "We've identified the cause and are working on a fix.",
+      "zh": "我们已找到原因并在修复。",
+      "chunks": [
+        "We've identified the cause and are working on a fix."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s4",
+      "en": "In the meantime, here is a workaround you can use.",
+      "zh": "在此期间，您可以使用这个临时办法。",
+      "chunks": [
+        "In the meantime,",
+        "here is a workaround you can use."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s5",
+      "en": "We expect to deploy the fix by tomorrow morning.",
+      "zh": "我们预计明早部署修复。",
+      "chunks": [
+        "We expect to deploy the fix by tomorrow morning."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s6",
+      "en": "I'll keep you updated on our progress.",
+      "zh": "我会随时向您更新进展。",
+      "chunks": [
+        "I'll keep you updated on our progress."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s7",
+      "en": "Could you share the exact time you saw the error?",
+      "zh": "能告诉我们您看到错误的确切时间吗？",
+      "chunks": [
+        "Could you share the exact time you saw the error?"
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s8",
+      "en": "I'm afraid that feature isn't supported at the moment.",
+      "zh": "恐怕目前不支持该功能。",
+      "chunks": [
+        "I'm afraid that feature isn't supported at the moment."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s9",
+      "en": "Let me check with the team and get back to you today.",
+      "zh": "我和团队确认后今天回复您。",
+      "chunks": [
+        "Let me check with the team and get back to you today."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    },
+    {
+      "id": "sh-customer-comms-s10",
+      "en": "Please let me know if there's anything else I can help with.",
+      "zh": "如有其他需要帮忙的请告诉我。",
+      "chunks": [
+        "Please let me know if there's anything else I can help with."
+      ],
+      "difficulty": 3,
+      "tags": [
+        "customer",
+        "workplace"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-customer-comms-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-customer-comms-s1",
+        "sh-customer-comms-s2",
+        "sh-customer-comms-s3",
+        "sh-customer-comms-s4",
+        "sh-customer-comms-s5",
+        "sh-customer-comms-s6",
+        "sh-customer-comms-s7",
+        "sh-customer-comms-s8",
+        "sh-customer-comms-s9",
+        "sh-customer-comms-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-customer-comms-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-customer-comms-s1",
+        "sh-customer-comms-s2",
+        "sh-customer-comms-s3",
+        "sh-customer-comms-s4",
+        "sh-customer-comms-s5",
+        "sh-customer-comms-s6",
+        "sh-customer-comms-s7",
+        "sh-customer-comms-s8",
+        "sh-customer-comms-s9",
+        "sh-customer-comms-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-customer-comms-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "Thank you for reporting this issue.",
+        "I'll keep you updated on our progress."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,990 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vocab-meetings-collaboration",
+  "version": 1,
+  "title": {
+    "en": "Meetings & Collaboration Vocabulary",
+    "zh": "会议与协作词汇"
+  },
+  "summary": {
+    "en": "Ten high-value words for meetings & collaboration, each with IPA, IT meaning, collocations, examples and common errors.",
+    "zh": "会议与协作词汇：10 个高价值词，含音标、IT 含义、搭配、例句和常见错误。"
+  },
+  "category": "vocabulary",
+  "courseType": "vocabulary-set",
+  "difficulty": 2,
+  "tags": [
+    "meeting",
+    "collaboration",
+    "communication"
+  ],
+  "targetRoles": [
+    "technical-lead",
+    "project-manager",
+    "cloud-engineer",
+    "solution-architect"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Use each word actively in a sentence about your own work.",
+      "zh": "能用每个词主动造一个关于自己工作的句子。"
+    },
+    {
+      "en": "Recall the collocations without looking.",
+      "zh": "不看提示回忆出搭配。"
+    }
+  ],
+  "location": "vocab-library",
+  "characters": [
+    "grace"
+  ],
+  "vocabulary": [
+    {
+      "id": "w-align",
+      "word": "align",
+      "pos": "verb",
+      "ipaUk": "/əˈlaɪn/",
+      "ipaUs": "/əˈlaɪn/",
+      "zh": "对齐、达成一致",
+      "itMeaning": {
+        "en": "To agree on goals or approach with other people.",
+        "zh": "与他人就目标或方法达成一致。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-1",
+          "phrase": "align on the priorities",
+          "zh": "就优先级对齐",
+          "example": "Let's align on the priorities before planning.",
+          "exampleZh": "计划前先就优先级对齐。",
+          "context": "meeting",
+          "wordIds": [
+            "w-align"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-2",
+          "phrase": "get aligned with",
+          "zh": "与……保持一致",
+          "example": "I'll get aligned with the security team first.",
+          "exampleZh": "我先和安全团队对齐。",
+          "context": "meeting",
+          "wordIds": [
+            "w-align"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-3",
+          "phrase": "be aligned on",
+          "zh": "在……上一致",
+          "example": "Are we aligned on the scope?",
+          "exampleZh": "我们在范围上一致吗？",
+          "context": "meeting",
+          "wordIds": [
+            "w-align"
+          ]
+        }
+      ],
+      "synonyms": [
+        "agree",
+        "sync up"
+      ],
+      "examples": [
+        {
+          "en": "I want to make sure we're aligned before the customer call.",
+          "zh": "客户电话前我想确保大家意见一致。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Let's align the goal.",
+          "right": "Let's align on the goal.",
+          "note": "“就某事对齐”用 align on。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-clarify",
+      "word": "clarify",
+      "pos": "verb",
+      "ipaUk": "/ˈklærəfaɪ/",
+      "ipaUs": "/ˈklærəfaɪ/",
+      "zh": "澄清、说明",
+      "itMeaning": {
+        "en": "To make something clearer or easier to understand.",
+        "zh": "使事情更清楚。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-4",
+          "phrase": "clarify the requirements",
+          "zh": "澄清需求",
+          "example": "Could we clarify the requirements before estimating?",
+          "exampleZh": "估算前能先澄清需求吗？",
+          "context": "meeting",
+          "wordIds": [
+            "w-clarify"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-5",
+          "phrase": "ask for clarification",
+          "zh": "请求澄清",
+          "example": "I'd like to ask for clarification on one point.",
+          "exampleZh": "有一点我想请求澄清。",
+          "context": "meeting",
+          "wordIds": [
+            "w-clarify"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-6",
+          "phrase": "just to clarify",
+          "zh": "只是确认一下",
+          "example": "Just to clarify, is the deadline Friday or Monday?",
+          "exampleZh": "确认一下，截止是周五还是周一？",
+          "context": "meeting",
+          "wordIds": [
+            "w-clarify"
+          ]
+        }
+      ],
+      "synonyms": [
+        "explain",
+        "spell out"
+      ],
+      "examples": [
+        {
+          "en": "Could you clarify what you mean by \"real time\"?",
+          "zh": "能说明一下你说的“实时”是什么意思吗？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Please clarify me.",
+          "right": "Please clarify this for me.",
+          "note": "clarify 的宾语是事情，不是人。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-follow-up",
+      "word": "follow up",
+      "pos": "phrasal-verb",
+      "ipaUk": "/ˈfɒləʊ ʌp/",
+      "ipaUs": "/ˈfɑːloʊ ʌp/",
+      "zh": "跟进",
+      "itMeaning": {
+        "en": "To take further action or contact someone again after a meeting or request.",
+        "zh": "会后或请求后进一步行动或再次联系。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-7",
+          "phrase": "follow up on the action items",
+          "zh": "跟进行动项",
+          "example": "I'll follow up on the action items tomorrow.",
+          "exampleZh": "我明天跟进行动项。",
+          "context": "workplace",
+          "wordIds": [
+            "w-follow-up"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-8",
+          "phrase": "a follow-up meeting",
+          "zh": "后续会议",
+          "example": "Let's set up a follow-up meeting next week.",
+          "exampleZh": "下周安排一个后续会议。",
+          "context": "workplace",
+          "wordIds": [
+            "w-follow-up"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-9",
+          "phrase": "follow up with the vendor",
+          "zh": "和供应商跟进",
+          "example": "Could you follow up with the vendor about the delivery date?",
+          "exampleZh": "你能就交付日期和供应商跟进一下吗？",
+          "context": "workplace",
+          "wordIds": [
+            "w-follow-up"
+          ]
+        }
+      ],
+      "synonyms": [
+        "check in",
+        "chase"
+      ],
+      "examples": [
+        {
+          "en": "Just following up on my email from Monday.",
+          "zh": "跟进一下我周一发的邮件。",
+          "context": "workplace"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I will follow up it.",
+          "right": "I will follow up on it.",
+          "note": "follow up 后接事情要用 on。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-prioritize",
+      "word": "prioritize",
+      "pos": "verb",
+      "ipaUk": "/praɪˈɒrətaɪz/",
+      "ipaUs": "/praɪˈɔːrətaɪz/",
+      "zh": "排优先级",
+      "itMeaning": {
+        "en": "To decide what is most important and do it first.",
+        "zh": "确定最重要的事并先做。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-10",
+          "phrase": "prioritize the backlog",
+          "zh": "给待办排优先级",
+          "example": "We prioritize the backlog every Monday.",
+          "exampleZh": "我们每周一给待办排优先级。",
+          "context": "meeting",
+          "wordIds": [
+            "w-prioritize"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-11",
+          "phrase": "a top priority",
+          "zh": "最高优先级",
+          "example": "Security fixes are a top priority.",
+          "exampleZh": "安全修复是最高优先级。",
+          "context": "meeting",
+          "wordIds": [
+            "w-prioritize"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-12",
+          "phrase": "deprioritize a task",
+          "zh": "降低任务优先级",
+          "example": "We deprioritized the dashboard work for this sprint.",
+          "exampleZh": "本迭代我们降低了仪表盘工作的优先级。",
+          "context": "meeting",
+          "wordIds": [
+            "w-prioritize"
+          ]
+        }
+      ],
+      "synonyms": [
+        "rank",
+        "focus on"
+      ],
+      "examples": [
+        {
+          "en": "If we prioritize the migration, the reporting feature will slip.",
+          "zh": "如果优先做迁移，报表功能就会推迟。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "This has high priority than that.",
+          "right": "This has a higher priority than that.",
+          "note": "比较用 higher priority。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-agenda",
+      "word": "agenda",
+      "pos": "noun",
+      "ipaUk": "/əˈdʒendə/",
+      "ipaUs": "/əˈdʒendə/",
+      "zh": "议程",
+      "itMeaning": {
+        "en": "The list of topics for a meeting.",
+        "zh": "会议讨论事项清单。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-13",
+          "phrase": "the first item on the agenda",
+          "zh": "第一项议程",
+          "example": "The first item on the agenda is the budget.",
+          "exampleZh": "第一项议程是预算。",
+          "context": "meeting",
+          "wordIds": [
+            "w-agenda"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-14",
+          "phrase": "set the agenda",
+          "zh": "定议程",
+          "example": "Sarah will set the agenda for the review.",
+          "exampleZh": "Sarah 会定评审会议程。",
+          "context": "meeting",
+          "wordIds": [
+            "w-agenda"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-15",
+          "phrase": "off the agenda",
+          "zh": "不在议程上",
+          "example": "Let's take that off the agenda and discuss it separately.",
+          "exampleZh": "把那个移出议程单独讨论。",
+          "context": "meeting",
+          "wordIds": [
+            "w-agenda"
+          ]
+        }
+      ],
+      "synonyms": [
+        "schedule",
+        "plan"
+      ],
+      "examples": [
+        {
+          "en": "Is there anything else you'd like to add to the agenda?",
+          "zh": "还有什么想加到议程的吗？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Let's follow the agendas.",
+          "right": "Let's follow the agenda.",
+          "note": "一次会议的议程通常用单数 agenda。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-consensus",
+      "word": "consensus",
+      "pos": "noun",
+      "ipaUk": "/kənˈsensəs/",
+      "ipaUs": "/kənˈsensəs/",
+      "zh": "共识",
+      "itMeaning": {
+        "en": "General agreement among a group.",
+        "zh": "群体的普遍同意。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-16",
+          "phrase": "reach a consensus",
+          "zh": "达成共识",
+          "example": "We reached a consensus after a long discussion.",
+          "exampleZh": "经过长时间讨论我们达成了共识。",
+          "context": "meeting",
+          "wordIds": [
+            "w-consensus"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-17",
+          "phrase": "build consensus",
+          "zh": "凝聚共识",
+          "example": "A good lead builds consensus before deciding.",
+          "exampleZh": "好的负责人会在决定前凝聚共识。",
+          "context": "meeting",
+          "wordIds": [
+            "w-consensus"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-18",
+          "phrase": "there is a consensus that",
+          "zh": "大家一致认为",
+          "example": "There is a consensus that we need more tests.",
+          "exampleZh": "大家一致认为需要更多测试。",
+          "context": "meeting",
+          "wordIds": [
+            "w-consensus"
+          ]
+        }
+      ],
+      "synonyms": [
+        "agreement"
+      ],
+      "examples": [
+        {
+          "en": "It seems the consensus is to go with option B.",
+          "zh": "看来共识是选方案 B。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We got a consensus of opinion.",
+          "right": "We reached a consensus.",
+          "note": "consensus 本身就是“意见一致”。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-concern",
+      "word": "concern",
+      "pos": "noun",
+      "ipaUk": "/kənˈsɜːn/",
+      "ipaUs": "/kənˈsɜːrn/",
+      "zh": "担忧、顾虑",
+      "itMeaning": {
+        "en": "A worry or issue someone wants to raise.",
+        "zh": "想提出的担心或问题。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-19",
+          "phrase": "raise a concern",
+          "zh": "提出顾虑",
+          "example": "I'd like to raise a concern about the timeline.",
+          "exampleZh": "我想就时间表提出一个顾虑。",
+          "context": "meeting",
+          "wordIds": [
+            "w-concern"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-20",
+          "phrase": "address a concern",
+          "zh": "回应顾虑",
+          "example": "The new design addresses the security team's concerns.",
+          "exampleZh": "新设计回应了安全团队的顾虑。",
+          "context": "meeting",
+          "wordIds": [
+            "w-concern"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-21",
+          "phrase": "my main concern is",
+          "zh": "我主要担心的是",
+          "example": "My main concern is the cost of data transfer.",
+          "exampleZh": "我主要担心数据传输成本。",
+          "context": "meeting",
+          "wordIds": [
+            "w-concern"
+          ]
+        }
+      ],
+      "synonyms": [
+        "worry",
+        "issue"
+      ],
+      "examples": [
+        {
+          "en": "I understand your concern, and here's how we can reduce the risk.",
+          "zh": "我理解你的顾虑，这是降低风险的方法。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I have a worry point.",
+          "right": "I have a concern.",
+          "note": "“担心点”说 concern。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-trade-off",
+      "word": "trade-off",
+      "pos": "noun",
+      "ipaUk": "/ˈtreɪd ɒf/",
+      "ipaUs": "/ˈtreɪd ɔːf/",
+      "zh": "权衡、取舍",
+      "itMeaning": {
+        "en": "A balance between two things you cannot have at the same time.",
+        "zh": "无法兼得的两者之间的取舍。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-22",
+          "phrase": "a trade-off between cost and performance",
+          "zh": "成本与性能的权衡",
+          "example": "It's a trade-off between cost and performance.",
+          "exampleZh": "这是成本与性能之间的权衡。",
+          "context": "interview",
+          "wordIds": [
+            "w-trade-off"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-23",
+          "phrase": "make a trade-off",
+          "zh": "做出取舍",
+          "example": "We made a trade-off: faster delivery, fewer features.",
+          "exampleZh": "我们做了取舍：更快交付，更少功能。",
+          "context": "interview",
+          "wordIds": [
+            "w-trade-off"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-24",
+          "phrase": "weigh the trade-offs",
+          "zh": "权衡利弊",
+          "example": "Let's weigh the trade-offs of each option.",
+          "exampleZh": "我们来权衡每个方案的利弊。",
+          "context": "interview",
+          "wordIds": [
+            "w-trade-off"
+          ]
+        }
+      ],
+      "synonyms": [
+        "compromise",
+        "balance"
+      ],
+      "examples": [
+        {
+          "en": "What are the trade-offs of using a managed service?",
+          "zh": "用托管服务的取舍是什么？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "There is a trade-off of cost.",
+          "right": "There is a trade-off between cost and speed.",
+          "note": "trade-off 通常说明两者：between A and B。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-ownership",
+      "word": "ownership",
+      "pos": "noun",
+      "ipaUk": "/ˈəʊnəʃɪp/",
+      "ipaUs": "/ˈoʊnərʃɪp/",
+      "zh": "主人翁意识、负责",
+      "itMeaning": {
+        "en": "Taking responsibility for a task or system from start to finish.",
+        "zh": "从头到尾对任务或系统负责。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-25",
+          "phrase": "take ownership of",
+          "zh": "主动负责",
+          "example": "I took ownership of the monitoring platform.",
+          "exampleZh": "我主动负责了监控平台。",
+          "context": "meeting",
+          "wordIds": [
+            "w-ownership"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-26",
+          "phrase": "a sense of ownership",
+          "zh": "主人翁意识",
+          "example": "The team has a strong sense of ownership.",
+          "exampleZh": "团队有很强的主人翁意识。",
+          "context": "meeting",
+          "wordIds": [
+            "w-ownership"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-27",
+          "phrase": "clear ownership",
+          "zh": "明确的负责人",
+          "example": "Every service needs clear ownership.",
+          "exampleZh": "每个服务都需要明确的负责人。",
+          "context": "meeting",
+          "wordIds": [
+            "w-ownership"
+          ]
+        }
+      ],
+      "synonyms": [
+        "responsibility",
+        "accountability"
+      ],
+      "examples": [
+        {
+          "en": "Who has ownership of this alert?",
+          "zh": "这条告警归谁负责？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I took the ownership.",
+          "right": "I took ownership of it.",
+          "note": "take ownership 通常不加 the。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "w-stakeholder",
+      "word": "stakeholder",
+      "pos": "noun",
+      "ipaUk": "/ˈsteɪkhəʊldə/",
+      "ipaUs": "/ˈsteɪkhoʊldər/",
+      "zh": "利益相关方",
+      "itMeaning": {
+        "en": "A person or group affected by or interested in a project.",
+        "zh": "受项目影响或关心项目的人或团体。"
+      },
+      "collocations": [
+        {
+          "id": "col-meetings-collaboration-28",
+          "phrase": "key stakeholders",
+          "zh": "关键利益相关方",
+          "example": "We need sign-off from the key stakeholders.",
+          "exampleZh": "我们需要关键利益相关方的批准。",
+          "context": "meeting",
+          "wordIds": [
+            "w-stakeholder"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-29",
+          "phrase": "keep stakeholders informed",
+          "zh": "让相关方知情",
+          "example": "I send a weekly update to keep stakeholders informed.",
+          "exampleZh": "我每周发更新让相关方知情。",
+          "context": "meeting",
+          "wordIds": [
+            "w-stakeholder"
+          ]
+        },
+        {
+          "id": "col-meetings-collaboration-30",
+          "phrase": "manage stakeholder expectations",
+          "zh": "管理相关方预期",
+          "example": "Managing stakeholder expectations was the hardest part.",
+          "exampleZh": "管理相关方预期是最难的部分。",
+          "context": "meeting",
+          "wordIds": [
+            "w-stakeholder"
+          ]
+        }
+      ],
+      "synonyms": [
+        "interested party"
+      ],
+      "examples": [
+        {
+          "en": "Which stakeholders should be in the design review?",
+          "zh": "哪些相关方应该参加设计评审？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The stakeholder people agreed.",
+          "right": "The stakeholders agreed.",
+          "note": "stakeholder 本身指人。"
+        }
+      ],
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    }
+  ],
+  "collocations": [
+    {
+      "id": "col-meetings-collaboration-31",
+      "phrase": "take the minutes",
+      "zh": "做会议记录",
+      "example": "Could someone take the minutes today?",
+      "exampleZh": "今天谁能做会议记录？",
+      "context": "workplace"
+    },
+    {
+      "id": "col-meetings-collaboration-32",
+      "phrase": "go over the time",
+      "zh": "超时",
+      "example": "Sorry, we're going over the time.",
+      "exampleZh": "抱歉，我们超时了。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-meetings-collaboration-33",
+      "phrase": "take it offline",
+      "zh": "会后单独讨论",
+      "example": "Let's take it offline.",
+      "exampleZh": "这个我们会后单独讨论。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-meetings-collaboration-34",
+      "phrase": "circle back to",
+      "zh": "回头再讨论",
+      "example": "Let's circle back to this next week.",
+      "exampleZh": "我们下周再回到这个话题。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-meetings-collaboration-35",
+      "phrase": "loop someone in",
+      "zh": "把某人拉进来",
+      "example": "I'll loop in Priya from security.",
+      "exampleZh": "我把安全团队的 Priya 拉进来。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-meetings-collaboration-36",
+      "phrase": "a quick sync",
+      "zh": "快速同步",
+      "example": "Do you have time for a quick sync?",
+      "exampleZh": "有时间快速同步一下吗？",
+      "context": "workplace"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "meetings-collaboration-s1",
+      "en": "I want to make sure we're aligned before the customer call.",
+      "zh": "客户电话前我想确保大家意见一致。",
+      "words": [
+        {
+          "text": "align",
+          "zh": "对齐、达成一致"
+        }
+      ],
+      "pattern": "align on the priorities",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s2",
+      "en": "Could you clarify what you mean by \"real time\"?",
+      "zh": "能说明一下你说的“实时”是什么意思吗？",
+      "words": [
+        {
+          "text": "clarify",
+          "zh": "澄清、说明"
+        }
+      ],
+      "pattern": "clarify the requirements",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s3",
+      "en": "Just following up on my email from Monday.",
+      "zh": "跟进一下我周一发的邮件。",
+      "words": [
+        {
+          "text": "follow up",
+          "zh": "跟进"
+        }
+      ],
+      "pattern": "follow up on the action items",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s4",
+      "en": "If we prioritize the migration, the reporting feature will slip.",
+      "zh": "如果优先做迁移，报表功能就会推迟。",
+      "words": [
+        {
+          "text": "prioritize",
+          "zh": "排优先级"
+        }
+      ],
+      "pattern": "prioritize the backlog",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s5",
+      "en": "Is there anything else you'd like to add to the agenda?",
+      "zh": "还有什么想加到议程的吗？",
+      "words": [
+        {
+          "text": "agenda",
+          "zh": "议程"
+        }
+      ],
+      "pattern": "the first item on the agenda",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s6",
+      "en": "It seems the consensus is to go with option B.",
+      "zh": "看来共识是选方案 B。",
+      "words": [
+        {
+          "text": "consensus",
+          "zh": "共识"
+        }
+      ],
+      "pattern": "reach a consensus",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s7",
+      "en": "I understand your concern, and here's how we can reduce the risk.",
+      "zh": "我理解你的顾虑，这是降低风险的方法。",
+      "words": [
+        {
+          "text": "concern",
+          "zh": "担忧、顾虑"
+        }
+      ],
+      "pattern": "raise a concern",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s8",
+      "en": "What are the trade-offs of using a managed service?",
+      "zh": "用托管服务的取舍是什么？",
+      "words": [
+        {
+          "text": "trade-off",
+          "zh": "权衡、取舍"
+        }
+      ],
+      "pattern": "a trade-off between cost and performance",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s9",
+      "en": "Who has ownership of this alert?",
+      "zh": "这条告警归谁负责？",
+      "words": [
+        {
+          "text": "ownership",
+          "zh": "主人翁意识、负责"
+        }
+      ],
+      "pattern": "take ownership of",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    },
+    {
+      "id": "meetings-collaboration-s10",
+      "en": "Which stakeholders should be in the design review?",
+      "zh": "哪些相关方应该参加设计评审？",
+      "words": [
+        {
+          "text": "stakeholder",
+          "zh": "利益相关方"
+        }
+      ],
+      "pattern": "key stakeholders",
+      "difficulty": 2,
+      "tags": [
+        "meeting",
+        "collaboration",
+        "communication"
+      ]
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "meetings-collaboration-sp1",
+      "type": "free-answer",
+      "prompt": {
+        "en": "Pick three words from this set and describe a real situation from your own work using them.",
+        "zh": "从本组选三个词，描述一个你工作中的真实场景。"
+      },
+      "hints": [
+        "align on the priorities",
+        "clarify the requirements",
+        "follow up on the action items"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

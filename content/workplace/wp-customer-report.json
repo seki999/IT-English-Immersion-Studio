@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-customer-report",
+  "version": 1,
+  "title": { "en": "Customer Report: Explaining an Incident and a New Delivery Date", "zh": "客户报告：说明故障与新的交付日期" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 4,
+  "tags": ["customer", "reporting", "project-management", "incident"],
+  "targetRoles": ["project-manager", "technical-lead", "solution-architect", "sre"],
+  "location": "customer-room",
+  "characters": ["kenji", "michael"],
+  "scenes": [{ "id": "scene-cust", "title": { "en": "Monthly customer meeting", "zh": "月度客户会议" }, "description": { "en": "You explain last week's incident to the customer and propose a new date for phase 2.", "zh": "你向客户说明上周故障，并提出二期的新日期。" }, "imageId": "img-wp-customer", "roles": [{ "characterId": "kenji", "responsibility": "Customer IT manager" }, { "characterId": "michael", "responsibility": "Project manager" }] }],
+  "sentences": [
+    { "id": "cu-s1", "en": "First, I'd like to apologise for the disruption last Tuesday.", "zh": "首先，我想为上周二造成的影响致歉。", "chunks": ["First,", "I'd like to apologise", "for the disruption", "last Tuesday."], "words": [{ "text": "disruption", "ipa": "/dɪsˈrʌpʃn/", "zh": "中断、扰乱" }, { "text": "apologise for", "zh": "为……道歉" }], "grammar": { "en": "'I'd like to' is a polite, formal opener.", "zh": "I'd like to 是礼貌正式的开场。" }, "pattern": "I'd like to apologise for ___.", "alternatives": ["We're sorry for the impact this had on your team."], "dialogueId": "dlg-cust-main", "imageId": "img-wp-customer", "difficulty": 3 },
+    { "id": "cu-s2", "en": "The root cause was a configuration change that reduced the database connection limit.", "zh": "根本原因是一次配置变更降低了数据库连接上限。", "chunks": ["The root cause was", "a configuration change", "that reduced", "the database connection limit."], "words": [{ "text": "configuration change", "zh": "配置变更" }], "grammar": { "en": "Relative clause 'that reduced…' identifies which change.", "zh": "that 定语从句说明是哪次变更。" }, "pattern": "The root cause was ___ that ___.", "alternatives": ["It was caused by a config change to the connection limit."], "dialogueId": "dlg-cust-main", "difficulty": 4 },
+    { "id": "cu-s3", "en": "To prevent a recurrence, we've added automated validation to our release pipeline.", "zh": "为防止再次发生，我们在发布流水线中加入了自动校验。", "chunks": ["To prevent a recurrence,", "we've added automated validation", "to our release pipeline."], "words": [{ "text": "recurrence", "ipa": "/rɪˈkʌrəns/", "zh": "再次发生" }], "grammar": { "en": "Infinitive of purpose + present perfect result.", "zh": "目的不定式 + 现在完成时结果。" }, "pattern": "To prevent ___, we've ___.", "alternatives": ["As a preventive measure, we now validate configuration automatically."], "dialogueId": "dlg-cust-main", "difficulty": 4 },
+    { "id": "cu-s4", "en": "Regarding phase 2, we need to move the go-live date by two weeks.", "zh": "关于二期，我们需要把上线日期推迟两周。", "chunks": ["Regarding phase 2,", "we need to move the go-live date", "by two weeks."], "words": [{ "text": "regarding", "zh": "关于" }, { "text": "go-live", "zh": "上线" }], "grammar": { "en": "'Regarding + noun' introduces a new topic formally.", "zh": "Regarding + 名词 正式引出新话题。" }, "pattern": "Regarding ___, we need to ___.", "alternatives": ["On phase 2, I'm afraid we have to push the date back two weeks."], "dialogueId": "dlg-cust-main", "difficulty": 3 },
+    { "id": "cu-s5", "en": "The main reason is that the network circuit was delivered later than planned.", "zh": "主要原因是专线交付比计划晚了。", "chunks": ["The main reason is", "that the network circuit", "was delivered later than planned."], "words": [{ "text": "circuit", "ipa": "/ˈsɜːkɪt/", "zh": "线路、专线" }], "grammar": { "en": "'later than planned' — comparative with a past participle.", "zh": "later than planned 比较结构。" }, "pattern": "The main reason is that ___.", "alternatives": ["This is mainly due to the late circuit delivery."], "dialogueId": "dlg-cust-main", "difficulty": 3 },
+    { "id": "cu-s6", "en": "We can deliver the reporting feature on the original date if that helps.", "zh": "如果有帮助的话，报表功能可以按原日期交付。", "chunks": ["We can deliver the reporting feature", "on the original date", "if that helps."], "words": [{ "text": "original date", "zh": "原定日期" }], "grammar": { "en": "'if that helps' softens an offer.", "zh": "if that helps 使提议更委婉。" }, "pattern": "We can ___ if that helps.", "alternatives": ["One option is to release the reporting part first."], "dialogueId": "dlg-cust-main", "difficulty": 3 },
+    { "id": "cu-s7", "en": "I'll send a written summary of today's agreements by end of day.", "zh": "我今天下班前会发送今天达成事项的书面总结。", "chunks": ["I'll send a written summary", "of today's agreements", "by end of day."], "words": [{ "text": "by end of day (EOD)", "zh": "今天下班前" }], "grammar": { "en": "'by' + deadline.", "zh": "by + 截止时间。" }, "pattern": "I'll send ___ by ___.", "alternatives": ["I'll follow up in writing today."], "dialogueId": "dlg-cust-main", "difficulty": 2 }
+  ],
+  "dialogues": [
+    { "id": "dlg-cust-main", "title": { "en": "Incident and schedule update", "zh": "故障与日程更新" }, "difficulty": 4, "sceneId": "scene-cust", "lines": [
+      { "id": "cu-l1", "speaker": "kenji", "en": "Thank you for coming. We'd like to understand what happened last week.", "zh": "感谢前来。我们想了解上周发生了什么。" },
+      { "id": "cu-l2", "speaker": "you", "en": "Of course. First, I'd like to apologise for the disruption last Tuesday. Alert notifications were delayed for about forty minutes. No data was lost.", "zh": "当然。首先为上周二的影响致歉。告警通知延迟约四十分钟，没有数据丢失。" },
+      { "id": "cu-l3", "speaker": "kenji", "en": "What was the cause?", "zh": "原因是什么？" },
+      { "id": "cu-l4", "speaker": "you", "en": "The root cause was a configuration change that reduced the database connection limit. To prevent a recurrence, we've added automated validation to our release pipeline.", "zh": "根因是一次配置变更降低了数据库连接上限。为防止再发，我们在发布流水线中加入了自动校验。" },
+      { "id": "cu-l5", "speaker": "kenji", "en": "I see. Could you share that in a written report as well?", "zh": "明白。能也提供书面报告吗？" },
+      { "id": "cu-l6", "speaker": "michael", "en": "Yes, the full post-incident report will be ready on Friday.", "zh": "可以，完整复盘报告周五准备好。" },
+      { "id": "cu-l7", "speaker": "you", "en": "Regarding phase 2, we need to move the go-live date by two weeks. The main reason is that the network circuit was delivered later than planned.", "zh": "关于二期，我们需要把上线推迟两周。主要原因是专线交付比计划晚。" },
+      { "id": "cu-l8", "speaker": "kenji", "en": "That's difficult for us. Our management expects the new dashboards this month.", "zh": "这对我们来说很难。管理层期待本月看到新的大盘。" },
+      { "id": "cu-l9", "speaker": "you", "en": "I understand. We can deliver the reporting feature on the original date if that helps, and the cross-cloud monitoring two weeks later.", "zh": "理解。如果有帮助，报表功能可以按原日期交付，跨云监控晚两周。" },
+      { "id": "cu-l10", "speaker": "kenji", "en": "That could work. Please confirm the details.", "zh": "这样可以。请确认细节。" },
+      { "id": "cu-l11", "speaker": "you", "en": "Certainly. I'll send a written summary of today's agreements by end of day.", "zh": "好的。我今天下班前发送书面总结。" }
+    ] },
+    { "id": "dlg-cust-l2", "title": { "en": "Simple version", "zh": "简单版" }, "difficulty": 2, "sceneId": "scene-cust", "lines": [
+      { "id": "cu-e1", "speaker": "kenji", "en": "What happened last week?", "zh": "上周发生了什么？" },
+      { "id": "cu-e2", "speaker": "you", "en": "We're sorry. Alerts were late because of a wrong setting. We fixed it.", "zh": "很抱歉。因为设置错误告警延迟了，已经修复。" },
+      { "id": "cu-e3", "speaker": "kenji", "en": "And phase 2?", "zh": "二期呢？" },
+      { "id": "cu-e4", "speaker": "you", "en": "We need two more weeks. I will send you the details today.", "zh": "需要多两周，今天发你细节。" }
+    ] }
+  ],
+  "commonMistakes": [{ "wrong": "It was not our fault, the vendor was late.", "right": "The main reason is that the circuit was delivered late. Here's what we can do.", "note": "State facts and offer options; don't blame." }],
+  "collocations": [
+    { "id": "col-cu-1", "phrase": "prevent a recurrence", "zh": "防止再次发生", "example": "We've taken steps to prevent a recurrence.", "context": "workplace" },
+    { "id": "col-cu-2", "phrase": "move the date", "zh": "调整日期", "example": "We need to move the date by a week.", "context": "workplace" },
+    { "id": "col-cu-3", "phrase": "send a written summary", "zh": "发送书面总结", "example": "I'll send a written summary after the call.", "context": "meeting" }
+  ],
+  "listeningTests": [
+    { "id": "cu-q1", "question": { "en": "Why is phase 2 delayed?", "zh": "二期为什么延期？" }, "options": ["The incident", "Late delivery of the network circuit", "Budget", "Staff shortage"], "answer": 1, "lineIds": ["cu-l7"] },
+    { "id": "cu-q2", "question": { "en": "What compromise was proposed?", "zh": "提出了什么折中方案？" }, "options": ["Cancel phase 2", "Deliver reporting on time and cross-cloud monitoring two weeks later", "Add more engineers", "Deliver everything a month later"], "answer": 1, "lineIds": ["cu-l9"] }
+  ],
+  "speakingExercises": [{ "id": "cu-sp1", "type": "report", "prompt": { "en": "Explain a delay to a customer: apology/impact, reason, options, next step.", "zh": "向客户说明延期：致歉/影响、原因、选项、下一步。" }, "hints": ["I'd like to…", "The main reason is…", "One option is…", "I'll send…"] }],
+  "roleplayTasks": [],
+  "imageRequests": [{ "id": "img-wp-customer", "courseId": "wp-customer-report", "category": "meetings", "prompt": "Formal customer meeting room, engineer presenting an incident timeline slide to a customer IT manager", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-wp-customer.webp", "characterIds": ["kenji", "michael"], "altEn": "Presenting an incident report to a customer", "altZh": "向客户汇报故障报告" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

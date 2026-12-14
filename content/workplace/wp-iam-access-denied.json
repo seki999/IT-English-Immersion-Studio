@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-iam-access-denied",
+  "version": 1,
+  "title": { "en": "AWS IAM Access Denied: Requesting Least-Privilege Access", "zh": "AWS IAM 拒绝访问：申请最小权限" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 3,
+  "tags": ["aws", "iam", "security", "request"],
+  "targetRoles": ["cloud-engineer", "devops-engineer"],
+  "location": "soc",
+  "characters": ["priya"],
+  "scenes": [{ "id": "scene-iam", "title": { "en": "Slack huddle with the security engineer", "zh": "与安全工程师的 Slack 语音" }, "description": { "en": "Your Lambda gets AccessDenied when writing to S3. Priya reviews your request.", "zh": "你的 Lambda 写 S3 时报 AccessDenied，Priya 审核你的申请。" }, "imageId": "img-wp-iam", "roles": [{ "characterId": "priya", "responsibility": "Security reviewer" }] }],
+  "sentences": [
+    { "id": "iam-s1", "en": "I'm getting an AccessDenied error when the function writes to the S3 bucket.", "zh": "函数写入 S3 存储桶时我遇到了 AccessDenied 错误。", "chunks": ["I'm getting an AccessDenied error", "when the function writes", "to the S3 bucket."], "words": [{ "text": "get an error", "zh": "遇到错误" }, { "text": "bucket", "zh": "存储桶" }], "grammar": { "en": "Present continuous for a current, repeated problem.", "zh": "现在进行时描述当前反复出现的问题。" }, "pattern": "I'm getting ___ when ___.", "alternatives": ["The function fails with AccessDenied on PutObject."], "dialogueId": "dlg-iam-main", "imageId": "img-wp-iam", "difficulty": 3 },
+    { "id": "iam-s2", "en": "The role only needs PutObject on one prefix, not full access to the bucket.", "zh": "这个角色只需要一个前缀上的 PutObject 权限，不需要整个桶的完全访问。", "chunks": ["The role only needs PutObject", "on one prefix,", "not full access to the bucket."], "words": [{ "text": "prefix", "zh": "前缀（S3 路径）" }], "grammar": { "en": "'only … not …' contrasts the minimum with the maximum.", "zh": "only…not… 对比最小与最大。" }, "pattern": "___ only needs ___, not ___.", "alternatives": ["I'm asking for the minimum: PutObject on reports/*."], "dialogueId": "dlg-iam-main", "difficulty": 3 },
+    { "id": "iam-s3", "en": "What's the business reason for this access?", "zh": "这个权限的业务理由是什么？", "chunks": ["What's the business reason", "for this access?"], "words": [{ "text": "business reason", "zh": "业务理由" }], "grammar": { "en": "'reason for + noun'.", "zh": "reason for + 名词。" }, "pattern": "What's the reason for ___?", "alternatives": ["Why does the function need this?"], "dialogueId": "dlg-iam-main", "difficulty": 2 },
+    { "id": "iam-s4", "en": "The bucket also has a policy that denies requests without encryption.", "zh": "存储桶还有一条策略，会拒绝未加密的请求。", "chunks": ["The bucket also has a policy", "that denies requests", "without encryption."], "words": [{ "text": "deny", "zh": "拒绝" }], "grammar": { "en": "Relative clause 'that denies …' describes the policy.", "zh": "that 引导定语从句。" }, "pattern": "___ has a policy that ___.", "alternatives": ["There's an explicit deny in the bucket policy."], "dialogueId": "dlg-iam-main", "difficulty": 4 },
+    { "id": "iam-s5", "en": "An explicit deny always wins, even if the role allows the action.", "zh": "显式拒绝总是优先，即使角色允许该操作。", "chunks": ["An explicit deny always wins,", "even if the role", "allows the action."], "words": [{ "text": "explicit deny", "zh": "显式拒绝" }, { "text": "even if", "zh": "即使" }], "grammar": { "en": "'even if' introduces a condition that doesn't change the result.", "zh": "even if 引出不改变结果的条件。" }, "pattern": "___ always wins, even if ___.", "alternatives": ["Deny overrides allow in IAM evaluation."], "difficulty": 4 },
+    { "id": "iam-s6", "en": "Could you approve it for staging first, and we'll request production after testing?", "zh": "能先批准 staging 吗？测试后我们再申请生产。", "chunks": ["Could you approve it", "for staging first,", "and we'll request production", "after testing?"], "words": [{ "text": "approve", "zh": "批准" }], "grammar": { "en": "Polite request + plan in one sentence.", "zh": "一句话中包含礼貌请求和后续计划。" }, "pattern": "Could you ___ first, and we'll ___ after ___?", "alternatives": ["Let's start with staging only."], "dialogueId": "dlg-iam-main", "difficulty": 3 }
+  ],
+  "dialogues": [
+    { "id": "dlg-iam-main", "title": { "en": "Asking security for access", "zh": "向安全团队申请权限" }, "difficulty": 3, "sceneId": "scene-iam", "lines": [
+      { "id": "iam-l1", "speaker": "you", "en": "Hi Priya, do you have a minute? I'm getting an AccessDenied error when the function writes to the S3 bucket.", "zh": "Priya 你好，有空吗？函数写 S3 桶时我遇到 AccessDenied。" },
+      { "id": "iam-l2", "speaker": "priya", "en": "Sure. What permissions are you asking for?", "zh": "可以。你要申请什么权限？" },
+      { "id": "iam-l3", "speaker": "you", "en": "The role only needs PutObject on one prefix, reports slash star, not full access to the bucket.", "zh": "角色只需要 reports/* 前缀上的 PutObject，不需要整桶完全访问。" },
+      { "id": "iam-l4", "speaker": "priya", "en": "Good, I like that. What's the business reason for this access?", "zh": "很好。这个权限的业务理由是什么？" },
+      { "id": "iam-l5", "speaker": "you", "en": "The function generates the daily availability report for the customer and stores it there.", "zh": "函数生成给客户的每日可用性报告并存到那里。" },
+      { "id": "iam-l6", "speaker": "priya", "en": "Okay. One more thing: the bucket also has a policy that denies requests without encryption. An explicit deny always wins, even if the role allows the action.", "zh": "好。还有一点：桶策略会拒绝未加密的请求。显式拒绝优先，即使角色允许也不行。" },
+      { "id": "iam-l7", "speaker": "you", "en": "Ah, that explains it. I'll set server-side encryption with KMS in the request. Could you approve it for staging first, and we'll request production after testing?", "zh": "原来如此。我会在请求中设置 KMS 服务端加密。能先批 staging 吗？测试后再申请生产。" },
+      { "id": "iam-l8", "speaker": "priya", "en": "That works. Send me the PR and I'll review it this afternoon.", "zh": "可以。把 PR 发我，我下午审。" }
+    ] },
+    { "id": "dlg-iam-l2", "title": { "en": "Simple version", "zh": "简单版" }, "difficulty": 2, "sceneId": "scene-iam", "lines": [
+      { "id": "iam-e1", "speaker": "you", "en": "My function can't write to S3. Can you help?", "zh": "我的函数写不了 S3，能帮忙吗？" },
+      { "id": "iam-e2", "speaker": "priya", "en": "What do you need?", "zh": "你需要什么？" },
+      { "id": "iam-e3", "speaker": "you", "en": "Only PutObject for one folder.", "zh": "只需要一个文件夹的 PutObject。" },
+      { "id": "iam-e4", "speaker": "priya", "en": "Okay. Please also use encryption.", "zh": "好，也请使用加密。" }
+    ] }
+  ],
+  "commonMistakes": [{ "wrong": "Please give me admin permission, it's faster.", "right": "Could I get PutObject on this prefix only?", "note": "Security teams respond well to least-privilege requests." }],
+  "collocations": [
+    { "id": "col-iam-1", "phrase": "request access", "zh": "申请权限", "example": "I requested access to the staging account.", "context": "workplace" },
+    { "id": "col-iam-2", "phrase": "explicit deny", "zh": "显式拒绝", "example": "An explicit deny overrides any allow.", "context": "technical" },
+    { "id": "col-iam-3", "phrase": "grant least privilege", "zh": "授予最小权限", "example": "We grant least privilege by default.", "context": "technical" }
+  ],
+  "listeningTests": [
+    { "id": "iam-q1", "question": { "en": "Why was the request denied?", "zh": "请求为什么被拒绝？" }, "options": ["The bucket didn't exist", "The bucket policy denies unencrypted requests", "Wrong region", "Priya blocked the user"], "answer": 1, "lineIds": ["iam-l6"] }
+  ],
+  "speakingExercises": [{ "id": "iam-sp1", "type": "free-answer", "prompt": { "en": "Write and say an access request: what, where, why, for how long.", "zh": "说出一个权限申请：什么权限、在哪、为什么、多久。" }, "hints": ["I need…", "on…", "because…", "until…"] }],
+  "roleplayTasks": [],
+  "imageRequests": [{ "id": "img-wp-iam", "courseId": "wp-iam-access-denied", "category": "security", "prompt": "Engineer looking at an AccessDenied error in a cloud console while a security engineer reviews an IAM policy on another screen", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/security/img-wp-iam.webp", "characterIds": ["priya"], "altEn": "Investigating an AccessDenied error", "altZh": "排查 AccessDenied 错误" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

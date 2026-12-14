@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-terraform-workflow",
+  "version": 1,
+  "title": { "en": "Terraform Workflow: Plan, State, Locking, Apply", "zh": "Terraform 工作流：plan、state、锁、apply" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 3,
+  "tags": ["terraform", "iac", "devops", "aws"],
+  "targetRoles": ["devops-engineer", "cloud-engineer", "infrastructure-engineer"],
+  "location": "devops-center",
+  "sentences": [
+    { "id": "tw-s1", "en": "Terraform compares the code, the state and the real infrastructure to build a plan.", "zh": "Terraform 比较代码、state 和真实基础设施来生成执行计划。", "chunks": ["Terraform compares the code,", "the state and the real infrastructure", "to build a plan."], "words": [{ "text": "compare", "zh": "比较" }], "grammar": { "zh": "to do 表目的。" }, "sceneNodeId": "plan", "imageId": "img-tech-terraform", "difficulty": 3 },
+    { "id": "tw-s2", "en": "The state file lives in a remote backend, encrypted and versioned.", "zh": "state 文件存放在远程后端，经过加密且有版本控制。", "chunks": ["The state file lives", "in a remote backend,", "encrypted and versioned."], "words": [{ "text": "remote backend", "zh": "远程后端" }], "grammar": { "zh": "过去分词短语作补充说明。" }, "sceneNodeId": "state", "difficulty": 3 },
+    { "id": "tw-s3", "en": "A lock prevents two people from applying changes at the same time.", "zh": "锁防止两个人同时执行变更。", "chunks": ["A lock prevents two people", "from applying changes", "at the same time."], "words": [{ "text": "prevent sb from doing", "zh": "阻止某人做某事" }], "grammar": { "zh": "prevent … from + V-ing。" }, "sceneNodeId": "lock", "difficulty": 3 },
+    { "id": "tw-s4", "en": "Reviewers read the plan output in the pull request, not just the code diff.", "zh": "评审者阅读 PR 中的 plan 输出，而不只是代码差异。", "chunks": ["Reviewers read the plan output", "in the pull request,", "not just the code diff."], "words": [{ "text": "diff", "zh": "差异" }], "grammar": { "zh": "not just 对比。" }, "sceneNodeId": "review", "difficulty": 3 },
+    { "id": "tw-s5", "en": "Apply runs from the saved plan, so what we reviewed is exactly what changes.", "zh": "apply 使用保存的 plan 执行，所以评审过的就是实际变更的。", "chunks": ["Apply runs from the saved plan,", "so what we reviewed", "is exactly what changes."], "words": [{ "text": "saved plan", "zh": "保存的计划" }], "grammar": { "zh": "what 引导主语从句和表语从句。" }, "sceneNodeId": "apply", "difficulty": 4 },
+    { "id": "tw-s6", "en": "The provider calls the cloud API to create, update or delete resources.", "zh": "provider 调用云 API 来创建、更新或删除资源。", "chunks": ["The provider calls the cloud API", "to create, update or delete resources."], "words": [{ "text": "provider", "zh": "提供者插件" }], "grammar": { "zh": "并列动词共享宾语。" }, "sceneNodeId": "cloud", "difficulty": 3 },
+    { "id": "tw-s7", "en": "Drift happens when someone changes a resource outside Terraform.", "zh": "当有人在 Terraform 之外修改资源时就会产生漂移。", "chunks": ["Drift happens", "when someone changes a resource", "outside Terraform."], "words": [{ "text": "drift", "zh": "漂移" }], "grammar": { "zh": "when 引导时间状语从句。" }, "sceneNodeId": "cloud", "difficulty": 3 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "code", "label": { "en": "Terraform code", "zh": "Terraform 代码" }, "shape": "box", "color": "#7c3aed", "position": [-12, 0, 0], "size": [2.2, 1.8, 2.2], "layer": "code", "description": { "en": "HCL modules and root configurations in Git.", "zh": "Git 中的 HCL 模块与根配置。" }, "narration": "It starts with Terraform code in Git: modules and a root configuration per environment." },
+      { "id": "plan", "label": { "en": "terraform plan", "zh": "terraform plan" }, "shape": "octahedron", "color": "#8b5cf6", "position": [-7, 1.5, 0], "size": [2, 2, 2], "layer": "workflow", "description": { "en": "Calculates the difference between desired and actual state.", "zh": "计算期望状态与实际状态的差异。" }, "narration": "Terraform compares the code, the state and the real infrastructure to build a plan." },
+      { "id": "state", "label": { "en": "Remote state (S3)", "zh": "远程 state（S3）" }, "shape": "cylinder", "color": "#f59e0b", "position": [-7, 0, -5], "size": [2, 2, 2], "layer": "state", "description": { "en": "Encrypted, versioned state in an S3 bucket.", "zh": "S3 中加密、带版本的 state。" }, "narration": "The state file lives in a remote backend, encrypted and versioned." },
+      { "id": "lock", "label": { "en": "State lock", "zh": "状态锁" }, "shape": "torus", "color": "#d97706", "position": [-3, 0.5, -5], "size": [1.6, 1.6, 1], "layer": "state", "description": { "en": "Prevents concurrent applies (S3 lockfile or DynamoDB table).", "zh": "防止并发 apply（S3 锁文件或 DynamoDB 表）。" }, "narration": "A lock prevents two people from applying changes at the same time." },
+      { "id": "review", "label": { "en": "PR review", "zh": "PR 评审" }, "shape": "box", "color": "#64748b", "position": [-2, 0, 0], "size": [2, 1.6, 2], "layer": "workflow", "description": { "en": "Plan posted to the PR; humans approve.", "zh": "plan 贴到 PR；人工审批。" }, "narration": "Reviewers read the plan output in the pull request, not just the code diff." },
+      { "id": "apply", "label": { "en": "terraform apply", "zh": "terraform apply" }, "shape": "cone", "color": "#22c55e", "position": [3, 0, 0], "size": [2, 2.4, 2], "layer": "workflow", "description": { "en": "Executes the saved plan from CI.", "zh": "在 CI 中执行保存的 plan。" }, "narration": "Apply runs from the saved plan, so what we reviewed is exactly what changes." },
+      { "id": "cloud", "label": { "en": "Cloud APIs", "zh": "云 API" }, "shape": "sphere", "color": "#f97316", "position": [9, 1, 0], "size": [3, 3, 3], "layer": "cloud", "description": { "en": "AWS/OCI APIs called by providers.", "zh": "provider 调用的 AWS/OCI API。" }, "narration": "The provider calls the cloud API to create, update or delete resources. If someone changes a resource outside Terraform, we get drift." }
+    ],
+    "edges": [
+      { "id": "t1", "from": "code", "to": "plan", "style": "flow" },
+      { "id": "t2", "from": "state", "to": "plan", "label": "read", "style": "dashed" },
+      { "id": "t3", "from": "lock", "to": "state", "style": "solid" },
+      { "id": "t4", "from": "plan", "to": "review", "style": "flow" },
+      { "id": "t5", "from": "review", "to": "apply", "label": "approve", "style": "flow" },
+      { "id": "t6", "from": "apply", "to": "cloud", "label": "API calls", "style": "flow" },
+      { "id": "t7", "from": "apply", "to": "state", "label": "write", "style": "dashed" }
+    ],
+    "animations": [
+      { "id": "tw-flow", "type": "flow", "title": { "en": "Safe change workflow", "zh": "安全变更流程" }, "path": ["code", "plan", "review", "lock", "apply", "cloud", "state"], "narration": ["Change the code.", "Generate the plan.", "Review it in the PR.", "Acquire the lock.", "Apply the saved plan.", "Cloud resources change.", "State is updated."] },
+      { "id": "tw-drift", "type": "failure", "title": { "en": "Drift from a console change", "zh": "控制台修改导致漂移" }, "path": ["cloud"], "narration": ["Someone edited a security group in the console. The next plan shows an unexpected change — investigate before applying."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [{ "id": "tw-q1", "question": { "en": "What does the lock prevent?", "zh": "锁防止什么？" }, "options": ["Reading the code", "Two simultaneous applies", "Creating modules", "Plan output"], "answer": 1 }],
+  "speakingExercises": [{ "id": "tw-sp1", "type": "explain-diagram", "prompt": { "en": "Explain how your team makes Terraform changes safely.", "zh": "说明你的团队如何安全地执行 Terraform 变更。" }, "hints": ["plan in PR", "remote state", "lock", "saved plan", "drift"] }],
+  "imageRequests": [{ "id": "img-tech-terraform", "courseId": "tech-terraform-workflow", "category": "devops", "prompt": "Terraform workflow diagram: code, plan, pull request review, state bucket with lock, apply, cloud APIs", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/devops/img-tech-terraform.webp", "altEn": "Terraform plan and apply workflow", "altZh": "Terraform plan 与 apply 流程" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

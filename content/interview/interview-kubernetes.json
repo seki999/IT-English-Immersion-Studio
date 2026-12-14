@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "interview-kubernetes",
+  "version": 1,
+  "title": { "en": "Kubernetes & Docker Interview Questions", "zh": "Kubernetes 与 Docker 面试题" },
+  "category": "interview",
+  "courseType": "interview-set",
+  "difficulty": 3,
+  "tags": ["interview", "kubernetes", "docker", "containers"],
+  "targetRoles": ["devops-engineer", "sre", "cloud-engineer", "backend-engineer"],
+  "location": "devops-center",
+  "characters": ["interviewer"],
+  "interviewQuestions": [
+    {
+      "id": "k8s-001", "question": "Can you walk me through what happens when you run kubectl apply for a Deployment?", "zh": "请讲解执行 kubectl apply 创建 Deployment 时发生了什么。", "difficulty": 3,
+      "roles": ["devops-engineer", "sre", "cloud-engineer"], "category": "kubernetes",
+      "answers": {
+        "basic": "kubectl sends the manifest to the API server, the controller creates a ReplicaSet and Pods, and the scheduler places the Pods on nodes.",
+        "standard": "kubectl sends the Deployment to the API server, which authenticates, authorises and validates it, then stores it in etcd. The Deployment controller notices the new object and creates a ReplicaSet, and the ReplicaSet controller creates Pod objects. The scheduler assigns each Pod to a node, and the kubelet on that node pulls the image through the container runtime and starts the containers.",
+        "advanced": "Step by step: kubectl does a server-side or client-side apply against the API server. The request goes through authentication, RBAC authorisation and admission controllers — mutating first, then validating, which is where policies like Kyverno or Pod Security apply. The object is persisted in etcd. The Deployment controller in the controller manager reconciles it into a ReplicaSet with a pod-template hash; the ReplicaSet controller creates Pods. The scheduler filters nodes by resources, affinity and taints, scores them, and binds the Pod. The kubelet then calls the CRI runtime, the CNI plugin sets up networking, readiness probes pass, and the endpoint slices are updated so the Service starts sending traffic."
+      },
+      "experienceTemplate": "When I debug a Deployment that doesn't come up, I check [events / scheduler / image pull / probes] in this order. Once, the cause was [___].",
+      "explanation": { "en": "Show the reconcile loop: API server → etcd → controllers → scheduler → kubelet.", "zh": "展示调和循环：API Server → etcd → 控制器 → 调度器 → kubelet。" },
+      "vocabulary": [{ "term": "reconcile", "zh": "调和（使实际状态趋近期望状态）" }, { "term": "admission controller", "zh": "准入控制器" }, { "term": "bind a Pod to a node", "zh": "把 Pod 绑定到节点" }],
+      "collocations": ["desired state", "pull an image", "pass a readiness probe"],
+      "alternatives": ["At a high level, Kubernetes compares desired state with actual state and closes the gap."],
+      "mistakes": [{ "wrong": "The API server creates the Pods directly.", "right": "The API server stores the object; controllers create the Pods.", "note": "Separation of responsibilities is the point of the question." }],
+      "followUps": [{ "id": "k8s-001-f1", "q": "What if a Pod stays in Pending?", "a": "I run kubectl describe pod and read the events — usually insufficient CPU or memory, an unsatisfied node selector or taint, or an unbound PersistentVolumeClaim." }],
+      "imageIds": [], "diagramCourseId": "tech-kubernetes-architecture"
+    },
+    {
+      "id": "k8s-002", "question": "What is the difference between a Deployment, a StatefulSet and a DaemonSet?", "zh": "Deployment、StatefulSet、DaemonSet 有什么区别？", "difficulty": 3,
+      "roles": ["devops-engineer", "sre", "cloud-engineer"], "category": "kubernetes",
+      "answers": {
+        "basic": "Deployment is for stateless apps, StatefulSet for stateful apps like databases, and DaemonSet runs one Pod on every node.",
+        "standard": "A Deployment manages interchangeable, stateless Pods and supports rolling updates. A StatefulSet gives each Pod a stable name, stable network identity and its own persistent volume, and starts them in order — useful for databases or Kafka. A DaemonSet runs one Pod per node, which is typical for log collectors, monitoring agents or CNI plugins.",
+        "advanced": "The difference is identity and placement. Deployment Pods are cattle — any can be replaced. StatefulSet Pods are pets with ordinal names like db-0 and db-1, headless-Service DNS, volumeClaimTemplates, and ordered rollout. DaemonSets follow the nodes, so they scale with the cluster and often need tolerations to run on tainted nodes. In practice I avoid running primary databases in Kubernetes unless the team has strong operational experience — a managed database is often the safer choice."
+      },
+      "experienceTemplate": "In our cluster we used Deployments for [___], StatefulSets for [___], and DaemonSets for [___].",
+      "explanation": { "en": "Stateless vs. stable identity vs. per-node.", "zh": "无状态 vs 稳定身份 vs 每节点一个。" },
+      "vocabulary": [{ "term": "stable network identity", "zh": "稳定的网络标识" }, { "term": "headless Service", "zh": "无头服务" }, { "term": "toleration", "zh": "容忍（与污点配合）" }],
+      "collocations": ["rolling update", "persistent volume claim", "run on every node"],
+      "alternatives": ["They differ in how Pods are identified and placed."],
+      "mistakes": [{ "wrong": "StatefulSet keeps data inside the Pod.", "right": "StatefulSet attaches a dedicated PersistentVolume to each Pod.", "note": "Data lives in the volume, not the container." }],
+      "followUps": [{ "id": "k8s-002-f1", "q": "How does a StatefulSet update its Pods?", "a": "By default with RollingUpdate in reverse ordinal order, one Pod at a time; you can use partitions for canary-style updates." }],
+      "imageIds": []
+    },
+    {
+      "id": "k8s-003", "question": "How do Services and Ingress work together to expose an application?", "zh": "Service 和 Ingress 如何配合对外暴露应用？", "difficulty": 3,
+      "roles": ["devops-engineer", "sre", "cloud-engineer"], "category": "kubernetes",
+      "answers": {
+        "basic": "A Service gives Pods a stable address, and Ingress routes external HTTP traffic to Services.",
+        "standard": "Pods come and go, so a Service gives them a stable virtual IP and DNS name and load-balances across matching Pods using labels. ClusterIP is internal only; NodePort and LoadBalancer expose it externally. Ingress sits in front of several Services and routes HTTP and HTTPS by host and path, with TLS termination, through an ingress controller such as NGINX or the AWS Load Balancer Controller.",
+        "advanced": "The chain is: client → DNS → cloud load balancer → ingress controller → Service → endpoint slice → Pod. The Service selects Pods by label, and kube-proxy or eBPF programs the routing. Ingress is L7 and consolidates many Services behind one load balancer, which saves cost. With the AWS Load Balancer Controller in IP mode, the ALB targets Pod IPs directly, skipping NodePorts. For new designs I also consider the Gateway API, which separates infrastructure and application ownership more cleanly."
+      },
+      "experienceTemplate": "In our platform, traffic flowed [describe chain]. One problem we debugged was [___].",
+      "explanation": { "en": "Explain the full request path.", "zh": "完整讲出请求路径。" },
+      "vocabulary": [{ "term": "label selector", "zh": "标签选择器" }, { "term": "TLS termination", "zh": "TLS 终结" }, { "term": "ingress controller", "zh": "Ingress 控制器" }],
+      "collocations": ["expose a service", "route by host and path", "terminate TLS"],
+      "alternatives": ["Let me follow a request from the client to the Pod."],
+      "mistakes": [{ "wrong": "Ingress works without a controller.", "right": "An Ingress resource does nothing until an ingress controller is installed.", "note": "Common misunderstanding." }],
+      "followUps": [{ "id": "k8s-003-f1", "q": "A Service has no endpoints. What do you check?", "a": "Whether the selector labels match the Pod labels, and whether the Pods are Ready — Pods that fail readiness are removed from endpoints." }],
+      "imageIds": []
+    },
+    {
+      "id": "k8s-004", "question": "How do you manage secrets and configuration in Kubernetes?", "zh": "你如何在 Kubernetes 中管理密钥和配置？", "difficulty": 3,
+      "roles": ["devops-engineer", "sre", "cloud-engineer"], "category": "kubernetes",
+      "answers": {
+        "basic": "Configuration goes in ConfigMaps and passwords go in Secrets.",
+        "standard": "Non-sensitive configuration goes into ConfigMaps, and sensitive values into Secrets, mounted as files or environment variables. But Kubernetes Secrets are only base64-encoded, so I enable encryption at rest with KMS, restrict access with RBAC, and prefer an external store like AWS Secrets Manager or Vault synced with the External Secrets Operator.",
+        "advanced": "My rule is that no secret value ever lives in Git in plain text. The source of truth is a secrets manager; the External Secrets Operator or the Secrets Store CSI driver brings values into the cluster, and workloads authenticate with IRSA or workload identity, not static keys. etcd encryption with KMS is on, RBAC limits who can read Secrets in each namespace, and rotation is automated. For GitOps, we commit only references, or sealed and encrypted secrets with SOPS."
+      },
+      "experienceTemplate": "In our setup, secrets were stored in [___] and delivered to Pods by [___]. We rotated them [___].",
+      "explanation": { "en": "Highlight: base64 is not encryption; use an external manager and least privilege.", "zh": "重点：base64 不是加密；使用外部密钥管理和最小权限。" },
+      "vocabulary": [{ "term": "encryption at rest", "zh": "静态加密" }, { "term": "rotate", "zh": "轮换（密钥）" }, { "term": "source of truth", "zh": "唯一可信来源" }],
+      "collocations": ["mount as a volume", "rotate secrets", "store in plain text"],
+      "alternatives": ["I separate configuration from secrets and treat them differently."],
+      "mistakes": [{ "wrong": "Kubernetes Secrets are encrypted, so it's safe to commit them.", "right": "They're only base64-encoded; never commit them.", "note": "Security red flag in interviews." }],
+      "followUps": [{ "id": "k8s-004-f1", "q": "How does a Pod get rotated values without restart?", "a": "Mounted Secret volumes are refreshed by the kubelet, so apps that re-read files pick up changes; environment variables need a restart, which tools like Reloader can trigger." }],
+      "imageIds": []
+    },
+    {
+      "id": "k8s-005", "question": "How does the Horizontal Pod Autoscaler work, and what can go wrong?", "zh": "HPA 如何工作？可能出现什么问题？", "difficulty": 4,
+      "roles": ["devops-engineer", "sre"], "category": "kubernetes",
+      "answers": {
+        "basic": "HPA adds or removes Pods based on CPU or other metrics.",
+        "standard": "The HPA controller periodically reads metrics — CPU, memory, or custom metrics — and calculates the desired replica count from the ratio between the current value and the target. It needs resource requests to be set, because CPU utilisation is a percentage of the request. Common problems are missing requests, slow-starting Pods, and the cluster not having enough nodes, so you also need the Cluster Autoscaler or Karpenter.",
+        "advanced": "Desired replicas = current replicas × current metric ÷ target metric, with tolerance and stabilisation windows to avoid flapping. Things that go wrong: no requests, so the HPA can't compute utilisation; scaling on CPU when the bottleneck is actually the database or a queue; long startup times, so new Pods arrive after the spike; scale-down that's too aggressive; and node capacity. My approach is: scale on a metric that reflects load, such as requests per second or queue depth via KEDA, tune the behaviour section, set PodDisruptionBudgets, and load-test it."
+      },
+      "experienceTemplate": "We used HPA for [service] scaling on [metric]. During [event], we found [problem] and fixed it by [___].",
+      "explanation": { "en": "Formula + requirements + failure modes + improvements.", "zh": "公式 + 前提条件 + 失败场景 + 改进。" },
+      "vocabulary": [{ "term": "flapping", "zh": "频繁抖动" }, { "term": "resource request", "zh": "资源请求值" }, { "term": "queue depth", "zh": "队列深度" }],
+      "collocations": ["scale out", "scale on custom metrics", "stabilisation window"],
+      "alternatives": ["HPA is a control loop that adjusts replicas to keep a metric near a target."],
+      "mistakes": [{ "wrong": "HPA adds nodes.", "right": "HPA adds Pods; the Cluster Autoscaler or Karpenter adds nodes.", "note": "Different layers." }],
+      "followUps": [{ "id": "k8s-005-f1", "q": "What is a PodDisruptionBudget?", "a": "It limits how many Pods of an app can be voluntarily evicted at once, for example during node drains, so the service keeps enough replicas." }],
+      "imageIds": []
+    },
+    {
+      "id": "k8s-006", "question": "How would you secure a Kubernetes cluster?", "zh": "你会如何加固 Kubernetes 集群的安全？", "difficulty": 4,
+      "roles": ["devops-engineer", "sre", "cloud-engineer"], "category": "kubernetes",
+      "answers": {
+        "basic": "Use RBAC, network policies, image scanning and keep the cluster updated.",
+        "standard": "I look at several layers. Access: RBAC with least privilege and SSO, no shared admin credentials. Workloads: Pod Security Standards at the restricted level, non-root containers, read-only file systems. Network: NetworkPolicies with default deny. Supply chain: image scanning and only trusted registries. Platform: private API endpoint, regular upgrades and audit logging.",
+        "advanced": "I'd structure it by the 4Cs — cloud, cluster, container, code. Cloud: private control-plane endpoint, nodes in private subnets, IMDSv2. Cluster: RBAC mapped to SSO groups, namespaces per team, audit logs shipped to the SIEM, admission policies with Kyverno or Gatekeeper. Container: signed images, vulnerability scanning in CI, non-root, dropped capabilities, seccomp. Network: default-deny NetworkPolicies and mTLS where needed. Runtime: detection with Falco or GuardDuty for EKS. And I review it regularly against the CIS benchmark."
+      },
+      "experienceTemplate": "In our cluster, we implemented [___]. The most valuable control was [___] because [___].",
+      "explanation": { "en": "Layered answer — access, workload, network, supply chain, runtime.", "zh": "分层回答：访问、负载、网络、供应链、运行时。" },
+      "vocabulary": [{ "term": "least privilege", "zh": "最小权限" }, { "term": "default deny", "zh": "默认拒绝" }, { "term": "supply chain", "zh": "（软件）供应链" }],
+      "collocations": ["enforce a policy", "scan images", "run as non-root"],
+      "alternatives": ["I'd approach it in layers."],
+      "mistakes": [{ "wrong": "We give cluster-admin to all developers for speed.", "right": "Developers get namespace-scoped roles; cluster-admin is restricted and audited.", "note": "Least privilege." }],
+      "followUps": [{ "id": "k8s-006-f1", "q": "What does a default-deny NetworkPolicy look like?", "a": "A policy selecting all Pods in the namespace with empty ingress (and optionally egress) rules, so nothing is allowed until another policy opens it." }],
+      "imageIds": []
+    },
+    {
+      "id": "k8s-007", "question": "What is the difference between a container image and a container, and how do you keep images small and safe?", "zh": "镜像和容器有何区别？如何让镜像小而安全？", "difficulty": 2,
+      "roles": ["devops-engineer", "backend-engineer", "full-stack-engineer"], "category": "kubernetes",
+      "answers": {
+        "basic": "An image is a template; a container is a running instance of that image.",
+        "standard": "An image is an immutable, layered package of the application and its dependencies. A container is a running process created from that image with its own writable layer. To keep images small and safe, I use multi-stage builds, minimal base images like distroless or Alpine, run as a non-root user, pin versions, and scan images in CI.",
+        "advanced": "Images are content-addressed, read-only layers; a container adds a thin writable layer and runtime config such as namespaces and cgroups. For production images: multi-stage builds so compilers never ship, distroless or slim bases, a .dockerignore, ordering layers for cache efficiency, non-root USER, no secrets in layers — use build secrets instead — pinned digests rather than 'latest', SBOM generation, vulnerability scanning and image signing with cosign."
+      },
+      "experienceTemplate": "We reduced our [service] image from [size] to [size] by [___].",
+      "explanation": { "en": "Template vs. instance, then concrete practices.", "zh": "模板 vs 实例，然后讲具体实践。" },
+      "vocabulary": [{ "term": "multi-stage build", "zh": "多阶段构建" }, { "term": "immutable", "zh": "不可变的" }, { "term": "pin a version", "zh": "固定版本" }],
+      "collocations": ["build an image", "scan for vulnerabilities", "push to a registry"],
+      "alternatives": ["You can think of an image as a class and a container as an object."],
+      "mistakes": [{ "wrong": "We use the latest tag in production.", "right": "We pin a specific version or digest.", "note": "'latest' makes deployments unpredictable." }],
+      "followUps": [{ "id": "k8s-007-f1", "q": "Why should containers not run as root?", "a": "If an attacker escapes the application, root in the container makes privilege escalation to the host much easier." }],
+      "imageIds": []
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

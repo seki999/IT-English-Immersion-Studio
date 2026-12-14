@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-dns-failure",
+  "version": 1,
+  "title": { "en": "DNS Resolution Failure Across Clouds", "zh": "跨云 DNS 解析失败" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 4,
+  "tags": ["networking", "dns", "oci", "aws", "troubleshooting"],
+  "targetRoles": ["infrastructure-engineer", "cloud-engineer", "sre"],
+  "location": "noc",
+  "characters": ["david", "olivia"],
+  "scenes": [{ "id": "scene-dns", "title": { "en": "NOC troubleshooting call", "zh": "NOC 排障电话" }, "description": { "en": "Services in OCI cannot resolve a private hostname hosted in AWS Route 53.", "zh": "OCI 中的服务无法解析托管在 AWS Route 53 的私有域名。" }, "imageId": "img-wp-dns", "roles": [{ "characterId": "david", "responsibility": "Cloud architect" }, { "characterId": "olivia", "responsibility": "SRE on call" }] }],
+  "sentences": [
+    { "id": "dns-s1", "en": "The connection works by IP address, but the hostname doesn't resolve.", "zh": "用 IP 地址能连通，但主机名无法解析。", "chunks": ["The connection works by IP address,", "but the hostname", "doesn't resolve."], "words": [{ "text": "resolve", "ipa": "/rɪˈzɒlv/", "zh": "（域名）解析" }], "grammar": { "en": "'resolve' is intransitive here: the hostname resolves.", "zh": "resolve 此处为不及物用法。" }, "pattern": "___ works by IP, but ___ doesn't resolve.", "alternatives": ["So it's DNS, not routing."], "dialogueId": "dlg-dns-main", "imageId": "img-wp-dns", "difficulty": 3 },
+    { "id": "dns-s2", "en": "That tells us the network path is fine and the problem is name resolution.", "zh": "这说明网络路径没问题，问题在名称解析。", "chunks": ["That tells us", "the network path is fine", "and the problem is name resolution."], "words": [{ "text": "name resolution", "zh": "名称解析" }], "grammar": { "en": "'That tells us + clause' draws a conclusion from evidence.", "zh": "That tells us 从证据得出结论。" }, "pattern": "That tells us ___.", "alternatives": ["We can rule out the network."], "dialogueId": "dlg-dns-main", "difficulty": 3 },
+    { "id": "dns-s3", "en": "The private hosted zone is only visible inside the AWS VPC.", "zh": "私有托管区只在 AWS VPC 内可见。", "chunks": ["The private hosted zone", "is only visible", "inside the AWS VPC."], "words": [{ "text": "private hosted zone", "zh": "私有托管区" }], "grammar": { "en": "'only' placed before what it limits: only visible inside.", "zh": "only 放在它限制的成分前。" }, "pattern": "___ is only visible inside ___.", "alternatives": ["OCI can't see the Route 53 private zone directly."], "dialogueId": "dlg-dns-main", "difficulty": 4 },
+    { "id": "dns-s4", "en": "We need a Route 53 inbound endpoint and a forwarding rule on the OCI resolver.", "zh": "我们需要一个 Route 53 入站端点，并在 OCI 解析器上配置转发规则。", "chunks": ["We need a Route 53 inbound endpoint", "and a forwarding rule", "on the OCI resolver."], "words": [{ "text": "forwarding rule", "zh": "转发规则" }, { "text": "inbound endpoint", "zh": "入站端点" }], "grammar": { "en": "Two noun phrases joined by 'and' as objects of 'need'.", "zh": "need 后接两个并列名词短语。" }, "pattern": "We need ___ and ___.", "alternatives": ["Let's forward the zone from OCI to the Route 53 resolver."], "dialogueId": "dlg-dns-main", "difficulty": 4 },
+    { "id": "dns-s5", "en": "Can you run dig against the resolver and share the output?", "zh": "你能对解析器执行 dig 并分享输出吗？", "chunks": ["Can you run dig", "against the resolver", "and share the output?"], "words": [{ "text": "run something against", "zh": "针对……执行" }], "grammar": { "en": "'against' = targeting a server or system.", "zh": "against 表示以某服务器为目标。" }, "pattern": "Can you run ___ against ___?", "alternatives": ["Please test it with nslookup from the OCI instance."], "difficulty": 3 },
+    { "id": "dns-s6", "en": "Remember the TTL — clients may cache the old answer for a few minutes.", "zh": "注意 TTL——客户端可能会把旧结果缓存几分钟。", "chunks": ["Remember the TTL —", "clients may cache the old answer", "for a few minutes."], "words": [{ "text": "TTL (time to live)", "zh": "生存时间" }, { "text": "cache", "ipa": "/kæʃ/", "zh": "缓存" }], "grammar": { "en": "'may' expresses possibility.", "zh": "may 表示可能。" }, "pattern": "Remember ___ — ___ may ___.", "alternatives": ["It might take a few minutes to propagate."], "dialogueId": "dlg-dns-main", "difficulty": 3 },
+    { "id": "dns-s7", "en": "Resolution is working now; I'll document the design in the runbook.", "zh": "现在解析正常了；我会把设计写进运行手册。", "chunks": ["Resolution is working now;", "I'll document the design", "in the runbook."], "words": [{ "text": "document", "zh": "记录（动词）" }], "grammar": { "en": "Semicolon joins two closely related sentences.", "zh": "分号连接两个紧密相关的句子。" }, "pattern": "___ is working now; I'll ___.", "alternatives": ["Confirmed fixed — runbook updated."], "difficulty": 3 }
+  ],
+  "dialogues": [
+    { "id": "dlg-dns-main", "title": { "en": "Narrowing it down to DNS", "zh": "把问题缩小到 DNS" }, "difficulty": 4, "sceneId": "scene-dns", "lines": [
+      { "id": "dns-l1", "speaker": "olivia", "en": "The collectors in OCI can't reach the alert API in AWS. Health checks are failing.", "zh": "OCI 的采集器访问不了 AWS 的告警 API，健康检查失败。" },
+      { "id": "dns-l2", "speaker": "you", "en": "I tested from an OCI instance. The connection works by IP address, but the hostname doesn't resolve.", "zh": "我从 OCI 实例测试过：用 IP 能连通，但主机名无法解析。" },
+      { "id": "dns-l3", "speaker": "david", "en": "Good test. That tells us the network path is fine and the problem is name resolution.", "zh": "测试得好。说明网络路径没问题，问题在名称解析。" },
+      { "id": "dns-l4", "speaker": "you", "en": "Right. The private hosted zone is only visible inside the AWS VPC, and nobody configured forwarding from OCI.", "zh": "对。私有托管区只在 AWS VPC 内可见，而没人配置从 OCI 的转发。" },
+      { "id": "dns-l5", "speaker": "david", "en": "So we need a Route 53 inbound endpoint and a forwarding rule on the OCI resolver for that domain.", "zh": "所以需要一个 Route 53 入站端点，并在 OCI 解析器上为该域名配置转发规则。" },
+      { "id": "dns-l6", "speaker": "olivia", "en": "How long will that take? The collectors are buffering data but the buffer fills in about two hours.", "zh": "要多久？采集器在缓存数据，但缓冲大约两小时就满。" },
+      { "id": "dns-l7", "speaker": "you", "en": "About thirty minutes. As a workaround, I can add a host entry on the collectors right now.", "zh": "大约三十分钟。作为临时方案，我现在可以在采集器上加 hosts 条目。" },
+      { "id": "dns-l8", "speaker": "david", "en": "Do the workaround first, then the proper fix. And remember the TTL — clients may cache the old answer for a few minutes.", "zh": "先做临时方案，再做正式修复。注意 TTL——客户端可能缓存旧结果几分钟。" }
+    ] },
+    { "id": "dlg-dns-l2", "title": { "en": "Simple version", "zh": "简单版" }, "difficulty": 2, "sceneId": "scene-dns", "lines": [
+      { "id": "dns-e1", "speaker": "olivia", "en": "OCI can't connect to the API.", "zh": "OCI 连不上 API。" },
+      { "id": "dns-e2", "speaker": "you", "en": "The IP works, but the name doesn't. It's a DNS problem.", "zh": "IP 可以，名字不行，是 DNS 问题。" },
+      { "id": "dns-e3", "speaker": "olivia", "en": "Can you fix it quickly?", "zh": "能快点修吗？" },
+      { "id": "dns-e4", "speaker": "you", "en": "Yes. First a quick workaround, then the real fix.", "zh": "能。先做临时方案，再正式修复。" }
+    ] }
+  ],
+  "commonMistakes": [{ "wrong": "The network is down.", "right": "The network path is fine; only name resolution fails.", "note": "Be precise about which layer fails." }],
+  "collocations": [
+    { "id": "col-dns-1", "phrase": "resolve a hostname", "zh": "解析主机名", "example": "The instance can't resolve the hostname.", "context": "technical" },
+    { "id": "col-dns-2", "phrase": "rule out", "zh": "排除（可能性）", "example": "We ruled out routing.", "context": "technical" },
+    { "id": "col-dns-3", "phrase": "apply a workaround", "zh": "采取临时方案", "example": "We applied a workaround until the fix was deployed.", "context": "workplace" }
+  ],
+  "listeningTests": [
+    { "id": "dns-q1", "question": { "en": "What did the IP test prove?", "zh": "IP 测试证明了什么？" }, "options": ["The firewall is blocking", "The network path is fine; DNS is the problem", "The API is down", "TLS is broken"], "answer": 1, "lineIds": ["dns-l2", "dns-l3"] },
+    { "id": "dns-q2", "question": { "en": "What is the temporary workaround?", "zh": "临时方案是什么？" }, "options": ["Restart the API", "Add a host entry on the collectors", "Disable TLS", "Increase the buffer"], "answer": 1, "lineIds": ["dns-l7"] }
+  ],
+  "speakingExercises": [{ "id": "dns-sp1", "type": "explain-diagram", "prompt": { "en": "Explain how a name in a Route 53 private zone gets resolved from OCI after the fix.", "zh": "说明修复后，OCI 如何解析 Route 53 私有区中的名称。" }, "hints": ["The OCI resolver forwards…", "to the inbound endpoint…", "which answers from the private zone"], "modelAnswer": "The OCI instance asks the VCN resolver. A forwarding rule sends queries for that domain over the private connection to the Route 53 inbound endpoint in the VPC. The endpoint answers from the private hosted zone, and the answer comes back to the instance." }],
+  "roleplayTasks": [],
+  "imageRequests": [{ "id": "img-wp-dns", "courseId": "wp-dns-failure", "category": "networking", "prompt": "Diagram-like scene: OCI resolver forwarding DNS queries over a private link to an AWS Route 53 inbound endpoint, engineers in a NOC", "style": "isometric-diagram", "aspectRatio": "16:9", "path": "assets/images/networking/img-wp-dns.webp", "altEn": "DNS forwarding from OCI to Route 53", "altZh": "从 OCI 转发 DNS 到 Route 53" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

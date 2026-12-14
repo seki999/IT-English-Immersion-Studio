@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-disagree-politely",
+  "version": 1,
+  "title": {
+    "en": "Disagreeing Politely Shadowing",
+    "zh": "礼貌表达不同意见跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Disagree constructively without sounding rude.",
+    "zh": "10 个地道句子，用于跟读与复述。建设性地表达不同意见而不失礼。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 4,
+  "tags": [
+    "shadowing",
+    "communication",
+    "meeting"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Disagree constructively without sounding rude.",
+      "zh": "建设性地表达不同意见而不失礼。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-disagree-politely-s1",
+      "en": "I see your point, but I have a slightly different view.",
+      "zh": "我理解你的观点，但我看法稍有不同。",
+      "chunks": [
+        "I see your point,",
+        "but I have a slightly different view."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s2",
+      "en": "I'm not sure that would work in our case.",
+      "zh": "我不确定那在我们的情况下是否可行。",
+      "chunks": [
+        "I'm not sure that would work in our case."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s3",
+      "en": "Could we look at the data before we decide?",
+      "zh": "决定之前能先看看数据吗？",
+      "chunks": [
+        "Could we look at the data before we decide?"
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s4",
+      "en": "My concern is that this would add a lot of operational overhead.",
+      "zh": "我担心这会增加很多运维开销。",
+      "chunks": [
+        "My concern is that this would add a lot of operational overhead."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s5",
+      "en": "What if we tried a smaller version first?",
+      "zh": "如果先试一个小版本呢？",
+      "chunks": [
+        "What if we tried a smaller version first?"
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s6",
+      "en": "I agree with the goal, but not with the timeline.",
+      "zh": "我同意目标，但不同意时间表。",
+      "chunks": [
+        "I agree with the goal,",
+        "but not with the timeline."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s7",
+      "en": "Let me play devil's advocate for a moment.",
+      "zh": "我来唱一下反调。",
+      "chunks": [
+        "Let me play devil's advocate for a moment."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s8",
+      "en": "That's fair. I hadn't thought about it that way.",
+      "zh": "有道理，我之前没那样想过。",
+      "chunks": [
+        "That's fair.",
+        "I hadn't thought about it that way."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s9",
+      "en": "Can we agree to disagree and revisit this next week?",
+      "zh": "我们先保留分歧，下周再讨论好吗？",
+      "chunks": [
+        "Can we agree to disagree and revisit this next week?"
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    },
+    {
+      "id": "sh-disagree-politely-s10",
+      "en": "Whatever we decide, I'll fully support it.",
+      "zh": "无论决定什么，我都会全力支持。",
+      "chunks": [
+        "Whatever we decide,",
+        "I'll fully support it."
+      ],
+      "difficulty": 4,
+      "tags": [
+        "communication",
+        "meeting"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-disagree-politely-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-disagree-politely-s1",
+        "sh-disagree-politely-s2",
+        "sh-disagree-politely-s3",
+        "sh-disagree-politely-s4",
+        "sh-disagree-politely-s5",
+        "sh-disagree-politely-s6",
+        "sh-disagree-politely-s7",
+        "sh-disagree-politely-s8",
+        "sh-disagree-politely-s9",
+        "sh-disagree-politely-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-disagree-politely-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-disagree-politely-s1",
+        "sh-disagree-politely-s2",
+        "sh-disagree-politely-s3",
+        "sh-disagree-politely-s4",
+        "sh-disagree-politely-s5",
+        "sh-disagree-politely-s6",
+        "sh-disagree-politely-s7",
+        "sh-disagree-politely-s8",
+        "sh-disagree-politely-s9",
+        "sh-disagree-politely-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-disagree-politely-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "I see your point, but I have a slightly different view.",
+        "I agree with the goal, but not with the timeline."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

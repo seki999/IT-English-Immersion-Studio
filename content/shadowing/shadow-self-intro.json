@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadow-self-intro",
+  "version": 1,
+  "title": {
+    "en": "Self-Introduction Shadowing",
+    "zh": "自我介绍跟读"
+  },
+  "summary": {
+    "en": "10 natural sentences for shadowing and repeat-after practice. Speak about your background clearly and confidently.",
+    "zh": "10 个地道句子，用于跟读与复述。清晰自信地介绍背景。"
+  },
+  "category": "shadowing",
+  "courseType": "shadowing",
+  "difficulty": 2,
+  "tags": [
+    "shadowing",
+    "self-introduction"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Speak about your background clearly and confidently.",
+      "zh": "清晰自信地介绍背景。"
+    },
+    {
+      "en": "Shadow each sentence at natural speed without the script.",
+      "zh": "不看稿以自然语速跟读每一句。"
+    }
+  ],
+  "location": "speaking-studio",
+  "characters": [
+    "grace"
+  ],
+  "sentences": [
+    {
+      "id": "sh-self-intro-s1",
+      "en": "I'm an infrastructure engineer with over twenty years of experience.",
+      "zh": "我是一名有二十多年经验的基础设施工程师。",
+      "chunks": [
+        "I'm an infrastructure engineer with over twenty years of experience."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s2",
+      "en": "Most of my career has been in large-scale system operations.",
+      "zh": "我职业生涯大部分时间在做大规模系统运维。",
+      "chunks": [
+        "Most of my career has been in large-scale system operations."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s3",
+      "en": "Over the last few years, I've focused on cloud and automation.",
+      "zh": "过去几年我专注于云和自动化。",
+      "chunks": [
+        "Over the last few years,",
+        "I've focused on cloud and automation."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s4",
+      "en": "In my current role, I'm responsible for the AWS platform and our CI/CD pipelines.",
+      "zh": "在现职中我负责 AWS 平台和 CI/CD 流水线。",
+      "chunks": [
+        "In my current role,",
+        "I'm responsible for the AWS platform and our CI/CD pipelines."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s5",
+      "en": "One project I'm proud of is a migration we completed without any downtime.",
+      "zh": "我引以为豪的一个项目是零停机完成的迁移。",
+      "chunks": [
+        "One project I'm proud of is a migration we completed without any downtime."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s6",
+      "en": "I enjoy turning manual work into reliable automation.",
+      "zh": "我喜欢把手工工作变成可靠的自动化。",
+      "chunks": [
+        "I enjoy turning manual work into reliable automation."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s7",
+      "en": "I work well with both engineers and business stakeholders.",
+      "zh": "我和工程师、业务相关方都合作得很好。",
+      "chunks": [
+        "I work well with both engineers and business stakeholders."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s8",
+      "en": "I'm now looking for a role where I can work on a global platform.",
+      "zh": "我现在在寻找能做全球化平台的职位。",
+      "chunks": [
+        "I'm now looking for a role where I can work on a global platform."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s9",
+      "en": "I believe my experience in operations would be useful to your team.",
+      "zh": "我相信我的运维经验对贵团队有用。",
+      "chunks": [
+        "I believe my experience in operations would be useful to your team."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    },
+    {
+      "id": "sh-self-intro-s10",
+      "en": "Thank you for taking the time to meet with me today.",
+      "zh": "感谢您今天抽时间见我。",
+      "chunks": [
+        "Thank you for taking the time to meet with me today."
+      ],
+      "difficulty": 2,
+      "tags": [
+        "self-introduction"
+      ]
+    }
+  ],
+  "shadowingExercises": [
+    {
+      "id": "sh-self-intro-ex1",
+      "title": {
+        "en": "Listen and repeat",
+        "zh": "听后复述"
+      },
+      "sentenceIds": [
+        "sh-self-intro-s1",
+        "sh-self-intro-s2",
+        "sh-self-intro-s3",
+        "sh-self-intro-s4",
+        "sh-self-intro-s5",
+        "sh-self-intro-s6",
+        "sh-self-intro-s7",
+        "sh-self-intro-s8",
+        "sh-self-intro-s9",
+        "sh-self-intro-s10"
+      ],
+      "mode": "repeat-after",
+      "repeat": 2
+    },
+    {
+      "id": "sh-self-intro-ex2",
+      "title": {
+        "en": "Shadow at natural speed",
+        "zh": "自然语速影子跟读"
+      },
+      "sentenceIds": [
+        "sh-self-intro-s1",
+        "sh-self-intro-s2",
+        "sh-self-intro-s3",
+        "sh-self-intro-s4",
+        "sh-self-intro-s5",
+        "sh-self-intro-s6",
+        "sh-self-intro-s7",
+        "sh-self-intro-s8",
+        "sh-self-intro-s9",
+        "sh-self-intro-s10"
+      ],
+      "mode": "shadowing",
+      "repeat": 3
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "sh-self-intro-sp1",
+      "type": "retell",
+      "prompt": {
+        "en": "Without the script, say the key sentences in your own words, adapted to your real situation.",
+        "zh": "不看稿，用自己的话并结合真实情况说出关键句。"
+      },
+      "hints": [
+        "I'm an infrastructure engineer with over twenty years of experience.",
+        "I enjoy turning manual work into reliable automation."
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

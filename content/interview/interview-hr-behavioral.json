@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "interview-hr-behavioral",
+  "version": 1,
+  "title": { "en": "HR & Behavioural Interview Essentials", "zh": "HR 与行为面试必备" },
+  "summary": { "en": "The questions every foreign-company interview in Japan starts with, plus STAR/CAR behavioural stories.", "zh": "在日外企面试几乎必问的问题，以及 STAR/CAR 行为面试故事。" },
+  "category": "interview",
+  "courseType": "interview-set",
+  "difficulty": 3,
+  "tags": ["interview", "hr", "behavioral", "star"],
+  "targetRoles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"],
+  "location": "interview-center",
+  "characters": ["emma", "interviewer"],
+  "interviewQuestions": [
+    {
+      "id": "hr-001", "question": "Why are you looking for a new position?", "zh": "你为什么在找新工作？", "difficulty": 2,
+      "roles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"], "category": "hr", "method": "opinion",
+      "answers": {
+        "basic": "I want to work in an international team and use English every day.",
+        "standard": "I've learned a lot in my current company, but most of my work is now with domestic clients. I'm looking for a global engineering team where I can work in English, use modern cloud technologies, and have a bigger impact on the platform.",
+        "advanced": "I'm proud of what I've built in my current role, and I'm leaving on good terms. The main reason is direction: I want to focus on cloud-native platforms and work in a global team where English is the working language. This role matches that very well — it combines the AWS and Kubernetes work I enjoy with the chance to collaborate with engineers in different regions."
+      },
+      "experienceTemplate": "In my current company I have [what you achieved]. However, [neutral reason, e.g. most projects are domestic / limited cloud work]. I'm looking for [what this role offers], especially [one specific point from the job description].",
+      "explanation": { "en": "Stay positive, never criticise your current employer, connect your reason to the new role.", "zh": "保持积极，不批评现雇主，把离职原因与新岗位联系起来。" },
+      "vocabulary": [{ "term": "on good terms", "zh": "关系良好地（离开）" }, { "term": "working language", "zh": "工作语言" }, { "term": "direction", "zh": "方向" }],
+      "collocations": ["look for a new position", "leave on good terms", "have a bigger impact"],
+      "alternatives": ["I'm ready for the next step in my career.", "I'm looking for more ownership of cloud architecture."],
+      "mistakes": [{ "wrong": "My boss is bad and the salary is low.", "right": "I'm looking for a role with more scope and growth.", "note": "Negative reasons make interviewers worry you will complain about them too." }],
+      "followUps": [{ "id": "hr-001-f1", "q": "How long have you been looking?", "zh": "你找工作多久了？", "a": "I started actively looking about a month ago. I'm being selective because I want the right long-term fit." }],
+      "imageIds": []
+    },
+    {
+      "id": "hr-002", "question": "Why do you want to work for our company?", "zh": "你为什么想加入我们公司？", "difficulty": 2,
+      "roles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"], "category": "hr", "method": "opinion",
+      "answers": {
+        "basic": "I like your products, and the role matches my cloud experience.",
+        "standard": "Three reasons. First, your platform runs at a scale I find exciting. Second, the role focuses on AWS and Kubernetes, which is exactly where my experience is. Third, I like your engineering culture — I read your engineering blog and the post on incident reviews was very practical.",
+        "advanced": "I did some research before applying. Your company is moving its core services to Kubernetes on AWS, and the job description mentions improving reliability and developer experience. That's the kind of work I've been doing, and I'd like to do it at a larger scale. I also value that you publish blameless post-incident reviews — it tells me the team learns from failures instead of blaming people."
+      },
+      "experienceTemplate": "I'm interested for [number] reasons. First, [something specific about the company]. Second, [how the role matches my experience in ___]. Third, [culture / product / mission point I actually researched].",
+      "explanation": { "en": "Show research. Give 2–3 concrete, specific reasons.", "zh": "体现你做过调研，给出 2–3 个具体理由。" },
+      "vocabulary": [{ "term": "engineering culture", "zh": "工程文化" }, { "term": "at scale", "zh": "大规模地" }, { "term": "blameless", "zh": "不追责的" }],
+      "collocations": ["do some research", "match my experience", "value a culture"],
+      "alternatives": ["What attracted me to this role is…"],
+      "mistakes": [{ "wrong": "Because your company is famous and pays well.", "right": "Because the role matches my experience and I respect your engineering practices.", "note": "Focus on fit, not only on money or brand." }],
+      "followUps": [{ "id": "hr-002-f1", "q": "What do you know about our main product?", "a": "From what I've read, it's [product description]. I'd be happy to learn more about how the platform team supports it." }],
+      "imageIds": []
+    },
+    {
+      "id": "hr-003", "question": "What are your salary expectations?", "zh": "你的期望薪资是多少？", "difficulty": 3,
+      "roles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"], "category": "hr", "method": "opinion",
+      "answers": {
+        "basic": "I'm looking for between 9 and 11 million yen a year.",
+        "standard": "Based on my experience and the market for this kind of role in Tokyo, I'm looking for an annual base salary in the range of 9 to 11 million yen. That said, I'm flexible depending on the total package, including bonus and benefits.",
+        "advanced": "I've looked at market data for senior cloud roles in Tokyo, and with my experience, a base salary in the range of 9 to 11 million yen feels appropriate. I'm more interested in the overall fit and the total compensation than a single number, so I'd like to understand the full package — base, bonus, stock and benefits — before we finalise anything."
+      },
+      "experienceTemplate": "Based on [my experience / market research for ___ roles in ___], I'm looking for a base salary in the range of [your real range]. I'm flexible depending on [bonus / stock / remote work / benefits].",
+      "explanation": { "en": "Give a researched range, mention 'base' vs. 'total package', show some flexibility.", "zh": "给出有依据的区间，区分基本工资和总薪酬，并表现出一定弹性。（示例数字请替换为你自己的期望）" },
+      "vocabulary": [{ "term": "base salary", "zh": "基本年薪" }, { "term": "total package", "zh": "总薪酬" }, { "term": "in the range of", "zh": "在……范围内" }],
+      "collocations": ["salary expectations", "market rate", "finalise an offer"],
+      "alternatives": ["Could you share the budgeted range for this role first?"],
+      "mistakes": [{ "wrong": "I want as much as possible.", "right": "I'm looking for a range of X to Y, depending on the total package.", "note": "Give a concrete range." }],
+      "followUps": [{ "id": "hr-003-f1", "q": "What is your current salary?", "a": "My current total compensation is around [amount]. I'm basing my expectations on the scope of this role and the market rate." }],
+      "imageIds": []
+    },
+    {
+      "id": "hr-004", "question": "What is your greatest weakness?", "zh": "你最大的弱点是什么？", "difficulty": 3,
+      "roles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"], "category": "hr", "method": "opinion",
+      "answers": {
+        "basic": "My spoken English in long meetings is not perfect yet, but I'm practising every day.",
+        "standard": "Honestly, my spoken English in long, fast meetings is still a weak point. I read and write technical English comfortably, but in a 60-minute discussion I sometimes need a moment to follow everything. I practise speaking every day, and in meetings I confirm action items in writing so nothing is missed.",
+        "advanced": "One area I'm actively working on is following long, fast English meetings. My reading and writing are strong — I work with English documentation every day — but in a fast discussion with several speakers I occasionally lose a detail. To manage that, I summarise decisions in the chat during the meeting and send a short written recap afterwards. I also do daily listening and speaking practice, and it's improving steadily."
+      },
+      "experienceTemplate": "One area I'm working on is [real weakness, not critical for the role]. For example, [situation]. To improve, I [concrete action], and as a result [evidence of progress].",
+      "explanation": { "en": "Pick a real but manageable weakness, then show your concrete plan.", "zh": "选择真实但可控的弱点，并说明具体改进行动。" },
+      "vocabulary": [{ "term": "weak point", "zh": "弱点" }, { "term": "recap", "zh": "回顾总结" }, { "term": "steadily", "zh": "稳步地" }],
+      "collocations": ["work on a weakness", "send a recap", "improve steadily"],
+      "alternatives": ["Something I'm improving is…"],
+      "mistakes": [{ "wrong": "I'm a perfectionist.", "right": "Name a real weakness with an improvement plan.", "note": "Cliché answers sound insincere." }],
+      "followUps": [{ "id": "hr-004-f1", "q": "How would that affect your work here?", "a": "Very little in practice, because I always confirm decisions in writing. And it gets better every month." }],
+      "imageIds": []
+    },
+    {
+      "id": "hr-005", "question": "Do you have any questions for us?", "zh": "你有什么问题要问我们吗？", "difficulty": 2,
+      "roles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"], "category": "hr", "method": "opinion",
+      "answers": {
+        "basic": "Yes. What does a typical day look like in this team?",
+        "standard": "Yes, I have a few. What would success look like in the first six months for this role? How is the team organised across regions? And how do you handle on-call?",
+        "advanced": "Yes, thank you. First, what are the biggest technical challenges the team is facing this year? Second, what would you expect me to deliver in the first 90 days? And finally, how do engineers here grow — is there a technical career path to staff or principal level?"
+      },
+      "experienceTemplate": "Yes, I'd like to ask [2–3 questions about team, expectations, challenges, growth]. (Prepare questions that show interest in the work, not only benefits.)",
+      "explanation": { "en": "Always ask 2–3 thoughtful questions. Avoid asking only about holidays or salary in the first round.", "zh": "一定要问 2–3 个有思考的问题，一面不要只问假期或薪资。" },
+      "vocabulary": [{ "term": "on-call", "zh": "值班（随时响应故障）" }, { "term": "career path", "zh": "职业路径" }],
+      "collocations": ["face a challenge", "deliver in the first 90 days", "career path"],
+      "alternatives": ["Could you tell me more about…?"],
+      "mistakes": [{ "wrong": "No, I don't have any questions.", "right": "Yes, I'd like to know more about…", "note": "No questions can look like low interest." }],
+      "followUps": [],
+      "imageIds": []
+    },
+    {
+      "id": "hr-006", "question": "How do you feel about working in an English-speaking environment?", "zh": "你对在英语环境中工作怎么看？", "difficulty": 2,
+      "roles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"], "category": "hr", "method": "opinion",
+      "answers": {
+        "basic": "I'm comfortable with it. I read and write English every day at work.",
+        "standard": "I'm comfortable and actually looking forward to it. I use English documentation, tickets and chat every day. Speaking in long meetings is the area I'm still improving, so I practise daily and confirm key points in writing.",
+        "advanced": "It's one of the main reasons I applied. Technical English is part of my daily work — documentation, design reviews, vendor support cases. I can run a stand-up and explain an architecture in English. For long, fast meetings I'm still building speed, and I've built habits for that: I prepare questions beforehand and summarise decisions in writing afterwards."
+      },
+      "experienceTemplate": "I use English for [documents / tickets / vendor support / meetings] about [frequency]. I'm comfortable with [___]. I'm improving [___] by [___].",
+      "explanation": { "en": "Be honest about your level and show concrete habits.", "zh": "如实说明水平，并展示具体的应对习惯。" },
+      "vocabulary": [{ "term": "look forward to + V-ing", "zh": "期待" }, { "term": "vendor support case", "zh": "厂商支持工单" }],
+      "collocations": ["English-speaking environment", "build speed", "summarise decisions"],
+      "alternatives": ["I'm confident working in English."],
+      "mistakes": [{ "wrong": "I look forward to work in English.", "right": "I look forward to working in English.", "note": "'to' here is a preposition, so use V-ing." }],
+      "followUps": [{ "id": "hr-006-f1", "q": "Can you give an example of a meeting you ran in English?", "a": "Yes — [describe a real meeting: purpose, participants, outcome]." }],
+      "imageIds": []
+    },
+    {
+      "id": "beh-001", "question": "Tell me about a time you handled a production incident under pressure.", "zh": "讲一次你在压力下处理生产故障的经历。", "difficulty": 3,
+      "roles": ["sre", "devops-engineer", "cloud-engineer", "infrastructure-engineer", "technical-lead"], "category": "behavioral-pm", "method": "STAR",
+      "answers": {
+        "basic": "Our API went down at night. I checked the logs, rolled back the release, and the service recovered in 30 minutes.",
+        "standard": "Situation: one evening our customer-facing API started returning 502 errors. Task: I was on call, so I had to restore service quickly. Action: I checked the dashboards, saw the errors started right after a deployment, and rolled back. Then I kept stakeholders updated every 15 minutes. Result: the service recovered within about 30 minutes, and in the post-incident review we added a canary step to the pipeline.",
+        "advanced": "Situation: during a peak period, our payment API's error rate jumped to around 20%. Task: as incident commander, I needed to restore service and keep the business informed. Action: I opened an incident channel, assigned one person to investigate and one to communicate, and checked what had changed. A config change had reduced the database connection pool. We rolled it back, confirmed recovery with metrics, and only then closed the bridge. Result: total impact was about 25 minutes. Afterwards we added config validation in CI and an alert on connection-pool saturation, and we haven't seen the issue again."
+      },
+      "experienceTemplate": "Situation: [when, what system, what impact]. Task: [your role — on-call / commander / investigator]. Action: [3 concrete steps you took, in order]. Result: [how long, what recovered, what you changed to prevent recurrence — real numbers only].",
+      "explanation": { "en": "STAR = Situation, Task, Action, Result. Spend most time on Action, and say 'I' for your own actions.", "zh": "STAR：情境、任务、行动、结果。重点讲行动，并用 I 说明你本人做了什么。" },
+      "vocabulary": [{ "term": "incident commander", "zh": "故障指挥官" }, { "term": "roll back", "zh": "回滚" }, { "term": "post-incident review", "zh": "事后复盘" }],
+      "collocations": ["restore service", "keep stakeholders updated", "prevent recurrence"],
+      "alternatives": ["One incident that comes to mind is…"],
+      "mistakes": [{ "wrong": "We fixed it.", "right": "I identified the change and rolled it back.", "note": "Interviewers want to know what YOU did." }],
+      "followUps": [{ "id": "beh-001-f1", "q": "What would you do differently next time?", "a": "I'd declare the incident earlier. We spent the first ten minutes debugging quietly before involving others." }, { "id": "beh-001-f2", "q": "How did you communicate with non-technical stakeholders?", "a": "I gave short updates: impact, current status, next step, and time of the next update — no technical jargon." }],
+      "imageIds": []
+    },
+    {
+      "id": "beh-002", "question": "Tell me about a time you disagreed with a colleague or manager.", "zh": "讲一次你与同事或上司意见不一致的经历。", "difficulty": 3,
+      "roles": ["cloud-engineer", "devops-engineer", "sre", "solution-architect", "technical-lead", "project-manager", "backend-engineer", "full-stack-engineer", "infrastructure-engineer"], "category": "behavioral-pm", "method": "CAR",
+      "answers": {
+        "basic": "My manager wanted to skip testing to meet a deadline. I explained the risk and we agreed on a smaller test plan.",
+        "standard": "Context: my manager wanted to release a network change without a staging test to meet a deadline. Action: I explained the specific risk — the change touched routing for all regions — and proposed a 30-minute test in staging instead of the full test cycle. Result: we kept the deadline, and the test actually caught a misconfigured route.",
+        "advanced": "Context: an architect on my team wanted to put all services in one large Kubernetes cluster, while I preferred separate clusters for production and non-production. Action: instead of arguing opinions, I wrote a one-page comparison covering blast radius, cost and operational effort, and suggested we decide with the team lead. Result: we chose separate clusters, but adopted his idea of shared Terraform modules. The relationship stayed good because we focused on data, not on who was right."
+      },
+      "experienceTemplate": "Context: [who, what decision, why it mattered]. Action: [how you raised it respectfully + data you used + compromise proposed]. Result: [decision, outcome, relationship afterwards].",
+      "explanation": { "en": "CAR = Context, Action, Result. Show respect, data and a constructive outcome.", "zh": "CAR：背景、行动、结果。体现尊重、数据和建设性结果。" },
+      "vocabulary": [{ "term": "blast radius", "zh": "影响范围（爆炸半径）" }, { "term": "compromise", "zh": "折中方案" }],
+      "collocations": ["raise a concern", "propose an alternative", "reach an agreement"],
+      "alternatives": ["We had different views on…"],
+      "mistakes": [{ "wrong": "I told him he was wrong.", "right": "I shared my concern and proposed an alternative.", "note": "Show collaboration, not conflict." }],
+      "followUps": [{ "id": "beh-002-f1", "q": "What if the final decision had gone against you?", "a": "I would commit to it fully, and document my concern so we can revisit it if the risk appears." }],
+      "imageIds": []
+    },
+    {
+      "id": "beh-003", "question": "How do you manage a project that is falling behind schedule?", "zh": "项目进度落后时你如何管理？", "difficulty": 3,
+      "roles": ["project-manager", "technical-lead", "solution-architect"], "category": "behavioral-pm", "method": "STAR",
+      "answers": {
+        "basic": "I find the cause of the delay, talk to the team, and adjust the plan or scope.",
+        "standard": "First, I find out why we're behind — scope, dependencies, or capacity. Then I discuss options with the team: reduce scope, add people to independent tasks, or move the date. I report early to stakeholders with a recovery plan, because bad news gets worse with time.",
+        "advanced": "I treat it as a risk to manage, not a surprise to hide. In one migration project we were two weeks behind because a vendor delivered the circuit late. I mapped the critical path, moved non-dependent work forward, and split the go-live into two phases so the most valuable part could ship on time. I informed the customer immediately with two options and a recommendation. We delivered phase one on the original date and phase two ten days later, and the customer appreciated the early warning."
+      },
+      "experienceTemplate": "Situation: [project, how far behind, why]. Task: [your responsibility]. Action: [analysis, options, communication]. Result: [outcome with dates].",
+      "explanation": { "en": "Show analysis (critical path), options (scope / resources / time) and early communication.", "zh": "体现分析（关键路径）、选项（范围/资源/时间）以及尽早沟通。" },
+      "vocabulary": [{ "term": "critical path", "zh": "关键路径" }, { "term": "fall behind schedule", "zh": "进度落后" }, { "term": "recovery plan", "zh": "挽回计划" }],
+      "collocations": ["fall behind schedule", "escalate early", "split into phases"],
+      "alternatives": ["When a project slips, my first step is…"],
+      "mistakes": [{ "wrong": "I ask everyone to work overtime.", "right": "I re-plan based on the critical path and communicate early.", "note": "Overtime alone is not a plan." }],
+      "followUps": [{ "id": "beh-003-f1", "q": "How do you tell a customer about a delay?", "a": "Early, with facts, impact, options and a recommendation — and I confirm the agreement in writing." }],
+      "imageIds": []
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seki999.github.io/IT-English-Immersion-Studio/schemas/meeting.schema.json",
+  "title": "IT English Immersion Studio — meeting",
+  "description": "Meeting metadata plus a meeting script. Schema version 1.0.0. Generated from src/types/schema.ts — do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "meeting": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "short",
+            "regular",
+            "professional",
+            "complex",
+            "deep-dive"
+          ]
+        },
+        "agenda": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "zh": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "id",
+              "en",
+              "zh"
+            ]
+          }
+        },
+        "decisions": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "zh": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "en",
+              "zh"
+            ]
+          }
+        },
+        "actionItems": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "zh": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "due": {
+                "type": "string",
+                "maxLength": 60
+              }
+            },
+            "required": [
+              "owner",
+              "en",
+              "zh"
+            ]
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "zh": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "en",
+            "zh"
+          ]
+        },
+        "keywords": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      },
+      "required": [
+        "series",
+        "episode",
+        "format",
+        "agenda",
+        "summary"
+      ]
+    },
+    "meetingScript": {
+      "minItems": 10,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "speaker": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "emotion": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "happy",
+              "concerned",
+              "thinking",
+              "serious"
+            ]
+          },
+          "agendaId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "key": {
+            "type": "boolean"
+          },
+          "diagramNodeId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "pauseAfterMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "id",
+          "speaker",
+          "en",
+          "zh"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meeting",
+    "meetingScript"
+  ]
+}

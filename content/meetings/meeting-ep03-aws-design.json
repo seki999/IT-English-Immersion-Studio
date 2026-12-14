@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "meeting-ep03-aws-design",
+  "version": 1,
+  "title": { "en": "Project Skyline Ep.3 — AWS Infrastructure Design Review", "zh": "Skyline 项目 第3集 — AWS 基础设施设计评审" },
+  "category": "meeting",
+  "courseType": "meeting",
+  "difficulty": 3,
+  "tags": ["meeting", "aws", "architecture", "kubernetes", "security"],
+  "targetRoles": ["cloud-engineer", "solution-architect", "devops-engineer"],
+  "location": "conference-room",
+  "characters": ["david", "priya", "alex", "michael"],
+  "meeting": {
+    "series": "Project Skyline", "episode": 3, "format": "short",
+    "agenda": [{ "id": "ag1", "en": "Account and network layout", "zh": "账户与网络布局" }, { "id": "ag2", "en": "Compute and data", "zh": "计算与数据" }, { "id": "ag3", "en": "Security review comments", "zh": "安全评审意见" }],
+    "decisions": [{ "en": "Separate AWS accounts for production and non-production.", "zh": "生产与非生产使用独立 AWS 账户。" }, { "en": "Use a managed time-series backend instead of self-hosting.", "zh": "使用托管时序后端而非自建。" }],
+    "actionItems": [{ "owner": "you", "en": "Update the VPC module for three AZs and per-AZ NAT gateways.", "zh": "更新 VPC 模块：三可用区、每可用区一个 NAT。", "due": "Next Tuesday" }, { "owner": "priya", "en": "Review the IAM roles for the collectors.", "zh": "审查采集器的 IAM 角色。", "due": "Next Monday" }],
+    "summary": { "en": "The AWS design uses separate accounts, a three-AZ VPC, EKS for the platform and a managed time-series backend. Security asked for private endpoints and IRSA for every collector.", "zh": "AWS 设计采用独立账户、三可用区 VPC、EKS 平台与托管时序后端。安全要求私有终端节点和每个采集器使用 IRSA。" },
+    "keywords": ["account", "availability zone", "NAT gateway", "managed service", "IRSA", "private endpoint"]
+  },
+  "meetingScript": [
+    { "id": "m3-l01", "speaker": "david", "agendaId": "ag1", "en": "Thanks for coming to the design review. I'll go through the AWS part first, and please interrupt me if anything is unclear.", "zh": "感谢参加设计评审。我先讲 AWS 部分，有不清楚的地方请随时打断。" },
+    { "id": "m3-l02", "speaker": "david", "agendaId": "ag1", "key": true, "en": "We'll use two accounts: one for production and one for everything else. That limits the blast radius if something goes wrong in staging.", "zh": "我们用两个账户：一个生产，一个其他所有。这样 staging 出问题时能限制影响范围。" },
+    { "id": "m3-l03", "speaker": "david", "agendaId": "ag1", "diagramNodeId": "priv", "en": "Each account has a VPC across three Availability Zones, with public subnets for the load balancers and private subnets for everything else.", "zh": "每个账户有一个跨三个可用区的 VPC，公有子网放负载均衡器，私有子网放其他所有东西。" },
+    { "id": "m3-l04", "speaker": "you", "agendaId": "ag1", "key": true, "en": "Do we want one NAT gateway per AZ? It costs more, but a single NAT gateway would be a single point of failure.", "zh": "要每个可用区一个 NAT 网关吗？成本更高，但单个 NAT 网关会成为单点故障。" },
+    { "id": "m3-l05", "speaker": "david", "agendaId": "ag1", "en": "For production, yes, one per AZ. For non-production, one is fine — we can accept the risk there.", "zh": "生产环境是的，每可用区一个。非生产一个就够——那里可以接受风险。" },
+    { "id": "m3-l06", "speaker": "david", "agendaId": "ag2", "en": "The platform runs on EKS. For metrics storage, I'm proposing a managed time-series service rather than running our own cluster.", "zh": "平台运行在 EKS 上。指标存储我建议用托管时序服务，而不是自建集群。" },
+    { "id": "m3-l07", "speaker": "alex", "agendaId": "ag2", "en": "I'm in favour. Running a time-series database at scale is a full-time job, and we don't have that capacity.", "zh": "我赞成。大规模运维时序数据库是一份全职工作，我们没有这个人力。" },
+    { "id": "m3-l08", "speaker": "michael", "agendaId": "ag2", "en": "What's the cost difference? I need to report it to the customer.", "zh": "成本差多少？我需要向客户汇报。" },
+    { "id": "m3-l09", "speaker": "david", "agendaId": "ag2", "en": "The managed service is a bit more expensive on paper, but when you include the engineering time, it's cheaper. I'll put the numbers in the design document.", "zh": "账面上托管服务略贵，但算上工程时间反而更便宜。我会把数字写进设计文档。" },
+    { "id": "m3-l10", "speaker": "priya", "agendaId": "ag3", "key": true, "en": "I have two comments from the security side. First, the collectors should use IAM roles for service accounts, not shared access keys.", "zh": "安全方面我有两点意见。第一，采集器应使用服务账户 IAM 角色（IRSA），而不是共享访问密钥。" },
+    { "id": "m3-l11", "speaker": "priya", "agendaId": "ag3", "en": "Second, traffic to AWS services should go through VPC endpoints, so it never leaves the AWS network.", "zh": "第二，访问 AWS 服务的流量应走 VPC 终端节点，这样不会离开 AWS 网络。" },
+    { "id": "m3-l12", "speaker": "you", "agendaId": "ag3", "en": "That also reduces NAT gateway data charges, so it's good for cost too.", "zh": "这也能降低 NAT 网关的数据费用，对成本也有好处。" },
+    { "id": "m3-l13", "speaker": "david", "agendaId": "ag3", "en": "Agreed on both. Let's capture the decisions: separate accounts, three AZs, managed metrics backend, IRSA and VPC endpoints.", "zh": "两点都同意。记录决策：独立账户、三可用区、托管指标后端、IRSA 和 VPC 终端节点。" },
+    { "id": "m3-l14", "speaker": "you", "agendaId": "ag3", "key": true, "en": "I'll update the VPC module for three AZs and per-AZ NAT gateways by next Tuesday and add the endpoints at the same time.", "zh": "我会在下周二前把 VPC 模块更新为三可用区和每可用区 NAT，同时加上终端节点。" }
+  ],
+  "sentences": [
+    { "id": "m3-s1", "en": "Please interrupt me if anything is unclear.", "zh": "有不清楚的地方请随时打断我。", "chunks": ["Please interrupt me", "if anything is unclear."], "words": [{ "text": "interrupt", "zh": "打断" }], "grammar": { "zh": "祈使句 + 条件。" }, "difficulty": 2 },
+    { "id": "m3-s2", "en": "That limits the blast radius if something goes wrong.", "zh": "出问题时这能限制影响范围。", "chunks": ["That limits the blast radius", "if something goes wrong."], "words": [{ "text": "go wrong", "zh": "出问题" }], "grammar": { "zh": "条件状语从句。" }, "difficulty": 3 },
+    { "id": "m3-s3", "en": "We can accept the risk there.", "zh": "那里我们可以接受风险。", "chunks": ["We can accept the risk", "there."], "words": [{ "text": "accept a risk", "zh": "接受风险" }], "grammar": { "zh": "there 指非生产环境。" }, "difficulty": 2 },
+    { "id": "m3-s4", "en": "I'm in favour.", "zh": "我赞成。", "chunks": ["I'm in favour."], "words": [{ "text": "in favour (of)", "zh": "赞成" }], "grammar": { "zh": "英式拼写 favour，美式 favor。" }, "difficulty": 2 },
+    { "id": "m3-s5", "en": "It's a bit more expensive on paper, but cheaper when you include the engineering time.", "zh": "账面上略贵，但算上工程时间就更便宜。", "chunks": ["It's a bit more expensive on paper,", "but cheaper", "when you include the engineering time."], "words": [{ "text": "on paper", "zh": "账面上、理论上" }], "grammar": { "zh": "比较级对比。" }, "difficulty": 3 },
+    { "id": "m3-s6", "en": "Let's capture the decisions.", "zh": "把决策记录下来。", "chunks": ["Let's capture", "the decisions."], "words": [{ "text": "capture", "zh": "记录" }], "grammar": { "zh": "capture 在会议中意为记录。" }, "difficulty": 2 }
+  ],
+  "listeningTests": [
+    { "id": "m3-q1", "question": { "en": "Why use one NAT gateway per AZ in production?", "zh": "生产为什么每个可用区一个 NAT？" }, "options": ["It's cheaper", "To avoid a single point of failure", "Security requires it", "EKS needs it"], "answer": 1, "lineIds": ["m3-l04", "m3-l05"] },
+    { "id": "m3-q2", "question": { "en": "What did Priya ask the collectors to use?", "zh": "Priya 要求采集器使用什么？" }, "options": ["Shared access keys", "IAM roles for service accounts", "Root credentials", "Passwords"], "answer": 1, "lineIds": ["m3-l10"] }
+  ],
+  "speakingExercises": [{ "id": "m3-sp1", "type": "summary", "prompt": { "en": "List the four design decisions and explain one of them.", "zh": "列出四项设计决策并解释其中一项。" }, "hints": ["separate accounts", "three AZs", "managed backend", "IRSA and endpoints"] }],
+  "imageRequests": [{ "id": "img-meet-ep03", "courseId": "meeting-ep03-aws-design", "category": "meetings", "prompt": "Design review meeting with an AWS three-AZ VPC diagram on screen, architect presenting, security engineer commenting", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-meet-ep03.webp", "altEn": "AWS design review meeting", "altZh": "AWS 设计评审会议" }],
+  "scenes": [{ "id": "scene-m3", "title": { "en": "Design review", "zh": "设计评审" }, "description": { "en": "Week three: reviewing the AWS design document.", "zh": "第三周：评审 AWS 设计文档。" }, "imageId": "img-meet-ep03" }],
+  "relatedCourseIds": ["tech-aws-vpc-basics"],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

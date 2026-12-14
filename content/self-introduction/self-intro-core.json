@@ -1,0 +1,268 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "self-intro-core",
+  "version": 1,
+  "title": { "en": "Self-Introduction Builder for IT Interviews", "zh": "IT 面试英语自我介绍构建器" },
+  "summary": { "en": "14 reusable modules, 9 job-role variants and 6 lengths (30 s – 10 min). Your real facts go into [placeholders]; nothing is invented for you.", "zh": "14 个可复用模块、9 种岗位版本、6 种长度（30 秒–10 分钟）。你的真实经历填入占位符，系统不会替你编造任何经历。" },
+  "category": "self-introduction",
+  "courseType": "self-introduction",
+  "difficulty": 3,
+  "tags": ["self-introduction", "interview", "career"],
+  "targetRoles": ["cloud-engineer", "infrastructure-engineer", "devops-engineer", "sre", "full-stack-engineer", "backend-engineer", "solution-architect", "technical-lead", "project-manager"],
+  "location": "interview-center",
+  "learningObjectives": [
+    { "en": "Deliver a 1-minute and a 3-minute self-introduction without a script.", "zh": "不看稿完成 1 分钟和 3 分钟自我介绍。" },
+    { "en": "Adapt the same story to different job roles.", "zh": "把同一段经历调整为不同岗位版本。" },
+    { "en": "Answer the most common follow-up questions after the introduction.", "zh": "回答自我介绍后最常见的追问。" }
+  ],
+  "sourceNotes": ["All personal facts are placeholders filled from the local profile. Example values come from the learner's own brief and are never published with real names."],
+  "selfIntro": {
+    "placeholders": [
+      { "key": "name", "label": { "en": "Your name", "zh": "你的名字" }, "example": "Ken" },
+      { "key": "years", "label": { "en": "Years of IT experience", "zh": "IT 工作年数" }, "example": "20" },
+      { "key": "currentRole", "label": { "en": "Current role", "zh": "当前职位" }, "example": "infrastructure engineer and project lead" },
+      { "key": "location", "label": { "en": "Where you work", "zh": "工作地点" }, "example": "Tokyo" },
+      { "key": "industries", "label": { "en": "Industries / clients (anonymised)", "zh": "行业/客户（匿名化）" }, "example": "telecom, finance and manufacturing clients" },
+      { "key": "coreSkills", "label": { "en": "Core skills", "zh": "核心技能" }, "example": "AWS, OCI, Kubernetes, Terraform and CI/CD" },
+      { "key": "cloudPlatforms", "label": { "en": "Cloud platforms", "zh": "云平台" }, "example": "AWS and OCI" },
+      { "key": "languages", "label": { "en": "Programming languages", "zh": "编程语言" }, "example": "Java, Go and Python" },
+      { "key": "currentWork", "label": { "en": "What you do now", "zh": "当前工作内容" }, "example": "designing and operating a cloud monitoring platform" },
+      { "key": "projectHighlight", "label": { "en": "One real project (anonymised)", "zh": "一个真实项目（匿名）" }, "example": "a private network connection between AWS and OCI" },
+      { "key": "projectResult", "label": { "en": "Its measurable result", "zh": "可量化成果" }, "example": "[write your real result, e.g. a number you can prove]" },
+      { "key": "teamSize", "label": { "en": "Team size you worked with or led", "zh": "团队规模" }, "example": "[e.g. 8 engineers]" },
+      { "key": "problemExample", "label": { "en": "A real problem you solved", "zh": "解决过的真实问题" }, "example": "[e.g. an intermittent DNS resolution failure]" },
+      { "key": "targetRole", "label": { "en": "Role you are applying for", "zh": "应聘职位" }, "example": "Cloud Engineer" }
+    ],
+    "modules": [
+      {
+        "id": "mod-greeting", "key": "greeting", "title": { "en": "Greeting", "zh": "问候" },
+        "variants": [
+          { "id": "greeting-all", "roles": ["all"], "en": "Hi, thank you for taking the time to meet with me today. My name is {{name}}.", "zh": "您好，感谢您今天抽时间和我面谈。我叫{{name}}。", "keywordsEn": ["thank you", "taking the time", "my name is"], "keywordsZh": ["感谢", "抽时间", "名字"] }
+        ],
+        "chunks": ["Hi, / thank you for taking the time / to meet with me today. / My name is {{name}}."],
+        "vocabulary": [{ "term": "take the time to do", "zh": "抽出时间做某事（礼貌）" }],
+        "collocations": ["take the time", "meet with someone"],
+        "grammar": { "en": "'Thank you for + V-ing' — the gerund names what you are thankful for.", "zh": "Thank you for + 动名词，表示感谢对方做某事。" },
+        "usage": { "en": "Opening of any interview or first meeting.", "zh": "面试或初次会议开场。" },
+        "alternatives": ["Thanks for having me today.", "It's a pleasure to meet you. I'm {{name}}."],
+        "followUps": ["How are you today?"],
+        "imageId": "img-intro-greeting"
+      },
+      {
+        "id": "mod-background", "key": "background", "title": { "en": "Professional background", "zh": "职业背景" },
+        "variants": [
+          { "id": "background-all", "roles": ["all"], "en": "I'm a {{currentRole}} based in {{location}}, and I've mainly worked on projects for {{industries}}.", "zh": "我是一名在{{location}}工作的{{currentRole}}，主要参与{{industries}}的项目。", "keywordsEn": ["based in", "mainly worked on", "projects for"], "keywordsZh": ["工作地点", "主要参与", "项目"] },
+          { "id": "background-pm", "roles": ["project-manager", "technical-lead"], "en": "I'm a {{currentRole}} based in {{location}}. I have a strong engineering background, and over the last several years I've moved into leading projects for {{industries}}.", "zh": "我是在{{location}}工作的{{currentRole}}。我有扎实的工程背景，近几年转向带领{{industries}}的项目。", "keywordsEn": ["engineering background", "moved into", "leading projects"], "keywordsZh": ["工程背景", "转向", "带项目"] }
+        ],
+        "chunks": ["I'm a {{currentRole}} / based in {{location}}, / and I've mainly worked on projects / for {{industries}}."],
+        "vocabulary": [{ "term": "based in", "zh": "常驻于、在…工作" }, { "term": "mainly", "zh": "主要地" }],
+        "collocations": ["based in Tokyo", "work on a project", "move into a role"],
+        "grammar": { "en": "Present perfect 'I've worked' connects past experience to now.", "zh": "现在完成时 I've worked 把过去经历和现在联系起来。" },
+        "usage": { "en": "Second sentence of your introduction: who you are professionally.", "zh": "自我介绍第二句：职业身份。" },
+        "alternatives": ["I currently work as a {{currentRole}} in {{location}}."],
+        "followUps": ["What kind of clients do you usually work with?"],
+        "imageId": "img-intro-background"
+      },
+      {
+        "id": "mod-years", "key": "years", "title": { "en": "Years of experience", "zh": "工作年限" },
+        "variants": [
+          { "id": "years-all", "roles": ["all"], "en": "I have over {{years}} years of experience in IT, covering infrastructure, cloud, and application development.", "zh": "我有超过{{years}}年的 IT 经验，涵盖基础设施、云和应用开发。", "keywordsEn": ["over", "years of experience", "covering"], "keywordsZh": ["超过", "年经验", "涵盖"] }
+        ],
+        "chunks": ["I have over {{years}} years of experience in IT, / covering infrastructure, / cloud, / and application development."],
+        "vocabulary": [{ "term": "cover", "zh": "涵盖" }],
+        "collocations": ["years of experience in", "hands-on experience with"],
+        "grammar": { "en": "'covering …' is a participle phrase that adds detail without a new sentence.", "zh": "covering… 是现在分词短语，补充说明而不用新句子。" },
+        "usage": { "en": "Say the number clearly and once. Do not apologise for a long career — frame it as breadth.", "zh": "数字说清楚且只说一次。不要为年龄道歉，强调经验广度。" },
+        "alternatives": ["I've been working in IT for more than {{years}} years.", "I bring {{years}}-plus years of hands-on IT experience."],
+        "followUps": ["How has your role changed over those years?"],
+        "imageId": "img-intro-years"
+      },
+      {
+        "id": "mod-skills", "key": "skills", "title": { "en": "Core technical skills", "zh": "核心技术能力" },
+        "variants": [
+          { "id": "skills-all", "roles": ["all"], "en": "My core skills are {{coreSkills}}. I also write code in {{languages}}, so I'm comfortable working on both the infrastructure and the application side.", "zh": "我的核心技能是{{coreSkills}}。我也用{{languages}}写代码，所以基础设施和应用两边的工作都能胜任。", "keywordsEn": ["core skills", "comfortable", "both sides"], "keywordsZh": ["核心技能", "胜任", "两边"] },
+          { "id": "skills-sre", "roles": ["sre", "devops-engineer"], "en": "My core skills are {{coreSkills}}. Day to day, I focus on automation, monitoring and reliability — making deployments safe and incidents short.", "zh": "我的核心技能是{{coreSkills}}。日常专注于自动化、监控和可靠性——让发布安全、让故障时间变短。", "keywordsEn": ["automation", "reliability", "incidents short"], "keywordsZh": ["自动化", "可靠性", "缩短故障"] },
+          { "id": "skills-arch", "roles": ["solution-architect"], "en": "My core skills are {{coreSkills}}. I'm strongest at turning business requirements into a secure, cost-effective cloud architecture.", "zh": "我的核心技能是{{coreSkills}}。我最擅长把业务需求转化为安全、成本合理的云架构。", "keywordsEn": ["business requirements", "secure", "cost-effective"], "keywordsZh": ["业务需求", "安全", "成本合理"] },
+          { "id": "skills-pm", "roles": ["project-manager"], "en": "On the technical side, I'm familiar with {{coreSkills}}. On the management side, I handle planning, risk management and stakeholder communication.", "zh": "技术方面，我熟悉{{coreSkills}}；管理方面，我负责计划、风险管理和干系人沟通。", "keywordsEn": ["planning", "risk management", "stakeholder communication"], "keywordsZh": ["计划", "风险管理", "干系人沟通"] }
+        ],
+        "chunks": ["My core skills are {{coreSkills}}. / I also write code in {{languages}}, / so I'm comfortable working / on both the infrastructure / and the application side."],
+        "vocabulary": [{ "term": "be comfortable (working) with", "zh": "能熟练应对" }, { "term": "the application side", "zh": "应用层面" }],
+        "collocations": ["core skills", "be comfortable with", "on the infrastructure side"],
+        "grammar": { "en": "'so' introduces a result: skill → what it means for the employer.", "zh": "so 引出结果：技能 → 对雇主意味着什么。" },
+        "usage": { "en": "Name 3–5 skills that match the job description. More is not better.", "zh": "列出 3–5 项与 JD 匹配的技能，不是越多越好。" },
+        "alternatives": ["I specialise in {{coreSkills}}.", "My main areas are {{coreSkills}}."],
+        "followUps": ["Which of these are you strongest in?", "How do you keep your skills up to date?"],
+        "imageId": "img-intro-skills"
+      },
+      {
+        "id": "mod-responsibilities", "key": "responsibilities", "title": { "en": "Current responsibilities", "zh": "当前职责" },
+        "variants": [
+          { "id": "resp-all", "roles": ["all"], "en": "In my current role, I'm responsible for {{currentWork}}. That includes design, implementation, and day-to-day operations.", "zh": "在目前的职位上，我负责{{currentWork}}，包括设计、实施和日常运维。", "keywordsEn": ["responsible for", "design", "implementation", "operations"], "keywordsZh": ["负责", "设计", "实施", "运维"] },
+          { "id": "resp-lead", "roles": ["technical-lead", "project-manager"], "en": "In my current role, I'm responsible for {{currentWork}}. I lead a team of {{teamSize}}, set technical direction and report progress to stakeholders.", "zh": "目前我负责{{currentWork}}，带领{{teamSize}}的团队，确定技术方向并向干系人汇报进展。", "keywordsEn": ["lead a team", "technical direction", "report progress"], "keywordsZh": ["带团队", "技术方向", "汇报进展"] }
+        ],
+        "chunks": ["In my current role, / I'm responsible for {{currentWork}}. / That includes design, / implementation, / and day-to-day operations."],
+        "vocabulary": [{ "term": "be responsible for + V-ing/noun", "zh": "负责" }, { "term": "day-to-day operations", "zh": "日常运维" }],
+        "collocations": ["be responsible for", "day-to-day operations", "set direction"],
+        "grammar": { "en": "After 'for', use a noun or V-ing: responsible for designing (not 'for design the system').", "zh": "for 后接名词或动名词：responsible for designing，不能说 for design the system。" },
+        "usage": { "en": "Use present tense for current duties.", "zh": "当前职责用一般现在时。" },
+        "alternatives": ["Currently, I own {{currentWork}} end to end."],
+        "followUps": ["What does a typical day look like for you?"],
+        "imageId": "img-intro-responsibilities"
+      },
+      {
+        "id": "mod-cloud", "key": "cloud", "title": { "en": "Cloud infrastructure experience", "zh": "云基础设施经验" },
+        "variants": [
+          { "id": "cloud-all", "roles": ["all"], "en": "On the cloud side, I've designed and built environments on {{cloudPlatforms}}, including VPC and VCN networking, IAM, and private connectivity between clouds and on-premises systems.", "zh": "云方面，我在{{cloudPlatforms}}上设计和搭建过环境，包括 VPC/VCN 网络、IAM，以及云与本地系统之间的私有连接。", "keywordsEn": ["designed and built", "networking", "IAM", "private connectivity"], "keywordsZh": ["设计搭建", "网络", "IAM", "私有连接"] }
+        ],
+        "chunks": ["On the cloud side, / I've designed and built environments / on {{cloudPlatforms}}, / including VPC and VCN networking, / IAM, / and private connectivity / between clouds and on-premises systems."],
+        "vocabulary": [{ "term": "on-premises", "zh": "本地部署（注意不是 on-premise）" }, { "term": "private connectivity", "zh": "私有连接、专线连接" }],
+        "collocations": ["design and build", "private connectivity", "on-premises systems"],
+        "grammar": { "en": "'including A, B, and C' lists examples; keep them parallel (all nouns).", "zh": "including A, B, and C 列举例子，保持词性一致（都是名词）。" },
+        "usage": { "en": "Only mention services you have really used; interviewers will follow up.", "zh": "只提你真正用过的服务，面试官会追问。" },
+        "alternatives": ["I have hands-on experience with {{cloudPlatforms}}, especially networking and identity."],
+        "followUps": ["Can you describe the network design in more detail?", "How did you connect AWS and OCI?"],
+        "imageId": "img-intro-cloud"
+      },
+      {
+        "id": "mod-development", "key": "development", "title": { "en": "Software development experience", "zh": "软件开发经验" },
+        "variants": [
+          { "id": "dev-all", "roles": ["all"], "en": "I also have a development background. I've built REST APIs and backend services in {{languages}}, and I use that experience to automate infrastructure work.", "zh": "我也有开发背景，用{{languages}}构建过 REST API 和后端服务，并用这些经验把基础设施工作自动化。", "keywordsEn": ["development background", "REST APIs", "automate"], "keywordsZh": ["开发背景", "REST API", "自动化"] },
+          { "id": "dev-fullstack", "roles": ["full-stack-engineer", "backend-engineer"], "en": "On the development side, I build backend services in {{languages}} and front ends in Vue or React. I care about clean APIs, tests and maintainable code.", "zh": "开发方面，我用{{languages}}写后端，用 Vue 或 React 写前端，重视清晰的 API、测试和可维护的代码。", "keywordsEn": ["backend services", "clean APIs", "maintainable code"], "keywordsZh": ["后端服务", "清晰 API", "可维护代码"] }
+        ],
+        "chunks": ["I also have a development background. / I've built REST APIs and backend services / in {{languages}}, / and I use that experience / to automate infrastructure work."],
+        "vocabulary": [{ "term": "background", "zh": "背景、出身" }, { "term": "automate", "zh": "自动化" }],
+        "collocations": ["development background", "build a REST API", "automate a process"],
+        "grammar": { "en": "'use X to do Y' — purpose infinitive.", "zh": "use X to do Y，不定式表目的。" },
+        "usage": { "en": "Shows you are not 'only' infrastructure or 'only' code.", "zh": "表明你不只懂基础设施或只懂代码。" },
+        "alternatives": ["I'm comfortable reading and writing production code."],
+        "followUps": ["Which language do you prefer and why?"],
+        "imageId": "img-intro-development"
+      },
+      {
+        "id": "mod-achievements", "key": "achievements", "title": { "en": "Major project achievements", "zh": "主要项目成果" },
+        "variants": [
+          { "id": "ach-all", "roles": ["all"], "en": "One project I'm proud of is {{projectHighlight}}. I was responsible for the design and the rollout, and as a result, {{projectResult}}.", "zh": "我很自豪的一个项目是{{projectHighlight}}。我负责设计和上线，结果{{projectResult}}。", "keywordsEn": ["proud of", "responsible for", "as a result"], "keywordsZh": ["自豪", "负责", "结果"] }
+        ],
+        "chunks": ["One project I'm proud of / is {{projectHighlight}}. / I was responsible for the design and the rollout, / and as a result, / {{projectResult}}."],
+        "vocabulary": [{ "term": "rollout", "zh": "上线、推广部署" }, { "term": "as a result", "zh": "结果是" }],
+        "collocations": ["be proud of", "lead the rollout", "as a result"],
+        "grammar": { "en": "Past simple for a finished project: I was responsible / we reduced.", "zh": "已完成项目用一般过去时。" },
+        "usage": { "en": "Always end with a measurable, true result. If you cannot measure it, describe the concrete change.", "zh": "以真实、可量化的结果结尾；无法量化时描述具体变化。" },
+        "alternatives": ["A highlight of my career was {{projectHighlight}}.", "The project I'd like to talk about is {{projectHighlight}}."],
+        "followUps": ["What was the biggest challenge in that project?", "What would you do differently now?"],
+        "imageId": "img-intro-achievements"
+      },
+      {
+        "id": "mod-collaboration", "key": "collaboration", "title": { "en": "Team collaboration", "zh": "团队协作" },
+        "variants": [
+          { "id": "collab-all", "roles": ["all"], "en": "I enjoy working with cross-functional teams. I try to keep communication clear and written, so that developers, operators and customers stay on the same page.", "zh": "我喜欢和跨职能团队合作。我尽量让沟通清晰并留下书面记录，让开发、运维和客户保持一致。", "keywordsEn": ["cross-functional", "clear and written", "on the same page"], "keywordsZh": ["跨职能", "书面", "保持一致"] }
+        ],
+        "chunks": ["I enjoy working with cross-functional teams. / I try to keep communication clear and written, / so that developers, operators and customers / stay on the same page."],
+        "vocabulary": [{ "term": "cross-functional", "zh": "跨职能的" }, { "term": "on the same page", "zh": "认识一致" }],
+        "collocations": ["cross-functional team", "stay on the same page", "keep communication clear"],
+        "grammar": { "en": "'so that + clause' expresses purpose.", "zh": "so that + 从句 表示目的。" },
+        "usage": { "en": "Important for international teams that work across time zones.", "zh": "对跨时区国际团队尤其重要。" },
+        "alternatives": ["I work well with people from different backgrounds and time zones."],
+        "followUps": ["Tell me about a conflict in a team and how you handled it."],
+        "imageId": "img-intro-collaboration"
+      },
+      {
+        "id": "mod-problem", "key": "problem-solving", "title": { "en": "Problem-solving ability", "zh": "解决问题能力" },
+        "variants": [
+          { "id": "problem-all", "roles": ["all"], "en": "When something breaks, I stay calm and work step by step: check the facts, narrow down the scope, fix the issue, and then prevent it from happening again. For example, I once handled {{problemExample}}.", "zh": "出现故障时我保持冷静、按步骤处理：确认事实、缩小范围、修复问题，然后防止再次发生。例如我曾处理过{{problemExample}}。", "keywordsEn": ["stay calm", "narrow down", "prevent it from happening again"], "keywordsZh": ["冷静", "缩小范围", "防止再发"] }
+        ],
+        "chunks": ["When something breaks, / I stay calm and work step by step: / check the facts, / narrow down the scope, / fix the issue, / and then prevent it from happening again."],
+        "vocabulary": [{ "term": "narrow down", "zh": "缩小（范围）" }, { "term": "prevent sth from happening", "zh": "防止某事发生" }],
+        "collocations": ["narrow down the scope", "step by step", "prevent recurrence"],
+        "grammar": { "en": "A list of imperatives after a colon describes a process.", "zh": "冒号后列出一串动词原形，描述流程。" },
+        "usage": { "en": "Shows a structured method — interviewers like a repeatable process.", "zh": "展示结构化方法，面试官喜欢可复用的流程。" },
+        "alternatives": ["I take a data-driven approach to troubleshooting."],
+        "followUps": ["Walk me through how you investigated that issue."],
+        "imageId": "img-intro-problem"
+      },
+      {
+        "id": "mod-strengths", "key": "strengths", "title": { "en": "Strengths", "zh": "优势" },
+        "variants": [
+          { "id": "strengths-all", "roles": ["all"], "en": "I'd say my biggest strength is that I understand the whole stack, from the network up to the application, so I can see problems that sit between teams.", "zh": "我最大的优势是理解整个技术栈，从网络到应用，因此能发现团队之间的“夹缝问题”。", "keywordsEn": ["biggest strength", "whole stack", "between teams"], "keywordsZh": ["最大优势", "全栈", "团队之间"] }
+        ],
+        "chunks": ["I'd say my biggest strength / is that I understand the whole stack, / from the network up to the application, / so I can see problems / that sit between teams."],
+        "vocabulary": [{ "term": "I'd say …", "zh": "我认为……（委婉）" }, { "term": "the whole stack", "zh": "整个技术栈" }],
+        "collocations": ["biggest strength", "from A up to B", "sit between teams"],
+        "grammar": { "en": "'that I understand…' is a noun clause used as the complement of 'is'.", "zh": "that 从句作表语。" },
+        "usage": { "en": "One strength + one reason + one consequence.", "zh": "一个优势 + 一个原因 + 一个效果。" },
+        "alternatives": ["What I bring to a team is end-to-end understanding."],
+        "followUps": ["What is your weakness?"],
+        "imageId": "img-intro-strengths"
+      },
+      {
+        "id": "mod-motivation", "key": "motivation", "title": { "en": "Career motivation", "zh": "求职动机" },
+        "variants": [
+          { "id": "motivation-all", "roles": ["all"], "en": "I'm now looking for a role in a global engineering team, where I can use my experience and work in English every day.", "zh": "我现在希望加入一个全球化的工程团队，发挥经验，并每天用英语工作。", "keywordsEn": ["looking for", "global engineering team", "work in English"], "keywordsZh": ["寻找", "全球团队", "用英语工作"] },
+          { "id": "motivation-arch", "roles": ["solution-architect", "technical-lead"], "en": "I'm now looking for a role where I can take more ownership of architecture decisions and mentor other engineers in an international team.", "zh": "我希望找到能更多主导架构决策、并在国际团队中指导其他工程师的岗位。", "keywordsEn": ["ownership", "architecture decisions", "mentor"], "keywordsZh": ["主导", "架构决策", "指导"] }
+        ],
+        "chunks": ["I'm now looking for a role / in a global engineering team, / where I can use my experience / and work in English every day."],
+        "vocabulary": [{ "term": "ownership", "zh": "主人翁意识、主导权" }],
+        "collocations": ["look for a role", "take ownership of", "global engineering team"],
+        "grammar": { "en": "'where I can …' is a relative clause describing the role.", "zh": "where 引导定语从句修饰 role。" },
+        "usage": { "en": "Keep it positive — talk about what you want, not what you dislike now.", "zh": "保持积极：说想要什么，而不是抱怨现在。" },
+        "alternatives": ["That's why I'm interested in this {{targetRole}} position."],
+        "followUps": ["Why do you want to leave your current company?", "Why our company?"],
+        "imageId": "img-intro-motivation"
+      },
+      {
+        "id": "mod-goals", "key": "goals", "title": { "en": "Future career goals", "zh": "未来职业目标" },
+        "variants": [
+          { "id": "goals-all", "roles": ["all"], "en": "In the next few years, I want to deepen my expertise in cloud-native architecture and help the team build platforms that are reliable and easy to operate.", "zh": "未来几年，我希望加深云原生架构方面的专长，帮助团队构建可靠、易运维的平台。", "keywordsEn": ["deepen my expertise", "cloud-native", "easy to operate"], "keywordsZh": ["加深专长", "云原生", "易运维"] }
+        ],
+        "chunks": ["In the next few years, / I want to deepen my expertise / in cloud-native architecture / and help the team build platforms / that are reliable and easy to operate."],
+        "vocabulary": [{ "term": "deepen one's expertise", "zh": "加深专业能力" }],
+        "collocations": ["deepen expertise", "help sb do sth", "easy to operate"],
+        "grammar": { "en": "'help + object + bare infinitive': help the team build.", "zh": "help + 宾语 + 动词原形。" },
+        "usage": { "en": "Link your goal to the company's needs.", "zh": "把个人目标和公司需求联系起来。" },
+        "alternatives": ["Long term, I'd like to grow into a principal or architect role."],
+        "followUps": ["Where do you see yourself in five years?"],
+        "imageId": "img-intro-goals"
+      },
+      {
+        "id": "mod-closing", "key": "closing", "title": { "en": "Closing statement", "zh": "结束语" },
+        "variants": [
+          { "id": "closing-all", "roles": ["all"], "en": "That's a brief overview of my background. I'm happy to go into more detail on any of these points.", "zh": "以上是我背景的简要介绍，任何一点我都很乐意详细展开。", "keywordsEn": ["brief overview", "go into more detail"], "keywordsZh": ["简要介绍", "详细展开"] }
+        ],
+        "chunks": ["That's a brief overview of my background. / I'm happy to go into more detail / on any of these points."],
+        "vocabulary": [{ "term": "go into detail", "zh": "详细说明" }],
+        "collocations": ["brief overview", "go into more detail"],
+        "grammar": { "en": "'be happy to do' — polite offer.", "zh": "be happy to do 表示礼貌地愿意。" },
+        "usage": { "en": "Signals you've finished and hands the conversation back.", "zh": "表示说完了，把话轮交还给面试官。" },
+        "alternatives": ["That's me in a nutshell. Thank you.", "I'd be glad to answer any questions."],
+        "followUps": [],
+        "imageId": "img-intro-closing"
+      }
+    ],
+    "lengths": [
+      { "id": "len-30s", "label": "30 seconds", "seconds": 30, "modules": ["greeting", "years", "skills", "closing"] },
+      { "id": "len-1m", "label": "1 minute", "seconds": 60, "modules": ["greeting", "background", "years", "skills", "achievements", "closing"] },
+      { "id": "len-2m", "label": "2 minutes", "seconds": 120, "modules": ["greeting", "background", "years", "skills", "responsibilities", "cloud", "achievements", "motivation", "closing"] },
+      { "id": "len-3m", "label": "3 minutes", "seconds": 180, "modules": ["greeting", "background", "years", "skills", "responsibilities", "cloud", "development", "achievements", "collaboration", "strengths", "motivation", "goals", "closing"] },
+      { "id": "len-5m", "label": "5 minutes", "seconds": 300, "modules": ["greeting", "background", "years", "skills", "responsibilities", "cloud", "development", "achievements", "collaboration", "problem-solving", "strengths", "motivation", "goals", "closing"] },
+      { "id": "len-10m", "label": "10 minutes (full script + answer each follow-up)", "seconds": 600, "modules": ["greeting", "background", "years", "skills", "responsibilities", "cloud", "development", "achievements", "collaboration", "problem-solving", "strengths", "motivation", "goals", "closing"] }
+    ]
+  },
+  "imageRequests": [
+    { "id": "img-intro-greeting", "category": "interview", "prompt": "A friendly online video interview, an Asian senior engineer in his fifties greeting two interviewers on a laptop screen, modern home office, natural light", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-greeting.webp", "altEn": "Candidate greeting interviewers on a video call", "altZh": "候选人在视频面试中问候面试官" },
+    { "id": "img-intro-background", "category": "interview", "prompt": "Timeline infographic of an IT career from on-premises servers to cloud and Kubernetes, clean flat style", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-background.webp", "altEn": "Career timeline from on-premises to cloud", "altZh": "从本地机房到云的职业时间线" },
+    { "id": "img-intro-years", "category": "interview", "prompt": "Layered illustration of infrastructure, cloud and application layers with an engineer standing beside, flat style", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-years.webp", "altEn": "Infrastructure, cloud and application layers", "altZh": "基础设施、云与应用的分层" },
+    { "id": "img-intro-skills", "category": "interview", "prompt": "Generic technology icons for cloud, containers, infrastructure as code and pipelines arranged around an engineer, no brand logos", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-skills.webp", "altEn": "Cloud, container, IaC and pipeline skills", "altZh": "云、容器、IaC 与流水线技能" },
+    { "id": "img-intro-responsibilities", "category": "interview", "prompt": "Engineer reviewing a monitoring dashboard and an architecture diagram on two monitors", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-responsibilities.webp", "altEn": "Engineer reviewing monitoring dashboard", "altZh": "工程师查看监控大盘" },
+    { "id": "img-intro-cloud", "category": "cloud", "prompt": "Isometric diagram of two cloud networks connected by a private line to an on-premises data center, generic icons", "style": "isometric-diagram", "aspectRatio": "16:9", "path": "assets/images/cloud/img-intro-cloud.webp", "altEn": "Two clouds connected privately to on-premises", "altZh": "两朵云与本地机房私有互联" },
+    { "id": "img-intro-development", "category": "development", "prompt": "Code editor with a REST API handler and a terminal running tests, dark theme", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/development/img-intro-development.webp", "altEn": "Writing a REST API with tests", "altZh": "编写带测试的 REST API" },
+    { "id": "img-intro-achievements", "category": "interview", "prompt": "Team celebrating a successful go-live in front of a green status dashboard", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-achievements.webp", "altEn": "Team celebrating a successful go-live", "altZh": "团队庆祝顺利上线" },
+    { "id": "img-intro-collaboration", "category": "workplace", "prompt": "Diverse cross-functional team in a video meeting across time zones, clocks for Tokyo, London and New York", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/workplace/img-intro-collaboration.webp", "altEn": "Cross-functional team across time zones", "altZh": "跨时区跨职能团队" },
+    { "id": "img-intro-problem", "category": "networking", "prompt": "Troubleshooting flowchart: check facts, narrow scope, fix, prevent recurrence", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/networking/img-intro-problem.webp", "altEn": "Four-step troubleshooting flow", "altZh": "四步排障流程" },
+    { "id": "img-intro-strengths", "category": "interview", "prompt": "Full stack layers from network to application with a magnifying glass on the gap between two teams", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-strengths.webp", "altEn": "Seeing problems between layers and teams", "altZh": "发现层与团队之间的问题" },
+    { "id": "img-intro-motivation", "category": "workplace", "prompt": "Engineer joining a global engineering team, world map with connected offices", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/workplace/img-intro-motivation.webp", "altEn": "Joining a global engineering team", "altZh": "加入全球工程团队" },
+    { "id": "img-intro-goals", "category": "cloud", "prompt": "Path leading up to a cloud-native platform with containers and service mesh icons", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/cloud/img-intro-goals.webp", "altEn": "Growing toward cloud-native architecture", "altZh": "迈向云原生架构" },
+    { "id": "img-intro-closing", "category": "interview", "prompt": "Candidate smiling and inviting questions at the end of an interview", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/interview/img-intro-closing.webp", "altEn": "Candidate inviting questions", "altZh": "候选人邀请提问" }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "meeting-ep01-kickoff",
+  "version": 1,
+  "title": { "en": "Project Skyline Ep.1 — Kick-off Meeting", "zh": "Skyline 项目 第1集 — 项目启动会" },
+  "summary": { "en": "The team kicks off a multi-cloud monitoring platform: goals, scope, roles, timeline and first risks.", "zh": "团队启动多云监控平台：目标、范围、角色、时间线与首批风险。" },
+  "category": "meeting",
+  "courseType": "meeting",
+  "difficulty": 3,
+  "tags": ["meeting", "kickoff", "project-management", "aws", "oci"],
+  "targetRoles": ["cloud-engineer", "devops-engineer", "sre", "project-manager", "technical-lead"],
+  "location": "conference-room",
+  "characters": ["sarah", "michael", "david", "alex", "priya", "olivia", "james"],
+  "meeting": {
+    "series": "Project Skyline",
+    "episode": 1,
+    "format": "short",
+    "agenda": [
+      { "id": "ag1", "en": "Introductions and project goal", "zh": "介绍与项目目标" },
+      { "id": "ag2", "en": "Scope and architecture overview", "zh": "范围与架构概览" },
+      { "id": "ag3", "en": "Timeline and milestones", "zh": "时间线与里程碑" },
+      { "id": "ag4", "en": "Risks and next steps", "zh": "风险与后续步骤" }
+    ],
+    "decisions": [
+      { "en": "Phase 1 covers AWS and OCI in the Tokyo regions only.", "zh": "一期只覆盖东京区域的 AWS 与 OCI。" },
+      { "en": "Infrastructure is managed with Terraform from day one.", "zh": "从第一天起用 Terraform 管理基础设施。" }
+    ],
+    "actionItems": [
+      { "owner": "david", "en": "Draft the network design for AWS–OCI connectivity.", "zh": "起草 AWS–OCI 互联网络设计。", "due": "Friday" },
+      { "owner": "priya", "en": "Share the security requirements checklist.", "zh": "分享安全需求清单。", "due": "Wednesday" },
+      { "owner": "you", "en": "Set up the Terraform repository and remote state.", "zh": "搭建 Terraform 仓库与远程 state。", "due": "Thursday" }
+    ],
+    "summary": { "en": "Skyline will collect metrics, logs and alerts from AWS, OCI and on-premises network devices into one platform. Phase 1 ends in three months. Main risks: private connectivity lead time and alert noise.", "zh": "Skyline 会把 AWS、OCI 与本地网络设备的指标、日志、告警汇集到一个平台。一期三个月后结束。主要风险：专线交付周期与告警噪声。" },
+    "keywords": ["kick-off", "scope", "milestone", "lead time", "remote state", "alert noise"]
+  },
+  "meetingScript": [
+    { "id": "m1-l01", "speaker": "sarah", "agendaId": "ag1", "en": "Good morning, everyone, and thanks for joining. This is the kick-off for Project Skyline. Before we start, let's do a quick round of introductions, since we have a few new faces.", "zh": "大家早上好，感谢参加。这是 Skyline 项目的启动会。开始前我们快速做个自我介绍，因为有几位新同事。" },
+    { "id": "m1-l02", "speaker": "michael", "agendaId": "ag1", "en": "I'm Michael, the project manager. I'll be tracking the schedule, risks and anything we've promised to the customer.", "zh": "我是 Michael，项目经理。我负责跟踪进度、风险以及对客户的承诺。" },
+    { "id": "m1-l03", "speaker": "david", "agendaId": "ag1", "en": "David, cloud architect. I'll own the overall design, especially the network between AWS and OCI.", "zh": "David，云架构师。我负责整体设计，特别是 AWS 与 OCI 之间的网络。" },
+    { "id": "m1-l04", "speaker": "you", "agendaId": "ag1", "key": true, "en": "Hi, I've just joined as a cloud engineer. I'll be working on the infrastructure code and the cloud environments, mainly with David and Alex.", "zh": "大家好，我刚以云工程师身份加入。我将负责基础设施代码和云环境，主要与 David 和 Alex 合作。" },
+    { "id": "m1-l05", "speaker": "sarah", "agendaId": "ag1", "key": true, "en": "Welcome aboard. So, the goal of Skyline in one sentence: one monitoring platform for everything we run — AWS, OCI and the on-premises network devices.", "zh": "欢迎加入。用一句话说 Skyline 的目标：为我们运行的一切——AWS、OCI 和本地网络设备——提供一个统一的监控平台。" },
+    { "id": "m1-l06", "speaker": "sarah", "agendaId": "ag1", "en": "Today, the operations team has to check three different tools during an incident, and that slows everything down.", "zh": "现在运维团队在故障时要查三个不同的工具，这让一切都变慢了。" },
+    { "id": "m1-l07", "speaker": "michael", "agendaId": "ag2", "en": "Let's move on to scope. David, can you walk us through the high-level architecture?", "zh": "我们进入范围议题。David，能给我们讲讲高层架构吗？" },
+    { "id": "m1-l08", "speaker": "david", "agendaId": "ag2", "key": true, "diagramNodeId": "otel", "en": "Sure. At a high level, we'll have collectors in each environment. They receive metrics, logs and SNMP traps, and forward everything to a central platform running on Kubernetes in AWS.", "zh": "好的。总体上，每个环境都有采集器，接收指标、日志和 SNMP Trap，并转发到运行在 AWS Kubernetes 上的中央平台。" },
+    { "id": "m1-l09", "speaker": "david", "agendaId": "ag2", "en": "The OCI collectors will send data over a private connection, not over the internet. That's the part with the longest lead time.", "zh": "OCI 的采集器会通过私有连接而不是互联网发送数据，这部分的交付周期最长。" },
+    { "id": "m1-l10", "speaker": "priya", "agendaId": "ag2", "en": "From a security perspective, I'd like all data encrypted in transit, and no collector should have more permissions than it needs.", "zh": "从安全角度看，我希望所有数据传输加密，任何采集器的权限都不应超过所需。" },
+    { "id": "m1-l11", "speaker": "david", "agendaId": "ag2", "en": "Agreed. We'll use TLS everywhere and separate roles per collector.", "zh": "同意。我们全程使用 TLS，每个采集器使用独立角色。" },
+    { "id": "m1-l12", "speaker": "alex", "agendaId": "ag2", "en": "And everything goes through Terraform and the pipeline. No manual changes in the console, please.", "zh": "而且一切都通过 Terraform 和流水线。请不要在控制台手动修改。" },
+    { "id": "m1-l13", "speaker": "you", "agendaId": "ag2", "key": true, "en": "Just to clarify — is phase one only the Tokyo regions, or do we also need Osaka for disaster recovery?", "zh": "澄清一下——一期只做东京区域，还是也需要大阪做灾备？" },
+    { "id": "m1-l14", "speaker": "michael", "agendaId": "ag2", "en": "Good question. Phase one is Tokyo only. Osaka is in phase two, so let's not design ourselves into a corner, but we won't build it yet.", "zh": "好问题。一期只做东京。大阪在二期，所以设计上别把路堵死，但现在不建。" },
+    { "id": "m1-l15", "speaker": "michael", "agendaId": "ag3", "en": "Timeline. We have three months for phase one. Milestone one, in four weeks: the AWS platform running in staging.", "zh": "时间线。一期三个月。里程碑一，四周后：AWS 平台在 staging 运行。" },
+    { "id": "m1-l16", "speaker": "michael", "agendaId": "ag3", "en": "Milestone two, in eight weeks: OCI connected and sending data. Milestone three: production go-live and handover to operations.", "zh": "里程碑二，八周后：OCI 连通并发送数据。里程碑三：生产上线并移交运维。" },
+    { "id": "m1-l17", "speaker": "olivia", "agendaId": "ag3", "en": "For the handover, operations will need runbooks and at least two weeks of parallel running with the old tools.", "zh": "移交时，运维需要运行手册，并与旧工具至少并行运行两周。" },
+    { "id": "m1-l18", "speaker": "michael", "agendaId": "ag3", "en": "Noted. I'll add the parallel run to the plan.", "zh": "记下了。我会把并行运行加入计划。" },
+    { "id": "m1-l19", "speaker": "michael", "agendaId": "ag4", "key": true, "en": "Finally, risks. What could stop us from hitting these dates?", "zh": "最后是风险。什么可能让我们赶不上这些日期？" },
+    { "id": "m1-l20", "speaker": "david", "agendaId": "ag4", "en": "The private circuit. Ordering it can take four to six weeks, so we need to place the order this week.", "zh": "专线。下单可能需要四到六周，所以本周就得下单。" },
+    { "id": "m1-l21", "speaker": "olivia", "agendaId": "ag4", "en": "Alert noise is my concern. If we just copy all the old alerts, nobody will trust the new platform.", "zh": "我担心告警噪声。如果只是照搬旧告警，没人会信任新平台。" },
+    { "id": "m1-l22", "speaker": "sarah", "agendaId": "ag4", "en": "Good point. Let's make alert design a separate workstream that Olivia leads.", "zh": "说得好。把告警设计作为单独工作流，由 Olivia 负责。" },
+    { "id": "m1-l23", "speaker": "james", "agendaId": "ag4", "en": "On the backend side, I'll need the data format for alerts fairly early, so I can start on the ingestion API.", "zh": "后端这边，我需要尽早拿到告警数据格式，好开始做接入 API。" },
+    { "id": "m1-l24", "speaker": "michael", "agendaId": "ag4", "key": true, "en": "Let me summarise the action items. David drafts the network design by Friday. Priya shares the security checklist by Wednesday. And you set up the Terraform repository and remote state by Thursday.", "zh": "我总结一下行动项。David 周五前起草网络设计。Priya 周三前分享安全清单。你周四前搭好 Terraform 仓库和远程 state。" },
+    { "id": "m1-l25", "speaker": "you", "agendaId": "ag4", "en": "Thursday works for me. I'll share the repository structure in the channel for feedback before I set up the pipeline.", "zh": "周四可以。在搭流水线之前，我会把仓库结构发到频道征求反馈。" },
+    { "id": "m1-l26", "speaker": "sarah", "agendaId": "ag4", "en": "Perfect. Thanks, everyone. Same time next week, and stand-ups start tomorrow at nine thirty.", "zh": "很好。谢谢大家。下周同一时间再开，站会明天九点半开始。" }
+  ],
+  "sentences": [
+    { "id": "m1-s1", "en": "Let's do a quick round of introductions, since we have a few new faces.", "zh": "我们快速做个自我介绍，因为有几位新同事。", "chunks": ["Let's do a quick round of introductions,", "since we have a few new faces."], "words": [{ "text": "a round of introductions", "zh": "一轮自我介绍" }, { "text": "new faces", "zh": "新面孔" }], "grammar": { "zh": "since 表原因。" }, "difficulty": 3 },
+    { "id": "m1-s2", "en": "Can you walk us through the high-level architecture?", "zh": "能给我们讲讲高层架构吗？", "chunks": ["Can you walk us through", "the high-level architecture?"], "words": [{ "text": "walk sb through", "zh": "带某人逐步了解" }], "grammar": { "zh": "walk sb through sth。" }, "difficulty": 3 },
+    { "id": "m1-s3", "en": "That's the part with the longest lead time.", "zh": "那是交付周期最长的部分。", "chunks": ["That's the part", "with the longest lead time."], "words": [{ "text": "lead time", "zh": "交付周期、前置时间" }], "grammar": { "zh": "with 表特征。" }, "difficulty": 3 },
+    { "id": "m1-s4", "en": "Let's not design ourselves into a corner.", "zh": "设计上别把自己逼进死角。", "chunks": ["Let's not design ourselves", "into a corner."], "words": [{ "text": "paint/design oneself into a corner", "zh": "把自己逼入困境" }], "grammar": { "zh": "Let's not 否定建议。" }, "difficulty": 4 },
+    { "id": "m1-s5", "en": "What could stop us from hitting these dates?", "zh": "什么可能让我们赶不上这些日期？", "chunks": ["What could stop us", "from hitting these dates?"], "words": [{ "text": "hit a date", "zh": "按期达成" }], "grammar": { "zh": "stop sb from doing。" }, "difficulty": 3 },
+    { "id": "m1-s6", "en": "Let me summarise the action items.", "zh": "我来总结一下行动项。", "chunks": ["Let me summarise", "the action items."], "words": [{ "text": "action item", "zh": "行动项" }], "grammar": { "zh": "Let me do 主动承担。" }, "difficulty": 2 }
+  ],
+  "listeningTests": [
+    { "id": "m1-q1", "question": { "en": "What is the goal of Project Skyline?", "zh": "Skyline 项目的目标是什么？" }, "options": ["Migrate everything to OCI", "One monitoring platform for AWS, OCI and on-prem devices", "Replace Kubernetes", "Build a customer portal"], "answer": 1, "lineIds": ["m1-l05"] },
+    { "id": "m1-q2", "question": { "en": "Why must the circuit be ordered this week?", "zh": "为什么专线必须本周下单？" }, "options": ["It's cheaper this week", "Lead time is four to six weeks", "The customer asked", "Security requires it"], "answer": 1, "lineIds": ["m1-l20"] },
+    { "id": "m1-q3", "question": { "en": "What is Olivia's main concern?", "zh": "Olivia 主要担心什么？" }, "options": ["Cost", "Alert noise", "The timeline", "Terraform state"], "answer": 1, "lineIds": ["m1-l21"] },
+    { "id": "m1-q4", "question": { "en": "What is your action item and due date?", "zh": "你的行动项和截止日期是？" }, "options": ["Network design by Friday", "Security checklist by Wednesday", "Terraform repository and remote state by Thursday", "Runbooks next week"], "answer": 2, "lineIds": ["m1-l24"] }
+  ],
+  "speakingExercises": [
+    { "id": "m1-sp1", "type": "summary", "prompt": { "en": "Summarise the kick-off meeting in one minute: goal, scope, timeline, risks, action items.", "zh": "一分钟总结启动会：目标、范围、时间线、风险、行动项。" }, "hints": ["The goal is…", "Phase one covers…", "The main risks are…", "Action items:"], "timeLimitSec": 60 }
+  ],
+  "imageRequests": [{ "id": "img-meet-ep01", "courseId": "meeting-ep01-kickoff", "category": "meetings", "prompt": "Project kick-off meeting in a modern conference room with a hybrid video wall, diverse team of seven, architecture slide on screen", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-meet-ep01.webp", "characterIds": ["sarah", "michael", "david"], "altEn": "Project kick-off meeting", "altZh": "项目启动会" }],
+  "scenes": [{ "id": "scene-m1", "title": { "en": "Conference room, Monday 10:00", "zh": "会议室，周一 10:00" }, "description": { "en": "Hybrid meeting: four people in the room, three on video.", "zh": "混合会议：四人在会议室，三人在线。" }, "imageId": "img-meet-ep01" }],
+  "relatedCourseIds": ["tech-observability-stack", "tech-aws-oci-interconnect"],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

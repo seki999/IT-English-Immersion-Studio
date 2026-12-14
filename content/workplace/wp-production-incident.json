@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wp-production-incident",
+  "version": 1,
+  "title": { "en": "Production Incident Bridge: Status Updates Under Pressure", "zh": "生产故障会议：压力下的状态更新" },
+  "category": "workplace",
+  "courseType": "dialogue",
+  "difficulty": 4,
+  "tags": ["incident", "sre", "reporting", "meeting"],
+  "targetRoles": ["sre", "devops-engineer", "technical-lead"],
+  "location": "noc",
+  "characters": ["olivia", "james", "michael"],
+  "scenes": [{ "id": "scene-inc", "title": { "en": "Incident bridge, 02:10 JST", "zh": "故障会议，日本时间 02:10" }, "description": { "en": "Alert delivery is delayed. Olivia is incident commander; you are investigating.", "zh": "告警投递延迟。Olivia 是故障指挥官，你负责调查。" }, "imageId": "img-wp-incident", "roles": [{ "characterId": "olivia", "responsibility": "Incident commander" }, { "characterId": "michael", "responsibility": "Communications" }] }],
+  "sentences": [
+    { "id": "inc-s1", "en": "Current status: alert notifications are delayed by about ten minutes.", "zh": "当前状态：告警通知延迟约十分钟。", "chunks": ["Current status:", "alert notifications are delayed", "by about ten minutes."], "words": [{ "text": "delayed by", "zh": "延迟了（多少）" }], "grammar": { "en": "A label + colon is a standard incident-update format.", "zh": "“标签 + 冒号”是标准的故障更新格式。" }, "pattern": "Current status: ___.", "alternatives": ["Right now, notifications are running about ten minutes behind."], "dialogueId": "dlg-inc-main", "imageId": "img-wp-incident", "difficulty": 3 },
+    { "id": "inc-s2", "en": "The queue is backing up because the worker can't connect to the database.", "zh": "因为 worker 连不上数据库，队列在积压。", "chunks": ["The queue is backing up", "because the worker", "can't connect to the database."], "words": [{ "text": "back up", "zh": "（队列）积压" }], "grammar": { "en": "Present continuous for something developing now.", "zh": "现在进行时表示正在发展的情况。" }, "pattern": "___ is backing up because ___.", "alternatives": ["Messages are piling up in the queue."], "dialogueId": "dlg-inc-main", "difficulty": 4 },
+    { "id": "inc-s3", "en": "We've mitigated the impact by failing over to the standby database.", "zh": "我们通过切换到备用数据库缓解了影响。", "chunks": ["We've mitigated the impact", "by failing over", "to the standby database."], "words": [{ "text": "mitigate", "ipa": "/ˈmɪtɪɡeɪt/", "zh": "缓解" }, { "text": "fail over to", "zh": "故障切换到" }], "grammar": { "en": "'by + V-ing' explains the method.", "zh": "by + 动名词 表示方式。" }, "pattern": "We've mitigated ___ by ___ing.", "alternatives": ["Mitigation is in place: we failed over to the standby."], "dialogueId": "dlg-inc-main", "difficulty": 4 },
+    { "id": "inc-s4", "en": "We don't know the root cause yet, but we're investigating the connection pool settings.", "zh": "我们还不知道根本原因，但正在调查连接池设置。", "chunks": ["We don't know the root cause yet,", "but we're investigating", "the connection pool settings."], "words": [{ "text": "root cause", "zh": "根本原因" }], "grammar": { "en": "'yet' at the end of a negative sentence.", "zh": "否定句末尾用 yet。" }, "pattern": "We don't know ___ yet, but ___.", "alternatives": ["Root cause is still under investigation."], "dialogueId": "dlg-inc-main", "difficulty": 3 },
+    { "id": "inc-s5", "en": "Next update in fifteen minutes, or sooner if anything changes.", "zh": "十五分钟后下次更新，如有变化会提前通知。", "chunks": ["Next update in fifteen minutes,", "or sooner", "if anything changes."], "words": [{ "text": "sooner", "zh": "更早" }], "grammar": { "en": "Elliptical sentence — common in incident updates.", "zh": "省略句，故障更新常用。" }, "pattern": "Next update in ___, or sooner if ___.", "alternatives": ["I'll post the next update at 02:30."], "dialogueId": "dlg-inc-main", "difficulty": 2 },
+    { "id": "inc-s6", "en": "Let's not make any other changes until the system is stable.", "zh": "在系统稳定前，不要做其他任何变更。", "chunks": ["Let's not make any other changes", "until the system is stable."], "words": [{ "text": "stable", "zh": "稳定的" }], "grammar": { "en": "'Let's not + verb' — negative suggestion.", "zh": "Let's not 表示否定建议。" }, "pattern": "Let's not ___ until ___.", "alternatives": ["Change freeze until we're stable, please."], "dialogueId": "dlg-inc-main", "difficulty": 3 },
+    { "id": "inc-s7", "en": "Customer impact: about five percent of notifications were delivered late, and none were lost.", "zh": "客户影响：约 5% 的通知延迟送达，没有丢失。", "chunks": ["Customer impact:", "about five percent of notifications", "were delivered late,", "and none were lost."], "words": [{ "text": "deliver", "zh": "投递、送达" }], "grammar": { "en": "Passive voice focuses on what happened to the notifications.", "zh": "被动语态强调通知本身的情况。" }, "pattern": "Customer impact: ___.", "alternatives": ["No data loss; some delay for about 5% of alerts."], "difficulty": 4 }
+  ],
+  "dialogues": [
+    { "id": "dlg-inc-main", "title": { "en": "Incident bridge", "zh": "故障会议" }, "difficulty": 4, "sceneId": "scene-inc", "lines": [
+      { "id": "inc-l1", "speaker": "olivia", "en": "I'm incident commander. Let's start with what we know. What are you seeing?", "zh": "我是故障指挥官。先说已知情况。你看到了什么？" },
+      { "id": "inc-l2", "speaker": "you", "en": "Current status: alert notifications are delayed by about ten minutes. The queue is backing up because the worker can't connect to the database.", "zh": "当前状态：告警通知延迟约十分钟。因为 worker 连不上数据库，队列在积压。" },
+      { "id": "inc-l3", "speaker": "james", "en": "The primary database shows max connections reached. It started right after midnight.", "zh": "主库显示连接数已满，零点后开始的。" },
+      { "id": "inc-l4", "speaker": "olivia", "en": "Can we fail over to the standby?", "zh": "能切到备库吗？" },
+      { "id": "inc-l5", "speaker": "you", "en": "Yes, I've started it. … Done. We've mitigated the impact by failing over to the standby database. The queue is draining.", "zh": "可以，已开始……完成了。我们通过切换到备库缓解了影响，队列在消化。" },
+      { "id": "inc-l6", "speaker": "michael", "en": "What should I tell the customer?", "zh": "我该怎么跟客户说？" },
+      { "id": "inc-l7", "speaker": "you", "en": "We don't know the root cause yet, but we're investigating the connection pool settings. No data has been lost.", "zh": "根因还不清楚，正在调查连接池设置。没有数据丢失。" },
+      { "id": "inc-l8", "speaker": "olivia", "en": "Good. Let's not make any other changes until the system is stable. Next update in fifteen minutes, or sooner if anything changes.", "zh": "好。系统稳定前不做其他变更。十五分钟后更新，有变化提前通知。" }
+    ] },
+    { "id": "dlg-inc-l3", "title": { "en": "Short status update (practice)", "zh": "简短状态更新（练习）" }, "difficulty": 3, "sceneId": "scene-inc", "lines": [
+      { "id": "inc-e1", "speaker": "olivia", "en": "Give me a 20-second update.", "zh": "给我 20 秒的更新。" },
+      { "id": "inc-e2", "speaker": "you", "en": "Impact: notifications are ten minutes late. Cause: database connections are full. Action: failing over now. Next update in fifteen minutes.", "zh": "影响：通知晚十分钟。原因：数据库连接满。措施：正在切换。十五分钟后更新。" },
+      { "id": "inc-e3", "speaker": "olivia", "en": "Perfect. That's exactly the format.", "zh": "完美，就是这个格式。" },
+      { "id": "inc-e4", "speaker": "you", "en": "Thanks. I'll keep the timeline in the incident doc.", "zh": "谢谢。我会在故障文档中记录时间线。" }
+    ] }
+  ],
+  "patterns": [{ "pattern": "Impact: ___. Cause: ___. Action: ___. Next update: ___.", "zh": "影响/原因/措施/下次更新", "example": "Impact: login errors for 10% of users. Cause: under investigation. Action: rolled back release 4.2. Next update: 10:30." }],
+  "commonMistakes": [{ "wrong": "Maybe it is the database, maybe network, I'm not sure, we are checking many things…", "right": "We don't know the root cause yet. We're checking the database connection pool first.", "note": "Short, factual, one next step." }],
+  "collocations": [
+    { "id": "col-inc-1", "phrase": "fail over to", "zh": "故障切换到", "example": "We failed over to the standby region.", "context": "technical" },
+    { "id": "col-inc-2", "phrase": "mitigate the impact", "zh": "缓解影响", "example": "We mitigated the impact within 20 minutes.", "context": "workplace" },
+    { "id": "col-inc-3", "phrase": "drain a queue", "zh": "消化队列", "example": "The queue drained in ten minutes.", "context": "technical" }
+  ],
+  "listeningTests": [
+    { "id": "inc-q1", "question": { "en": "What did the team do to mitigate the impact?", "zh": "团队如何缓解影响？" }, "options": ["Restarted the workers", "Failed over to the standby database", "Rolled back a release", "Increased the queue size"], "answer": 1, "lineIds": ["inc-l5"] },
+    { "id": "inc-q2", "question": { "en": "When is the next update?", "zh": "下次更新是什么时候？" }, "options": ["In 5 minutes", "In 15 minutes", "In an hour", "Tomorrow morning"], "answer": 1, "lineIds": ["inc-l8"] }
+  ],
+  "speakingExercises": [{ "id": "inc-sp1", "type": "report", "prompt": { "en": "Give a 20-second incident update using Impact / Cause / Action / Next update.", "zh": "用 影响/原因/措施/下次更新 做 20 秒故障更新。" }, "hints": ["Impact:", "Cause:", "Action:", "Next update:"], "timeLimitSec": 25 }],
+  "roleplayTasks": [{ "id": "inc-rp1", "title": { "en": "Answer the incident commander", "zh": "回答故障指挥官" }, "partner": "olivia", "learnerRole": "Investigating engineer", "goal": { "en": "Report facts, mitigation and unknowns clearly.", "zh": "清楚汇报事实、缓解措施和未知项。" }, "turns": [
+    { "id": "inc-rp1-t1", "partnerSays": "What's the user impact right now?", "expectedKeywords": ["delayed", "minutes"], "sampleAnswer": "Alert notifications are delayed by about ten minutes. No data loss so far." },
+    { "id": "inc-rp1-t2", "partnerSays": "Do we know the root cause?", "expectedKeywords": ["yet", "investigating"], "sampleAnswer": "Not yet. We're investigating the database connection pool. Mitigation first: I recommend failing over to the standby." },
+    { "id": "inc-rp1-t3", "partnerSays": "Okay. Anything you need?", "expectedKeywords": ["freeze", "changes"], "sampleAnswer": "Yes — please announce a change freeze until we're stable, and ask James to keep watching the queue depth." }
+  ] }],
+  "imageRequests": [{ "id": "img-wp-incident", "courseId": "wp-production-incident", "category": "meetings", "prompt": "Night-time incident bridge: engineers on a video call, dashboards with a rising queue graph, calm incident commander", "style": "professional-realistic", "aspectRatio": "16:9", "path": "assets/images/meetings/img-wp-incident.webp", "characterIds": ["olivia", "james", "michael"], "altEn": "Night-time incident bridge", "altZh": "深夜故障会议" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

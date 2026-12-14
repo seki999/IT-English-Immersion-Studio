@@ -1,0 +1,988 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vocab-architecture-design",
+  "version": 1,
+  "title": {
+    "en": "Architecture & Design Vocabulary",
+    "zh": "架构与设计词汇"
+  },
+  "summary": {
+    "en": "Ten high-value words for architecture & design, each with IPA, IT meaning, collocations, examples and common errors.",
+    "zh": "架构与设计词汇：10 个高价值词，含音标、IT 含义、搭配、例句和常见错误。"
+  },
+  "category": "vocabulary",
+  "courseType": "vocabulary-set",
+  "difficulty": 4,
+  "tags": [
+    "architecture",
+    "design",
+    "system-design"
+  ],
+  "targetRoles": [
+    "solution-architect",
+    "cloud-engineer",
+    "backend-engineer",
+    "technical-lead"
+  ],
+  "learningObjectives": [
+    {
+      "en": "Use each word actively in a sentence about your own work.",
+      "zh": "能用每个词主动造一个关于自己工作的句子。"
+    },
+    {
+      "en": "Recall the collocations without looking.",
+      "zh": "不看提示回忆出搭配。"
+    }
+  ],
+  "location": "vocab-library",
+  "characters": [
+    "grace"
+  ],
+  "vocabulary": [
+    {
+      "id": "w-availability",
+      "word": "availability",
+      "pos": "noun",
+      "ipaUk": "/əˌveɪləˈbɪləti/",
+      "ipaUs": "/əˌveɪləˈbɪləti/",
+      "zh": "可用性",
+      "itMeaning": {
+        "en": "The percentage of time a system is working and reachable.",
+        "zh": "系统可正常访问的时间百分比。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-1",
+          "phrase": "high availability",
+          "zh": "高可用",
+          "example": "We designed the database for high availability.",
+          "exampleZh": "我们把数据库设计为高可用。",
+          "context": "interview",
+          "wordIds": [
+            "w-availability"
+          ]
+        },
+        {
+          "id": "col-architecture-design-2",
+          "phrase": "an availability target",
+          "zh": "可用性目标",
+          "example": "Our availability target is 99.9 percent.",
+          "exampleZh": "我们的可用性目标是 99.9%。",
+          "context": "interview",
+          "wordIds": [
+            "w-availability"
+          ]
+        },
+        {
+          "id": "col-architecture-design-3",
+          "phrase": "across availability zones",
+          "zh": "跨可用区",
+          "example": "The nodes are spread across three availability zones.",
+          "exampleZh": "节点分布在三个可用区。",
+          "context": "interview",
+          "wordIds": [
+            "w-availability"
+          ]
+        }
+      ],
+      "synonyms": [
+        "uptime"
+      ],
+      "examples": [
+        {
+          "en": "How does this design improve availability?",
+          "zh": "这个设计如何提升可用性？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The system is high available.",
+          "right": "The system is highly available.",
+          "note": "形容词用 highly available。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-latency",
+      "word": "latency",
+      "pos": "noun",
+      "ipaUk": "/ˈleɪtənsi/",
+      "ipaUs": "/ˈleɪtənsi/",
+      "zh": "延迟",
+      "itMeaning": {
+        "en": "The time between a request and its response.",
+        "zh": "请求与响应之间的时间。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-4",
+          "phrase": "low latency",
+          "zh": "低延迟",
+          "example": "Trading systems need very low latency.",
+          "exampleZh": "交易系统需要极低延迟。",
+          "context": "technical",
+          "wordIds": [
+            "w-latency"
+          ]
+        },
+        {
+          "id": "col-architecture-design-5",
+          "phrase": "p99 latency",
+          "zh": "P99 延迟",
+          "example": "Our p99 latency went up to two seconds.",
+          "exampleZh": "我们的 P99 延迟升到了两秒。",
+          "context": "technical",
+          "wordIds": [
+            "w-latency"
+          ]
+        },
+        {
+          "id": "col-architecture-design-6",
+          "phrase": "add latency",
+          "zh": "增加延迟",
+          "example": "The extra hop adds about five milliseconds of latency.",
+          "exampleZh": "多一跳增加约五毫秒延迟。",
+          "context": "technical",
+          "wordIds": [
+            "w-latency"
+          ]
+        }
+      ],
+      "synonyms": [
+        "delay",
+        "response time"
+      ],
+      "examples": [
+        {
+          "en": "Cross-region calls will add noticeable latency.",
+          "zh": "跨区域调用会明显增加延迟。",
+          "context": "technical"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The latency is slow.",
+          "right": "The latency is high.",
+          "note": "延迟用 high / low 描述。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-bottleneck",
+      "word": "bottleneck",
+      "pos": "noun",
+      "ipaUk": "/ˈbɒtlnek/",
+      "ipaUs": "/ˈbɑːtlnek/",
+      "zh": "瓶颈",
+      "itMeaning": {
+        "en": "The part of a system that limits overall performance.",
+        "zh": "限制整体性能的部分。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-7",
+          "phrase": "become a bottleneck",
+          "zh": "成为瓶颈",
+          "example": "The single database became a bottleneck.",
+          "exampleZh": "单一数据库成了瓶颈。",
+          "context": "interview",
+          "wordIds": [
+            "w-bottleneck"
+          ]
+        },
+        {
+          "id": "col-architecture-design-8",
+          "phrase": "identify the bottleneck",
+          "zh": "找出瓶颈",
+          "example": "Profiling helped us identify the bottleneck.",
+          "exampleZh": "性能剖析帮我们找到了瓶颈。",
+          "context": "interview",
+          "wordIds": [
+            "w-bottleneck"
+          ]
+        },
+        {
+          "id": "col-architecture-design-9",
+          "phrase": "remove the bottleneck",
+          "zh": "消除瓶颈",
+          "example": "Adding a cache removed the bottleneck.",
+          "exampleZh": "加缓存消除了瓶颈。",
+          "context": "interview",
+          "wordIds": [
+            "w-bottleneck"
+          ]
+        }
+      ],
+      "synonyms": [
+        "choke point",
+        "constraint"
+      ],
+      "examples": [
+        {
+          "en": "Where do you expect the bottleneck to be at ten times the load?",
+          "zh": "负载十倍时你预计瓶颈在哪？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The bottleneck point is DB.",
+          "right": "The bottleneck is the database.",
+          "note": "直接说 the bottleneck is …。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-dependency",
+      "word": "dependency",
+      "pos": "noun",
+      "ipaUk": "/dɪˈpendənsi/",
+      "ipaUs": "/dɪˈpendənsi/",
+      "zh": "依赖",
+      "itMeaning": {
+        "en": "Something a system or task needs in order to work.",
+        "zh": "系统或任务运行所需的东西。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-10",
+          "phrase": "an external dependency",
+          "zh": "外部依赖",
+          "example": "The payment API is an external dependency.",
+          "exampleZh": "支付 API 是一个外部依赖。",
+          "context": "meeting",
+          "wordIds": [
+            "w-dependency"
+          ]
+        },
+        {
+          "id": "col-architecture-design-11",
+          "phrase": "a hard dependency on",
+          "zh": "对……的强依赖",
+          "example": "We have a hard dependency on the identity service.",
+          "exampleZh": "我们对身份服务有强依赖。",
+          "context": "meeting",
+          "wordIds": [
+            "w-dependency"
+          ]
+        },
+        {
+          "id": "col-architecture-design-12",
+          "phrase": "update dependencies",
+          "zh": "更新依赖",
+          "example": "Bots update our dependencies every week.",
+          "exampleZh": "机器人每周更新我们的依赖。",
+          "context": "meeting",
+          "wordIds": [
+            "w-dependency"
+          ]
+        }
+      ],
+      "synonyms": [
+        "prerequisite"
+      ],
+      "examples": [
+        {
+          "en": "This task has a dependency on the network team.",
+          "zh": "这项任务依赖网络团队。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "It depends to the DNS.",
+          "right": "It depends on DNS.",
+          "note": "depend on，介词是 on。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-redundancy",
+      "word": "redundancy",
+      "pos": "noun",
+      "ipaUk": "/rɪˈdʌndənsi/",
+      "ipaUs": "/rɪˈdʌndənsi/",
+      "zh": "冗余",
+      "itMeaning": {
+        "en": "Extra components that take over if one fails.",
+        "zh": "在故障时接管的额外组件。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-13",
+          "phrase": "build in redundancy",
+          "zh": "内置冗余",
+          "example": "We built in redundancy at every layer.",
+          "exampleZh": "我们在每一层都内置了冗余。",
+          "context": "meeting",
+          "wordIds": [
+            "w-redundancy"
+          ]
+        },
+        {
+          "id": "col-architecture-design-14",
+          "phrase": "redundant connections",
+          "zh": "冗余连接",
+          "example": "There are two redundant connections to the data center.",
+          "exampleZh": "到数据中心有两条冗余连接。",
+          "context": "meeting",
+          "wordIds": [
+            "w-redundancy"
+          ]
+        },
+        {
+          "id": "col-architecture-design-15",
+          "phrase": "a single point of failure",
+          "zh": "单点故障",
+          "example": "The NAT gateway was a single point of failure.",
+          "exampleZh": "NAT 网关曾是单点故障。",
+          "context": "meeting",
+          "wordIds": [
+            "w-redundancy"
+          ]
+        }
+      ],
+      "synonyms": [
+        "backup",
+        "failover capacity"
+      ],
+      "examples": [
+        {
+          "en": "We need redundancy, but not at any cost.",
+          "zh": "我们需要冗余，但不能不计成本。",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The design is redundancy.",
+          "right": "The design is redundant.",
+          "note": "形容词用 redundant；注意 redundant 也可表示“多余的”。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-scalability",
+      "word": "scalability",
+      "pos": "noun",
+      "ipaUk": "/ˌskeɪləˈbɪləti/",
+      "ipaUs": "/ˌskeɪləˈbɪləti/",
+      "zh": "可扩展性",
+      "itMeaning": {
+        "en": "The ability of a system to handle more load by adding resources.",
+        "zh": "通过增加资源承载更多负载的能力。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-16",
+          "phrase": "horizontal scalability",
+          "zh": "水平可扩展性",
+          "example": "Stateless services give us horizontal scalability.",
+          "exampleZh": "无状态服务带来水平可扩展性。",
+          "context": "interview",
+          "wordIds": [
+            "w-scalability"
+          ]
+        },
+        {
+          "id": "col-architecture-design-17",
+          "phrase": "design for scalability",
+          "zh": "为可扩展性设计",
+          "example": "We designed for scalability from day one.",
+          "exampleZh": "我们从第一天就为可扩展性设计。",
+          "context": "interview",
+          "wordIds": [
+            "w-scalability"
+          ]
+        },
+        {
+          "id": "col-architecture-design-18",
+          "phrase": "a scalable architecture",
+          "zh": "可扩展的架构",
+          "example": "Event-driven design gave us a scalable architecture.",
+          "exampleZh": "事件驱动设计带来了可扩展的架构。",
+          "context": "interview",
+          "wordIds": [
+            "w-scalability"
+          ]
+        }
+      ],
+      "synonyms": [
+        "elasticity"
+      ],
+      "examples": [
+        {
+          "en": "What limits the scalability of this design?",
+          "zh": "是什么限制了这个设计的可扩展性？",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The system has a good scale.",
+          "right": "The system scales well.",
+          "note": "用动词 scale well。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-constraint",
+      "word": "constraint",
+      "pos": "noun",
+      "ipaUk": "/kənˈstreɪnt/",
+      "ipaUs": "/kənˈstreɪnt/",
+      "zh": "约束、限制",
+      "itMeaning": {
+        "en": "A limit you must work within, such as budget, time or regulation.",
+        "zh": "必须在其内工作的限制，如预算、时间、法规。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-19",
+          "phrase": "budget constraints",
+          "zh": "预算限制",
+          "example": "Due to budget constraints, we chose a single region.",
+          "exampleZh": "因为预算限制，我们选了单区域。",
+          "context": "meeting",
+          "wordIds": [
+            "w-constraint"
+          ]
+        },
+        {
+          "id": "col-architecture-design-20",
+          "phrase": "work within the constraints",
+          "zh": "在约束内工作",
+          "example": "We have to work within the constraints of the existing network.",
+          "exampleZh": "我们必须在现有网络的约束内工作。",
+          "context": "meeting",
+          "wordIds": [
+            "w-constraint"
+          ]
+        },
+        {
+          "id": "col-architecture-design-21",
+          "phrase": "a hard constraint",
+          "zh": "硬性约束",
+          "example": "Data residency is a hard constraint.",
+          "exampleZh": "数据驻留是硬性约束。",
+          "context": "meeting",
+          "wordIds": [
+            "w-constraint"
+          ]
+        }
+      ],
+      "synonyms": [
+        "limitation",
+        "restriction"
+      ],
+      "examples": [
+        {
+          "en": "What are the main constraints for this project?",
+          "zh": "这个项目的主要约束是什么？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "There is a limit constraint.",
+          "right": "There is a constraint.",
+          "note": "constraint 本身就是限制。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-requirement",
+      "word": "requirement",
+      "pos": "noun",
+      "ipaUk": "/rɪˈkwaɪəmənt/",
+      "ipaUs": "/rɪˈkwaɪərmənt/",
+      "zh": "需求、要求",
+      "itMeaning": {
+        "en": "Something a system must do or satisfy.",
+        "zh": "系统必须做到或满足的事。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-22",
+          "phrase": "non-functional requirements",
+          "zh": "非功能需求",
+          "example": "Let's list the non-functional requirements first.",
+          "exampleZh": "先列出非功能需求。",
+          "context": "interview",
+          "wordIds": [
+            "w-requirement"
+          ]
+        },
+        {
+          "id": "col-architecture-design-23",
+          "phrase": "meet the requirements",
+          "zh": "满足需求",
+          "example": "Does this design meet the latency requirements?",
+          "exampleZh": "这个设计满足延迟要求吗？",
+          "context": "interview",
+          "wordIds": [
+            "w-requirement"
+          ]
+        },
+        {
+          "id": "col-architecture-design-24",
+          "phrase": "gather requirements",
+          "zh": "收集需求",
+          "example": "I spent the first week gathering requirements.",
+          "exampleZh": "第一周我在收集需求。",
+          "context": "interview",
+          "wordIds": [
+            "w-requirement"
+          ]
+        }
+      ],
+      "synonyms": [
+        "need",
+        "specification"
+      ],
+      "examples": [
+        {
+          "en": "Before I design anything, let me clarify the requirements.",
+          "zh": "设计之前我先澄清一下需求。",
+          "context": "interview"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The requirement is need high speed.",
+          "right": "The requirement is high throughput.",
+          "note": "requirement 后面直接接需求内容。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-decouple",
+      "word": "decouple",
+      "pos": "verb",
+      "ipaUk": "/diːˈkʌpl/",
+      "ipaUs": "/diːˈkʌpl/",
+      "zh": "解耦",
+      "itMeaning": {
+        "en": "To reduce how much components depend on each other.",
+        "zh": "降低组件之间的相互依赖。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-25",
+          "phrase": "decouple the services",
+          "zh": "解耦服务",
+          "example": "A message queue decouples the services.",
+          "exampleZh": "消息队列解耦了这些服务。",
+          "context": "technical",
+          "wordIds": [
+            "w-decouple"
+          ]
+        },
+        {
+          "id": "col-architecture-design-26",
+          "phrase": "loosely coupled",
+          "zh": "松耦合的",
+          "example": "The modules are loosely coupled.",
+          "exampleZh": "这些模块是松耦合的。",
+          "context": "technical",
+          "wordIds": [
+            "w-decouple"
+          ]
+        },
+        {
+          "id": "col-architecture-design-27",
+          "phrase": "tightly coupled",
+          "zh": "紧耦合的",
+          "example": "The old system was tightly coupled to the database schema.",
+          "exampleZh": "旧系统与数据库结构紧耦合。",
+          "context": "technical",
+          "wordIds": [
+            "w-decouple"
+          ]
+        }
+      ],
+      "synonyms": [
+        "separate"
+      ],
+      "examples": [
+        {
+          "en": "We decoupled order processing from notifications with a queue.",
+          "zh": "我们用队列把订单处理和通知解耦了。",
+          "context": "technical"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "We decoupled it with the queue.",
+          "right": "We decoupled it from the payment service with a queue.",
+          "note": "说明从什么解耦：decouple A from B。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "w-overhead",
+      "word": "overhead",
+      "pos": "noun",
+      "ipaUk": "/ˈəʊvəhed/",
+      "ipaUs": "/ˈoʊvərhed/",
+      "zh": "开销",
+      "itMeaning": {
+        "en": "Extra cost or work needed beyond the main task.",
+        "zh": "主要任务之外的额外成本或工作。"
+      },
+      "collocations": [
+        {
+          "id": "col-architecture-design-28",
+          "phrase": "operational overhead",
+          "zh": "运维开销",
+          "example": "A managed service reduces operational overhead.",
+          "exampleZh": "托管服务降低了运维开销。",
+          "context": "meeting",
+          "wordIds": [
+            "w-overhead"
+          ]
+        },
+        {
+          "id": "col-architecture-design-29",
+          "phrase": "performance overhead",
+          "zh": "性能开销",
+          "example": "Encryption adds a small performance overhead.",
+          "exampleZh": "加密会带来少许性能开销。",
+          "context": "meeting",
+          "wordIds": [
+            "w-overhead"
+          ]
+        },
+        {
+          "id": "col-architecture-design-30",
+          "phrase": "low overhead",
+          "zh": "低开销",
+          "example": "The agent has very low overhead.",
+          "exampleZh": "这个代理开销很低。",
+          "context": "meeting",
+          "wordIds": [
+            "w-overhead"
+          ]
+        }
+      ],
+      "synonyms": [
+        "cost",
+        "burden"
+      ],
+      "examples": [
+        {
+          "en": "Is the extra overhead worth it for a team our size?",
+          "zh": "对我们这种规模的团队，额外开销值得吗？",
+          "context": "meeting"
+        }
+      ],
+      "commonErrors": [
+        {
+          "wrong": "It needs many overheads.",
+          "right": "It adds a lot of overhead.",
+          "note": "技术语境中 overhead 通常不可数。"
+        }
+      ],
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    }
+  ],
+  "collocations": [
+    {
+      "id": "col-architecture-design-31",
+      "phrase": "eventual consistency",
+      "zh": "最终一致性",
+      "example": "The read model offers eventual consistency.",
+      "exampleZh": "读模型提供最终一致性。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-architecture-design-32",
+      "phrase": "a stateless service",
+      "zh": "无状态服务",
+      "example": "Make the API a stateless service.",
+      "exampleZh": "把 API 做成无状态服务。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-architecture-design-33",
+      "phrase": "cache invalidation",
+      "zh": "缓存失效",
+      "example": "Cache invalidation is the tricky part.",
+      "exampleZh": "缓存失效是棘手的部分。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-architecture-design-34",
+      "phrase": "back pressure",
+      "zh": "背压",
+      "example": "The queue applies back pressure to producers.",
+      "exampleZh": "队列对生产者施加背压。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-architecture-design-35",
+      "phrase": "a blast radius",
+      "zh": "影响范围（爆炸半径）",
+      "example": "Cell-based design limits the blast radius.",
+      "exampleZh": "单元化设计限制了影响范围。",
+      "context": "workplace"
+    },
+    {
+      "id": "col-architecture-design-36",
+      "phrase": "a design decision record",
+      "zh": "设计决策记录",
+      "example": "Write a design decision record for this choice.",
+      "exampleZh": "为这个选择写一份设计决策记录。",
+      "context": "workplace"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "architecture-design-s1",
+      "en": "How does this design improve availability?",
+      "zh": "这个设计如何提升可用性？",
+      "words": [
+        {
+          "text": "availability",
+          "zh": "可用性"
+        }
+      ],
+      "pattern": "high availability",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s2",
+      "en": "Cross-region calls will add noticeable latency.",
+      "zh": "跨区域调用会明显增加延迟。",
+      "words": [
+        {
+          "text": "latency",
+          "zh": "延迟"
+        }
+      ],
+      "pattern": "low latency",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s3",
+      "en": "Where do you expect the bottleneck to be at ten times the load?",
+      "zh": "负载十倍时你预计瓶颈在哪？",
+      "words": [
+        {
+          "text": "bottleneck",
+          "zh": "瓶颈"
+        }
+      ],
+      "pattern": "become a bottleneck",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s4",
+      "en": "This task has a dependency on the network team.",
+      "zh": "这项任务依赖网络团队。",
+      "words": [
+        {
+          "text": "dependency",
+          "zh": "依赖"
+        }
+      ],
+      "pattern": "an external dependency",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s5",
+      "en": "We need redundancy, but not at any cost.",
+      "zh": "我们需要冗余，但不能不计成本。",
+      "words": [
+        {
+          "text": "redundancy",
+          "zh": "冗余"
+        }
+      ],
+      "pattern": "build in redundancy",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s6",
+      "en": "What limits the scalability of this design?",
+      "zh": "是什么限制了这个设计的可扩展性？",
+      "words": [
+        {
+          "text": "scalability",
+          "zh": "可扩展性"
+        }
+      ],
+      "pattern": "horizontal scalability",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s7",
+      "en": "What are the main constraints for this project?",
+      "zh": "这个项目的主要约束是什么？",
+      "words": [
+        {
+          "text": "constraint",
+          "zh": "约束、限制"
+        }
+      ],
+      "pattern": "budget constraints",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s8",
+      "en": "Before I design anything, let me clarify the requirements.",
+      "zh": "设计之前我先澄清一下需求。",
+      "words": [
+        {
+          "text": "requirement",
+          "zh": "需求、要求"
+        }
+      ],
+      "pattern": "non-functional requirements",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s9",
+      "en": "We decoupled order processing from notifications with a queue.",
+      "zh": "我们用队列把订单处理和通知解耦了。",
+      "words": [
+        {
+          "text": "decouple",
+          "zh": "解耦"
+        }
+      ],
+      "pattern": "decouple the services",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    },
+    {
+      "id": "architecture-design-s10",
+      "en": "Is the extra overhead worth it for a team our size?",
+      "zh": "对我们这种规模的团队，额外开销值得吗？",
+      "words": [
+        {
+          "text": "overhead",
+          "zh": "开销"
+        }
+      ],
+      "pattern": "operational overhead",
+      "difficulty": 4,
+      "tags": [
+        "architecture",
+        "design",
+        "system-design"
+      ]
+    }
+  ],
+  "speakingExercises": [
+    {
+      "id": "architecture-design-sp1",
+      "type": "free-answer",
+      "prompt": {
+        "en": "Pick three words from this set and describe a real situation from your own work using them.",
+        "zh": "从本组选三个词，描述一个你工作中的真实场景。"
+      },
+      "hints": [
+        "high availability",
+        "low latency",
+        "become a bottleneck"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seki999.github.io/IT-English-Immersion-Studio/schemas/image-manifest.schema.json",
+  "title": "IT English Immersion Studio — image-manifest",
+  "description": "Registry of generated images (maintained by Codex). Schema version 1.0.0. Generated from src/types/schema.ts — do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,95}$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^assets\\/images\\/[a-z-]+\\/[a-z0-9._-]+\\.(webp|png|jpg|svg)$"
+          },
+          "altEn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "altZh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "width": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "height": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "status": {
+            "default": "ready",
+            "type": "string",
+            "enum": [
+              "ready",
+              "missing",
+              "deprecated"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "generator": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "createdAt": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "altEn",
+          "altZh",
+          "source",
+          "license"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "images"
+  ]
+}

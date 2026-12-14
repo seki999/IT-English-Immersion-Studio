@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tech-rag-llm",
+  "version": 1,
+  "title": { "en": "LLM, RAG, Agents and MCP Explained", "zh": "讲解 LLM、RAG、Agent 与 MCP" },
+  "category": "technical",
+  "courseType": "technical-model",
+  "difficulty": 4,
+  "tags": ["ai", "llm", "rag", "agent", "mcp"],
+  "targetRoles": ["solution-architect", "backend-engineer", "technical-lead"],
+  "location": "ai-lab",
+  "sentences": [
+    { "id": "rag-s1", "en": "Documents are split into chunks and converted into embeddings, which are vectors that capture meaning.", "zh": "文档被切分成块并转换为嵌入向量，这些向量表达语义。", "chunks": ["Documents are split into chunks", "and converted into embeddings,", "which are vectors that capture meaning."], "words": [{ "text": "embedding", "zh": "嵌入（向量）" }, { "text": "chunk", "zh": "块" }], "grammar": { "zh": "被动语态 + which 非限制性从句。" }, "sceneNodeId": "embed", "imageId": "img-tech-rag", "difficulty": 4 },
+    { "id": "rag-s2", "en": "The vector store finds the chunks that are most similar to the user's question.", "zh": "向量库找出与用户问题最相似的文本块。", "chunks": ["The vector store finds the chunks", "that are most similar", "to the user's question."], "words": [{ "text": "similar to", "zh": "与……相似" }], "grammar": { "zh": "最高级 most similar。" }, "sceneNodeId": "vdb", "difficulty": 3 },
+    { "id": "rag-s3", "en": "Permission filtering happens before the model ever sees the text.", "zh": "权限过滤在模型看到文本之前就完成。", "chunks": ["Permission filtering happens", "before the model", "ever sees the text."], "words": [{ "text": "ever", "zh": "（强调）任何时候" }], "grammar": { "zh": "ever 用于强调。" }, "sceneNodeId": "retriever", "difficulty": 4 },
+    { "id": "rag-s4", "en": "The model is instructed to answer only from the retrieved context and to cite its sources.", "zh": "模型被要求只根据检索到的上下文作答，并注明来源。", "chunks": ["The model is instructed", "to answer only from the retrieved context", "and to cite its sources."], "words": [{ "text": "cite", "zh": "引用" }], "grammar": { "zh": "be instructed to do。" }, "sceneNodeId": "llm", "difficulty": 4 },
+    { "id": "rag-s5", "en": "An agent can call tools, such as a search API or a ticket system, to complete a task.", "zh": "Agent 可以调用工具，例如搜索 API 或工单系统，来完成任务。", "chunks": ["An agent can call tools,", "such as a search API or a ticket system,", "to complete a task."], "words": [{ "text": "agent", "zh": "智能体" }], "grammar": { "zh": "such as 插入举例。" }, "sceneNodeId": "agent", "difficulty": 4 },
+    { "id": "rag-s6", "en": "MCP is an open protocol that lets AI applications connect to tools and data sources in a standard way.", "zh": "MCP 是一种开放协议，让 AI 应用以标准方式连接工具和数据源。", "chunks": ["MCP is an open protocol", "that lets AI applications connect", "to tools and data sources", "in a standard way."], "words": [{ "text": "protocol", "zh": "协议" }], "grammar": { "zh": "that 定语从句。" }, "sceneNodeId": "mcp", "difficulty": 4 },
+    { "id": "rag-s7", "en": "We measure retrieval quality and answer faithfulness with a set of real questions.", "zh": "我们用一组真实问题衡量检索质量和回答的忠实度。", "chunks": ["We measure retrieval quality", "and answer faithfulness", "with a set of real questions."], "words": [{ "text": "faithfulness", "zh": "忠实度" }], "grammar": { "zh": "with 表示手段。" }, "difficulty": 4 }
+  ],
+  "scene3D": {
+    "nodes": [
+      { "id": "docs", "label": { "en": "Documents", "zh": "文档" }, "shape": "box", "color": "#64748b", "position": [-14, 0, -4], "size": [2, 2.4, 1], "layer": "ingest", "description": { "en": "Wikis, runbooks, PDFs with access-control metadata.", "zh": "带访问控制元数据的 wiki、手册、PDF。" }, "narration": "We start with internal documents such as runbooks and design docs." },
+      { "id": "embed", "label": { "en": "Chunk + embed", "zh": "切块与向量化" }, "shape": "octahedron", "color": "#8b5cf6", "position": [-9, 1, -4], "size": [2, 2, 2], "layer": "ingest", "description": { "en": "Split by section, embed with an embedding model.", "zh": "按章节切分，用嵌入模型向量化。" }, "narration": "Documents are split into chunks and converted into embeddings, which are vectors that capture meaning." },
+      { "id": "vdb", "label": { "en": "Vector store", "zh": "向量库" }, "shape": "cylinder", "color": "#7c3aed", "position": [-3, 0, -4], "size": [2.2, 2.2, 2.2], "layer": "ingest", "description": { "en": "Similarity + keyword (hybrid) search.", "zh": "相似度与关键词混合检索。" }, "narration": "The vector store finds the chunks that are most similar to the user's question." },
+      { "id": "user", "label": { "en": "User question", "zh": "用户问题" }, "shape": "sphere", "color": "#94a3b8", "position": [-14, 1, 4], "size": [1.6, 1.6, 1.6], "layer": "query", "description": { "en": "e.g. 'How do I rotate the DB password?'", "zh": "例如“如何轮换数据库密码？”" }, "narration": "A user asks: how do I rotate the database password?" },
+      { "id": "retriever", "label": { "en": "Retriever + rerank", "zh": "检索与重排" }, "shape": "cone", "color": "#a855f7", "position": [-3, 0, 4], "size": [2, 2.4, 2], "layer": "query", "description": { "en": "Retrieves, filters by permissions, re-ranks.", "zh": "检索、按权限过滤、重排序。" }, "narration": "The retriever gets candidates, removes anything the user isn't allowed to see, and re-ranks them. Permission filtering happens before the model ever sees the text." },
+      { "id": "llm", "label": { "en": "LLM", "zh": "大语言模型" }, "shape": "sphere", "color": "#db2777", "position": [4, 1.5, 0], "size": [3, 3, 3], "layer": "generate", "description": { "en": "Generates a grounded answer with citations.", "zh": "生成有依据、带引用的回答。" }, "narration": "The model is instructed to answer only from the retrieved context and to cite its sources." },
+      { "id": "agent", "label": { "en": "Agent loop", "zh": "Agent 循环" }, "shape": "torus", "color": "#f472b6", "position": [10, 1, -4], "size": [2.4, 2.4, 1.2], "layer": "tools", "description": { "en": "Plans, calls tools, observes results, repeats.", "zh": "规划、调用工具、观察结果、循环。" }, "narration": "An agent can call tools, such as a search API or a ticket system, to complete a task." },
+      { "id": "mcp", "label": { "en": "MCP servers", "zh": "MCP 服务器" }, "shape": "box", "color": "#0ea5e9", "position": [14, 0, -4], "size": [2, 2, 2], "layer": "tools", "description": { "en": "Expose tools and data through the Model Context Protocol.", "zh": "通过 Model Context Protocol 暴露工具与数据。" }, "narration": "MCP is an open protocol that lets AI applications connect to tools and data sources in a standard way." },
+      { "id": "answer", "label": { "en": "Answer + sources", "zh": "回答与来源" }, "shape": "box", "color": "#22c55e", "position": [10, 0, 4], "size": [2.4, 1.6, 0.4], "layer": "generate", "description": { "en": "Shown with links to source documents.", "zh": "附带源文档链接显示。" }, "narration": "The user gets an answer with links to the source documents." }
+    ],
+    "edges": [
+      { "id": "r1", "from": "docs", "to": "embed", "style": "flow" },
+      { "id": "r2", "from": "embed", "to": "vdb", "style": "flow" },
+      { "id": "r3", "from": "user", "to": "retriever", "style": "flow" },
+      { "id": "r4", "from": "vdb", "to": "retriever", "label": "top-k", "style": "flow" },
+      { "id": "r5", "from": "retriever", "to": "llm", "label": "context", "style": "flow" },
+      { "id": "r6", "from": "llm", "to": "answer", "style": "flow" },
+      { "id": "r7", "from": "llm", "to": "agent", "label": "tool use", "style": "dashed" },
+      { "id": "r8", "from": "agent", "to": "mcp", "label": "MCP", "style": "dashed" }
+    ],
+    "animations": [
+      { "id": "rag-query", "type": "flow", "title": { "en": "Answering a question", "zh": "回答一个问题" }, "path": ["user", "retriever", "vdb", "retriever", "llm", "answer"], "narration": ["The question arrives.", "The retriever embeds it.", "Similar chunks are found.", "Filtered and re-ranked.", "The model answers from the context.", "With citations."] },
+      { "id": "rag-hallucination", "type": "failure", "title": { "en": "Nothing relevant retrieved", "zh": "没有检索到相关内容" }, "path": ["vdb"], "narration": ["If retrieval finds nothing relevant, a well-designed system says 'I don't know' instead of letting the model guess."] }
+    ],
+    "cameraPath": []
+  },
+  "listeningTests": [{ "id": "rag-q1", "question": { "en": "When should permission filtering happen?", "zh": "权限过滤应该在什么时候发生？" }, "options": ["After the answer is shown", "Before the model sees the text", "Never", "Only for admins"], "answer": 1 }],
+  "speakingExercises": [{ "id": "rag-sp1", "type": "explain-diagram", "prompt": { "en": "Explain RAG to a non-technical manager in one minute.", "zh": "用一分钟向非技术经理解释 RAG。" }, "hints": ["search our documents first", "give the model the relevant parts", "answer with sources"], "timeLimitSec": 60 }],
+  "imageRequests": [{ "id": "img-tech-rag", "courseId": "tech-rag-llm", "category": "development", "prompt": "RAG architecture: documents chunked and embedded into a vector store, user question retrieval, LLM answer with citations, agent calling tools via MCP", "style": "flat-illustration", "aspectRatio": "16:9", "path": "assets/images/development/img-tech-rag.webp", "altEn": "Retrieval-augmented generation architecture", "altZh": "检索增强生成架构" }],
+  "createdAt": "2026-12-14",
+  "updatedAt": "2026-12-14"
+}
