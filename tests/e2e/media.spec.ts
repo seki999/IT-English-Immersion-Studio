@@ -67,6 +67,9 @@ test('3D office: select a building and enter it', async ({ page }) => {
 })
 
 test('missing images show a placeholder, never a broken image', async ({ page }) => {
+  await page.route('**/content/manifests/image-manifest.json', (route) =>
+    route.fulfill({ json: { schemaVersion: '1.0.0', updatedAt: '2026-12-15', images: [] } }),
+  )
   await open(page, '/workplace')
   await expect(page.getByTestId('image-placeholder').first()).toBeVisible()
   const broken = await page.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length)
