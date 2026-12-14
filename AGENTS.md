@@ -19,7 +19,7 @@ npm run build && npm run test:e2e   # Playwright against vite preview
 4. **Imported JSON is untrusted.** Keep `vue/no-v-html` as an error. Never `eval` or execute content. Extend `validateCourse` when you add fields that reference other ids.
 5. **One player.** All audio goes through the global `player` (or `sayOnce`, which stops it first). Never call `speechSynthesis.speak` directly from a view.
 6. **Honest metrics.** Unknown means `null`, shown as “未测评” (not assessed). Never show a pronunciation score without a real assessment provider.
-7. **Git:** work on a branch, never force-push, and do not rewrite published history.
+7. **Git:** commit directly to `main` (no feature branches), never force-push, and do not rewrite published history.
 
 ## Where things live
 - Schemas: `src/types/schema.ts`. After changing it, run `npm run schemas:generate` and commit `schemas/`.
